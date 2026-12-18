@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R9 Health Connect Case Study | Portfolio</title>
+  <meta name="theme-color" content="#003B73" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="scroll-progress"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="../index.html" class="brand-btn">
+        <span class="brand-inner" data-hover-scale="1.04">
+          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
+          </svg>
+          <span>RailGun</span>
+          <span class="brand-sub">/ Kantaphon</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>home</span></a></li>
+          <li>
+            <a href="../projects.html" class="nav-item-btn" aria-current="page">
+              <span class="nav-item-label" data-hover-lift>
+                <span class="nav-active-dot" aria-hidden="true"></span>
+                <span>Project</span>
+              </span>
+            </a>
+          </li>
+          <li><a href="../about.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>About Me</span></a></li>
+          <li><a href="../contact.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <div class="clock-chip" aria-label="Local time">
+          <span class="clock-label">Local time</span>
+          <span class="clock-time" data-live-time>9:41am</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span class="clock-date" data-live-date>12 March, 2025</span>
+        </div>
+
+        <button type="button" id="open-menu-btn" class="menu-btn" aria-haspopup="dialog" aria-controls="nav-menu" aria-expanded="false">
+          <span class="menu-btn-inner" data-hover-scale="1.05">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="menu-btn-text">Menu</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 01. EDITORIAL HERO SHOWCASE ================= -->
+    <section class="cs-hero" id="hero">
+      <div class="cs-hero-watermark" aria-hidden="true">R9 HEALTH</div>
+      <div class="shell cs-hero-inner">
+        <div class="cs-back-row">
+          <a href="../projects.html" class="cs-back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back to projects</span>
+          </a>
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>Case Study • Regional Health Orchestration (89 Hospitals)</span></span>
+        </div>
+
+        <h1 class="cs-title" data-line-reveal data-delay="100">
+          <span class="cs-title-sub">Regional Queue &amp; Cross-Hospital Health Data Portal</span>
+          <span class="line-clip"><span class="line-inner">R9 Health Connect</span></span>
+        </h1>
+
+        <p class="cs-lead" data-spring-reveal data-delay="180" data-y="14">พอร์ทัลกลางระดับเขตสุขภาพที่ 9 (Regional Orchestration Portal) เชื่อมโยงข้อมูลสุขภาพและบริหารจัดการคิว/SLA ข้ามเครือข่ายโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด (นครราชสีมา 33 • บุรีรัมย์ 23 • สุรินทร์ 17 • ชัยภูมิ 16) ภายใต้มาตรฐาน PDPA, HL7 FHIR / LOINC และ HA / ISO 15189</p>
+
+        <div class="cs-actions" data-spring-reveal data-delay="260" data-y="14">
+          <span class="pill-wrap" data-pill-root>
+            <a href="#design-system" class="pill-btn pill-btn--dark pill-btn--arrow">
+              <span>UX/UI &amp; Design System</span>
+              <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+          </span>
+          <span class="pill-wrap" data-pill-root>
+            <a href="#design-thinking" class="pill-btn pill-btn--outline pill-btn--arrow">
+              <span>Architecture &amp; Core Pages</span>
+              <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STICKY SECTION NAVIGATOR ==================== -->
+    <div class="cs-section-nav">
+      <nav class="cs-section-nav-inner" aria-label="Case study sections">
+        <a href="#inspiration" class="cs-jump-pill is-active">01 Context</a>
+        <a href="#overview" class="cs-jump-pill">02 Overview</a>
+        <a href="#strategy" class="cs-jump-pill">03 UX Strategy</a>
+        <a href="#design-thinking" class="cs-jump-pill">04 Architecture &amp; Pages</a>
+        <a href="#design-system" class="cs-jump-pill">05 Design System</a>
+      </nav>
+    </div>
+
+    <!-- ==================== SECTION 02: ASYMMETRIC BENTO GALLERY ==================== -->
+    <section id="inspiration" class="shell cs-section">
+      <div class="cs-section-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>01 // Context &amp; Regional Scope</span>
+        </div>
+        <h2 class="cs-section-title" data-line-reveal data-delay="60">
+          <span class="line-clip"><span class="line-inner">89 Hospitals Across 4 Provinces</span></span>
+        </h2>
+      </div>
+
+      <div class="cs-bento-6">
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="0">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=500&q=80" alt="Regional Hospital Network" />
+          <span class="cs-bento-badge">01 • 89 รพ. (รพศ. 1 / รพท. 10 / รพช. 78)</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="60">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80" alt="Executive KPI & SLA Dashboard" />
+          <span class="cs-bento-badge">02 • KPI &amp; SLA Orchestration</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="120">
+          <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=500&q=80" alt="Cross-Hospital Lab LOINC" />
+          <span class="cs-bento-badge">03 • Cross-Lab (HL7 FHIR / LOINC)</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="180">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500&q=80" alt="PDPA Security & Audit Log" />
+          <span class="cs-bento-badge">04 • PDPA Masking &amp; Break-Glass</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="240">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500&q=80" alt="Patient Mobile Onboarding ThaID" />
+          <span class="cs-bento-badge">05 • Patient ThaID / e-HN Mobile</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="300">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500&q=80" alt="Gateway Micro-batch Sync" />
+          <span class="cs-bento-badge">06 • 89/89 Live Gateway Sync</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: OVERVIEW & RESEARCH ==================== -->
+    <section id="overview" class="shell cs-section">
+      <div class="cs-overview-grid">
+        <div class="cs-frame-dark" data-spring-reveal data-y="24" data-delay="40">
+          <div class="cs-frame-img-wrap" data-zoomable style="aspect-ratio: 4 / 3;">
+            <img src="../assets/MediQueue.png" alt="R9 Health Connect Regional Portal Preview" />
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0.5rem 0.25rem; font-size: 0.75rem; color: rgba(255,255,255,0.6);">
+            <span>Regional Orchestration Portal • เขตสุขภาพที่ 9</span>
+            <span style="color: var(--accent-from);">Click image to zoom ↗</span>
+          </div>
+        </div>
+
+        <div class="cs-surface-card" data-spring-reveal data-y="24" data-delay="120">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow-dot"></span>
+            <span>02 // Project Overview</span>
+          </div>
+          <h2 class="cs-section-title">Overview</h2>
+          <p class="cs-prose"><strong>R9 Health Connect</strong> ออกแบบในบทบาท <em>พอร์ทัลกลางระดับเขต (Regional Orchestration Portal)</em> สำหรับดูภาพรวมคิว/SLA และเชื่อมโยงข้อมูลสุขภาพข้ามโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด (นครราชสีมา 33, บุรีรัมย์ 23, สุรินทร์ 17, ชัยภูมิ 16) โดย<strong>ไม่ใช่</strong>ระบบออกบัตรคิวหรือ LIS/HIS หลักของโรงพยาบาล เพื่อให้ผู้บริหาร แพทย์ พยาบาล เภสัชกร และ IT Admin/DPO ทำงานร่วมกันได้อย่างปลอดภัยตามมาตรฐาน PDPA, HL7 FHIR / LOINC และ HA / ISO 15189</p>
+          <div class="cs-meta-pills">
+            <div><small>Role</small><strong>UX/UI &amp; System Spec</strong></div>
+            <div><small>Tech Stack</small><strong>React 19 • TS • Tailwind</strong></div>
+            <div><small>Scope</small><strong>89 Hospitals (4 Provinces)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: UX PROCESS & SOLUTION ==================== -->
+    <section id="strategy" class="shell cs-section">
+      <div class="cs-2col">
+        <article class="cs-surface-card" data-spring-reveal data-y="24" data-delay="0">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow-dot"></span>
+            <span>03A // Layout Shell &amp; Global Filters</span>
+          </div>
+          <h3 class="cs-section-title" style="font-size: 1.75rem;">สถาปัตยกรรมหน้าจอส่วนกลาง</h3>
+          <p class="cs-prose">ออกแบบโครงสร้าง <strong>LayoutShell</strong> ด้วย Collapsible Sidebar แบ่ง 3 หมวดหลัก (1. ภาพรวมและบริการ, 2. เชื่อมโยงข้อมูลและ PDPA, 3. ตั้งค่าระบบ) ย่อ/ขยายได้บน Desktop (<code>w-64</code> / <code>w-[76px]</code>) และแปลงเป็น Slide-over Drawer บนมือถือ (<code>&lt; 1024px</code>) พร้อม <strong>Global Filter Bar</strong> ที่ส่งผลต่อทุกหน้าจอ (จังหวัด, ระดับ รพ. Multi-Select, โรงพยาบาล 89 แห่ง, ช่วงเวลา, Demo Role Switcher) และ <strong>Live Gateway Status Strip</strong> แสดงสถานะ <code>89/89 รพ. Online (Near Real-time)</code></p>
+        </article>
+
+        <article class="cs-frame-dark" style="padding: 2.25rem;" data-spring-reveal data-y="24" data-delay="100">
+          <div class="eyebrow eyebrow--light" style="margin-bottom: 1rem;">
+            <span class="eyebrow-dot"></span>
+            <span>03B // RBAC &amp; PDPA Guardrails</span>
+          </div>
+          <h3 class="cs-section-title" style="font-size: 1.75rem; color: #ffffff; margin-bottom: 1rem;">สิทธิ์ 5 บทบาท &amp; ความปลอดภัย</h3>
+          <p class="cs-prose">ฝั่งบุคลากรใช้ <strong>MOPH Provider ID, ThaID หรือ Hospital AD</strong> แบบ <em>Hybrid Provisioning</em> (ล็อกอินครั้งแรกเข้าสถานะ Pending Approval ให้ IT Admin / DPO อนุมัติที่ <code>/settings/users</code>) แบ่งสิทธิ์ 5 บทบาท: <strong>executive</strong> (ดู 89 รพ. + Audit Log + CSV), <strong>opd_staff</strong> (จัดการสล็อตแพทย์, โควตา, GPS Check-in), <strong>physician</strong> (Break-Glass 2FA PIN + ปลดล็อก Sensitive Lab), <strong>nurse_pharmacist</strong> (ดู Cross-Lab ตาม Active Visit / e-Referral โดยซ่อน Sensitive Lab ถาวร) และ <strong>it_admin</strong> (ตรวจ Audit Log เฉพาะ Metadata ไม่เห็นผลเลือดจริง)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: ARCHITECTURE & CORE PAGES ==================== -->
+    <section id="design-thinking" class="shell cs-section">
+      <div class="cs-section-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>04 // Core Pages, Patient UX &amp; Gateway Sync</span>
+        </div>
+        <h2 class="cs-section-title" data-line-reveal data-delay="60">
+          <span class="line-clip"><span class="line-inner">Core Routes &amp; Clinical Workflows</span></span>
+        </h2>
+      </div>
+
+      <div class="dt-stack">
+
+        <!-- 01 Portal Core Routes -->
+        <article class="dt-card dt-card--surface" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+              </div>
+              <h3 class="dt-title">1. แดชบอร์ดผู้บริหาร &amp; ประวัติคิว (/dashboard, /history)</h3>
+            </div>
+            <span class="dt-step-tag">Core Pages 01</span>
+          </div>
+          <p class="cs-prose">หน้า <code>/login</code> รองรับปุ่ม SSO พร้อมโหมดสาธิต Pending Approval; หน้า <code>/dashboard</code> แสดง 4 การ์ด KPI คิว/SLA (นัดหมาย, เช็กอิน, เวลารอเฉลี่ย, จุดเกิน SLA), กราฟแท่ง 4 จังหวัด, Peak Hours 06:00–17:00 (สลับแท่ง/เส้นได้), 4 มิติบริการ (OPD/IPD/ER/Lab), Donut Chart จุดคอขวด SLA แบบคลิกกรองได้ และตารางประสิทธิภาพ 89 รพ. พร้อมส่งออก CSV (UTF-8 BOM) ส่วนหน้า <code>/history</code> ค้นหา HN/คิว/ชื่อ/CID และเปิด Slide-Over Drawer แสดง Service Journey ทีละขั้นตอน</p>
+        </article>
+
+        <!-- 02 Cross-Hospital Lab & Critical Lab -->
+        <article class="dt-card dt-card--dark" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+              </div>
+              <h3 class="dt-title">2. ผล Lab ข้าม รพ. &amp; ค่าวิกฤต (/cross-lab/*)</h3>
+            </div>
+            <span class="dt-step-tag">Core Pages 02</span>
+          </div>
+          <p class="cs-prose" style="color: rgba(255,255,255,0.78);">หน้า <code>/cross-lab/search</code> เช็กสิทธิ์อัตโนมัติ 3 กรณี: Active Visit (24 ชม.), e-Referral (48 ชม.) และ No Visit (บล็อก พร้อมปุ่ม Break-Glass 2 ชม. + 2FA PIN สำหรับแพทย์); หน้า <code>/cross-lab/viewer</code> มี Sticky Patient Banner, รหัส LOINC แปลงเป็นการ์ดบนมือถือ (<code>md:hidden</code>), กราฟแนวโน้มรายผู้ป่วย และเบลอผล Sensitive Lab รอ OTP/ThaID ส่วน <code>/cross-lab/dashboard</code> แสดง STAT/Routine TAT เป้าหมาย 15 นาที, งบที่ประหยัดได้, และคู่มือค่าวิกฤต 7 หมวดตาม <strong>SOP-LAB-PHARM-001</strong> (Read-Only Reference แยกยารักษา/ยาต้านพิษ, ยาสาเหตุ และข้อควรระวัง 5 มิติ)</p>
+        </article>
+
+        <!-- 03 PDPA Audit Log & Settings -->
+        <article class="dt-card" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 class="dt-title">3. PDPA Security, Audit Log &amp; ตั้งค่าโควตา/SLA</h3>
+            </div>
+            <span class="dt-step-tag">PDPA &amp; Admin</span>
+          </div>
+          <p class="cs-prose">ปิดบังเลขบัตรประชาชนเป็น <code>1-3099-xxxxx-55-2</code> ทุกหน้าจอ และฝังลายน้ำทแยงมุมระบุชื่อผู้เปิดดู (เลข ว.) • โรงพยาบาล • วัน-เวลา บนหน้าผล Lab และเอกสารพิมพ์ หน้า <code>/cross-lab/audit-log</code> แสดงเฉพาะ Metadata ห้ามแสดงผลเลือดจริง ขณะที่ <code>/settings/users</code>, <code>/settings/quota</code> และ <code>/settings/sla</code> จัดการคำขอ SSO, Pre-Provisioning, พิกัด GPS Check-in, สล็อตตรวจรายชั่วโมง (08:00–15:00 น.) และเกณฑ์ SLA 3 ระดับ 7 จุดบริการ</p>
+        </article>
+
+        <!-- 04 Patient Mobile Onboarding -->
+        <article class="dt-card dt-card--surface" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              </div>
+              <h3 class="dt-title">4. UX ฝั่งผู้ป่วย (Patient Mobile Onboarding — ThaID / Health ID)</h3>
+            </div>
+            <span class="dt-step-tag">Mobile UI / LINE</span>
+          </div>
+          <p class="cs-prose">ออกแบบการค้นหา HN ข้าม 89 โรงพยาบาลผ่าน Mobile UI / LINE Mini App: ล็อกอินด้วย <strong>ThaID / Health ID</strong> เพื่อนำเลข CID 13 หลักค้นหา HN เดิมผ่าน R9 Gateway / Master Patient Index; ลงทะเบียนผู้ป่วยใหม่ 4 ขั้นตอนโดยล็อกข้อมูลจาก ThaID เป็น Read-Only Auto-Fill กรอกเพิ่มเฉพาะหมู่เลือด เบอร์โทร และผู้ติดต่อฉุกเฉิน; และเลือกโรงพยาบาลเปิด <strong>e-HN</strong> ข้าม รพ. แห่งที่ 2 ได้ทันทีโดยไม่ต้องกรอกฟอร์มซ้ำ พร้อม Touch Target ไม่ต่ำกว่า <code>44px</code></p>
+        </article>
+
+        <!-- 05 Gateway Sync & Validation -->
+        <div class="cs-2col" data-spring-reveal data-y="24">
+          <article class="dt-card dt-card--surface">
+            <div class="dt-head">
+              <div class="dt-head-left">
+                <div class="dt-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                </div>
+                <h3 class="dt-title">5. การเชื่อมโยงข้อมูล Gateway</h3>
+              </div>
+              <span class="dt-step-tag">Data Sync</span>
+            </div>
+            <p class="cs-prose"><strong>ขาขึ้น (HIS 89 รพ. → R9 Center → R9 Portal):</strong> ใช้ Near Real-time Micro-batch ทุก 5–15 นาทีสำหรับสถิติ Dashboard และ Pull on Demand แบบเรียลไทม์สำหรับผล Lab ข้าม รพ. พร้อมป้ายเตือน <em>Sync ล่าช้า</em> หากไม่อัปเดตเกิน 30 นาที<br><br><strong>ขาลง (R9 Portal → R9 Center → HIS):</strong> ห้าม Insert ข้ามเข้า HIS โดยตรง โดยเก็บคำขอนัดหมายไว้ที่ Staging Table กลางในสถานะ <code>PENDING_APPROVAL → CONFIRMED → SYNCED_TO_HIS</code></p>
+          </article>
+
+          <article class="dt-card dt-card--dark">
+            <div class="eyebrow eyebrow--light" style="margin-bottom: 0.75rem;">
+              <span class="eyebrow-dot"></span>
+              <span>Key Architectural Outcomes</span>
+            </div>
+            <h3 class="dt-title">สรุปจุดเด่นของระบบ</h3>
+            <ul class="test-list">
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Regional Visibility 89 รพ. — รวมศูนย์ข้อมูลคิว, SLA และผล Lab ข้ามโรงพยาบาลใน 4 จังหวัด</span>
+              </li>
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>PDPA &amp; Clinical Safety — Data Masking, Watermark, Break-Glass 2FA และคู่มือค่าวิกฤต 7 หมวด (SOP-LAB-PHARM-001)</span>
+              </li>
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Zero-Friction e-HN — ผู้ป่วยยืนยันตัวตน ThaID ครั้งเดียว เปิด e-HN ข้าม รพ. ได้ทันที</span>
+              </li>
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Responsive Accessibility — Desktop 1280px+, Tablet 768px และ Mobile 375px+ (Touch Target ≥ 44px)</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: DESIGN SYSTEM & VISUALS ==================== -->
+    <section id="design-system" class="shell cs-section">
+      <div class="cs-section-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>05 // Design System &amp; Visual Tokens</span>
+        </div>
+        <h2 class="cs-section-title" data-line-reveal data-delay="60">
+          <span class="line-clip"><span class="line-inner">Design System &amp; Color Tokens</span></span>
+        </h2>
+      </div>
+
+      <div class="ds-3col">
+        <div class="cs-surface-card" data-spring-reveal data-y="20" data-delay="0">
+          <h3 class="cs-section-title" style="font-size: 1.4rem;">Visual Tokens</h3>
+          <p class="cs-prose">
+            <strong>Primary Brand (Navy):</strong> <code>#003B73</code> / Dark <code>#002850</code> (Sidebar, หัวตาราง, Modal)<br>
+            <strong>Secondary Accent (Emerald):</strong> <code>#00856A</code> / Hover <code>#006E57</code> (Active Nav, Primary Action)<br>
+            <strong>Canvas &amp; Surfaces:</strong> <code>#F8FAFC</code> / Card <code>#FFFFFF</code> (<code>border-[#E2E8F0]</code>)<br>
+            <strong>Semantic Status:</strong> <code>#10B981</code> ปกติ • <code>#F59E0B</code> เฝ้าระวัง • <code>#EF4444</code> วิกฤต/เกิน SLA
+          </p>
+        </div>
+
+        <div class="cs-frame-dark" style="padding: 2rem; text-align: center; justify-content: center;" data-spring-reveal data-y="20" data-delay="80">
+          <h3 class="cs-section-title" style="font-size: 1.35rem; color: #ffffff;">Typography</h3>
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 0.4rem;">IBM Plex Sans Thai + <code>tabular-nums</code></p>
+          <div class="typo-specimen">
+            <span>H1</span>
+            <span>H2</span>
+            <span>09:45</span>
+          </div>
+        </div>
+
+        <div class="cs-surface-card" style="text-align: center;" data-spring-reveal data-y="20" data-delay="160">
+          <h3 class="cs-section-title" style="font-size: 1.35rem;">UI Stack &amp; Icons</h3>
+          <p style="font-size: 0.85rem; color: var(--muted);">Tailwind CSS • Recharts • Lucide Icons</p>
+          <div class="icon-specimen">
+            <span class="icon-specimen-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <span class="icon-specimen-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="icon-specimen-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mood-mockup-grid">
+        <div class="mood-left-col" data-spring-reveal data-y="24">
+          <div class="cs-surface-card" style="padding: 2rem;">
+            <h3 class="cs-section-title" style="font-size: 1.4rem;">Mood &amp; Clinical Clarity</h3>
+            <p class="cs-prose">สะท้อนภาพลักษณ์ระบบสาธารณสุขระดับกระทรวงฯ ที่น่าเชื่อถือ อ่านตัวเลขง่ายด้วย <code>tabular-nums</code> กับตัวเลข KPI, เวลาคิว, Masked CID, เลขใบประกอบฯ และค่าผล Lab ทุกจุด เพื่อลดความผิดพลาดในการแปลผลทางคลินิก</p>
+          </div>
+          <div class="mood-overlap-pair">
+            <div class="mood-card-img" data-zoomable><img src="../assets/HIS (1).jpg" alt="Hospital Workflow Context" /></div>
+            <div class="mood-card-img" data-zoomable><img src="../assets/HIS (2).jpg" alt="Clinical Dashboard Context" /></div>
+          </div>
+        </div>
+
+        <div class="mockup-spotlight" data-zoomable data-spring-reveal data-y="24" data-delay="120">
+          <span class="mockup-tag">R9 Health Connect Blueprint • Click to expand ↗</span>
+          <img src="../assets/HospiCore.jpg" alt="R9 Health Connect System Overview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 07: NEXT CASE STUDY ==================== -->
+    <section class="shell next-cs-section">
+      <a href="MediQueue.html" class="next-cs-card" data-spring-reveal data-y="20">
+        <div>
+          <div class="eyebrow eyebrow--dark" style="margin-bottom: 0.4rem;">
+            <span class="eyebrow-dot"></span>
+            <span>Next Case Study</span>
+          </div>
+          <div class="next-cs-title">MediQueue — Outpatient Queue &amp; Booking</div>
+        </div>
+        <span class="next-cs-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-cta-row">
+        <h2 class="footer-cta-title" data-line-reveal data-line-stagger="100">
+          <span class="line-clip"><span class="line-inner">มีโปรเจกต์ที่อยากพัฒนา</span></span>
+          <span class="line-clip"><span class="line-inner">ร่วมกันไหม?</span></span>
+        </h2>
+
+        <span class="pill-wrap" data-pill-root>
+          <button type="button" class="pill-btn pill-btn--light pill-btn--arrow" data-open-request>
+            <span>เริ่มต้นพูดคุยงาน</span>
+            <span class="pill-badge" data-arrow-dir="up-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </span>
+          </button>
+        </span>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">
+            <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+            <span>RailGun</span>
+          </div>
+          <p class="footer-tagline">Kantaphon Chapchainai — UX/UI Designer &amp; Frontend Enthusiast ผู้เชี่ยวชาญด้านระบบโรงพยาบาล EMR และ Enterprise Digital Architecture</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-list">
+            <li><a href="../index.html" class="anim-link" data-hover-link><span>home</span></a></li>
+            <li><a href="../projects.html" class="anim-link" data-hover-link><span>Project</span></a></li>
+            <li><a href="../about.html" class="anim-link" data-hover-link><span>About Me</span></a></li>
+            <li><a href="../contact.html" class="anim-link" data-hover-link><span>contact</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Sections</div>
+          <ul class="footer-col-list">
+            <li><a href="#overview" class="anim-link" data-hover-link><span>Overview</span></a></li>
+            <li><a href="#strategy" class="anim-link" data-hover-link><span>UX Strategy</span></a></li>
+            <li><a href="#design-thinking" class="anim-link" data-hover-link><span>Architecture</span></a></li>
+            <li><a href="#design-system" class="anim-link" data-hover-link><span>Design System</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-col-list">
+            <li><a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>LinkedIn</span></a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>GitHub</span></a></li>
+            <li><a href="mailto:kantaphonchapchainai@gmail.com" class="anim-link" data-hover-link><span>Email</span></a></li>
+            <li><a href="tel:0903283039" class="anim-link" data-hover-link><span>090-328-3039</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© 2026 Kantaphon (RailGun). All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="../projects.html" class="anim-link" data-hover-link data-link-small><span>All Projects</span></a>
+          <a href="../contact.html" class="anim-link" data-hover-link data-link-small><span>Contact</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">RAILGUN</div>
+  </footer>
+
+  <!-- ==================== IMAGE LIGHTBOX ==================== -->
+  <div id="cs-lightbox" class="cs-lightbox" role="dialog" aria-modal="true" aria-label="Image Zoom Viewer" aria-hidden="true">
+    <button type="button" id="cs-lb-close" class="cs-lb-close" aria-label="Close zoom viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <img id="cs-lb-img" alt="" class="cs-lb-img" />
+    <div class="cs-lb-bar">
+      <button type="button" id="cs-lb-prev" class="cs-lb-nav" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <span id="cs-lb-caption">Visual Artifact</span>
+      <button type="button" id="cs-lb-next" class="cs-lb-nav" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== NAV OVERLAY & REQUEST MODAL ==================== -->
+  <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div class="shell nav-overlay-top">
+      <div class="nav-overlay-brand">
+        <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        <span>RailGun</span>
+      </div>
+      <button type="button" id="close-menu-btn" class="nav-overlay-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Close</span>
+      </button>
+    </div>
+    <nav class="shell nav-overlay-body" aria-label="Fullscreen navigation">
+      <ul class="nav-overlay-list">
+        <li><a href="../index.html" class="nav-overlay-item" style="transition-delay: 80ms;"><span class="nav-overlay-idx">01</span><span class="nav-overlay-label">home</span></a></li>
+        <li><a href="../projects.html" class="nav-overlay-item" style="transition-delay: 125ms;"><span class="nav-overlay-idx">02</span><span class="nav-overlay-label">Project</span></a></li>
+        <li><a href="../about.html" class="nav-overlay-item" style="transition-delay: 170ms;"><span class="nav-overlay-idx">03</span><span class="nav-overlay-label">About Me</span></a></li>
+        <li><a href="../contact.html" class="nav-overlay-item" style="transition-delay: 215ms;"><span class="nav-overlay-idx">04</span><span class="nav-overlay-label">contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="shell nav-overlay-foot">
+      <span>Local time — <span data-live-time>9:41am</span></span>
+      <button type="button" id="menu-start-project" class="nav-overlay-cta"><span>Start a project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modal-form-view">
+        <div class="modal-head">
+          <div class="modal-eyebrow"><span class="modal-eyebrow-dot"></span><span>Start a project</span></div>
+          <h2 id="modal-heading" class="modal-title">Tell us what you're building.</h2>
+        </div>
+        <form id="request-form" class="modal-form">
+          <div><label for="req-name" class="modal-field-label">Name</label><input id="req-name" type="text" required placeholder="Your name" class="modal-input" /></div>
+          <div><label for="req-email" class="modal-field-label">Email</label><input id="req-email" type="email" required placeholder="you@company.com" class="modal-input" /></div>
+          <div><label for="req-project" class="modal-field-label">Project</label><textarea id="req-project" rows="4" required placeholder="A few words about your project, timeline, and goals." class="modal-input modal-textarea"></textarea></div>
+          <div class="modal-foot">
+            <span class="modal-note">We reply within one business day.</span>
+            <span class="pill-wrap" data-pill-root>
+              <button type="submit" id="req-submit-btn" class="pill-btn pill-btn--dark pill-btn--arrow">
+                <span id="req-submit-label">Send request</span>
+                <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
+      <div id="modal-success-view" class="modal-success">
+        <div class="modal-success-badge"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg></div>
+        <h2 class="modal-success-title">Request received</h2>
+        <p class="modal-success-text">Thanks for reaching out — we'll get back to you within one business day.</p>
+        <span class="pill-wrap" data-pill-root><button type="button" id="modal-done-btn" class="pill-btn pill-btn--dark pill-btn--plain"><span>Close</span></button></span>
+      </div>
+    </div>
+  </div>
+  <script defer src="script.js"></script>
+  <script defer src="../lang-switcher.js"></script>
+</body>
+</html>

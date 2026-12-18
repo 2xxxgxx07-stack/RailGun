@@ -1,747 +1,1655 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Me • RailGun (Kantaphon) | UX/UI Designer</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Google Fonts: Modern Plus Jakarta Sans + Anuphan (Modern Loopless Thai) + Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  
+  <meta name="description" content="ประวัติ ทักษะ ประสบการณ์การทำงาน และการศึกษาของ Kantaphon Chapchainai (RailGun) — UX/UI Designer ผู้เชี่ยวชาญด้านระบบโรงพยาบาลและ Enterprise Platform" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --font-display: 'Plus Jakarta Sans', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      --background: #0b0d12;
+      --foreground: #f3f2ef;
+      --ink: #07080c;
+      --muted: #9ca3af;
+      --subtle: #6b7280;
+      --line: rgba(255, 255, 255, 0.1);
+      --surface: #12151d;
+      --surface-2: #191d28;
+      --accent: #b15f2c;
+      --accent-from: #cf8047;
+      --accent-to: #97501f;
+      --hero-from: #0b0d12;
+      --hero-to: #12151d;
+      --radius-pill: 9999px;
+      --radius-card: 2rem;
+      --radius-card-sm: 1.25rem;
+      --radius-control: 0.875rem;
+      --text-watermark: 13rem;
+      --container-shell: 88rem;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
-      font-family: var(--font-body);
-      background-color: #f9f9fa;
-      color: #1a1c1d;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: 'Onest', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
-      letter-spacing: -0.015em;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
+    img { display: block; }
+    svg { display: block; width: 1em; height: 1em; flex-shrink: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
     }
 
-    .font-serif-display {
-      font-family: var(--font-display);
-      font-weight: 700;
-      letter-spacing: -0.035em;
+    /* rem-based Adaptive Grid */
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px)  { html { font-size: 4.444444vw; } }
+
+    .shell { max-width: var(--container-shell); margin-inline: auto; width: 100%; }
+
+    .skip-link {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link:focus {
+      position: fixed; left: 1rem; top: 1rem; z-index: 200; width: auto; height: auto;
+      margin: 0; overflow: visible; clip: auto; white-space: normal;
+      border-radius: var(--radius-control); background: var(--ink); padding: 0.5rem 1rem;
+      font-size: 0.875rem; color: #fff;
     }
 
-    /* Scroll progress bar - Luxury Emerald Glow */
-    #scroll-progress {
+    /* Shared Components */
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+    .eyebrow-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); flex-shrink: 0; }
+    .eyebrow--dark { color: rgba(243, 242, 239, 0.72); }
+    .eyebrow--dark .eyebrow-dot { background: var(--accent-from); }
+    .eyebrow--light { color: rgba(255, 255, 255, 0.75); }
+    .eyebrow--light .eyebrow-dot { background: var(--accent-from); }
+
+    .pill-wrap { display: inline-block; will-change: transform; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 0.75rem; border-radius: var(--radius-pill);
+      font-size: 0.875rem; font-weight: 500; white-space: nowrap;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .pill-btn--arrow { padding: 0.375rem 0.375rem 0.375rem 1.5rem; }
+    .pill-btn--plain { padding: 0.875rem 1.75rem; }
+    .pill-btn--dark { background: var(--accent-from); color: #0b0d12; font-weight: 600; }
+    .pill-btn--light { background: #f3f2ef; color: #0b0d12; font-weight: 600; }
+    .pill-btn--outline { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(18, 21, 29, 0.65); color: var(--foreground); }
+    .pill-badge {
+      width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+      border-radius: var(--radius-pill); font-size: 1rem; flex-shrink: 0;
+    }
+    .pill-btn--dark .pill-badge, .pill-btn--light .pill-badge { background: #0b0d12; color: #ffffff; }
+    .pill-btn--outline .pill-badge { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+
+    .anim-link { display: inline-flex; }
+    .anim-link span { display: inline-block; will-change: transform, opacity; }
+
+    .line-clip { display: block; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
+    .line-inner {
+      display: block; transform: translateY(105%); opacity: 0;
+      transition: transform 900ms cubic-bezier(0.215, 0.61, 0.355, 1),
+                  opacity 900ms cubic-bezier(0.215, 0.61, 0.355, 1);
+      will-change: transform, opacity;
+    }
+    .is-visible .line-inner { transform: translateY(0%); opacity: 1; }
+    [data-spring-reveal] { opacity: 0; will-change: transform, opacity; }
+
+    /* ==================== HEADER ==================== */
+    .site-header { position: fixed; inset-inline: 0; top: 0; z-index: 50; background: rgba(11, 13, 18, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 1.25rem; }
+    .brand-btn { display: inline-flex; align-items: center; }
+    .brand-inner {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem;
+      font-weight: 600; letter-spacing: -0.01em; will-change: transform; color: #ffffff;
+    }
+    .brand-inner svg { font-size: 1.25rem; color: var(--accent-from); }
+    .brand-sub { font-size: 0.75rem; font-weight: 500; color: rgba(255, 255, 255, 0.55); }
+
+    .primary-nav { display: none; }
+    .primary-nav ul { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; }
+    .nav-item-btn { display: inline-flex; align-items: center; gap: 0.375rem; padding-block: 0.25rem; color: #ffffff; }
+    .nav-item-label { display: inline-flex; align-items: center; gap: 0.35rem; opacity: 0.75; will-change: transform, opacity; }
+    .nav-item-btn[aria-current="page"] .nav-item-label { opacity: 1; font-weight: 600; }
+    .nav-active-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent-from); }
+
+    .header-right { display: flex; align-items: center; gap: 0.625rem; }
+    .clock-chip {
+      display: none; align-items: center; gap: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(8px);
+      border-radius: var(--radius-control); padding: 0.5rem 0.75rem;
+      font-size: 0.75rem; color: rgba(243, 242, 239, 0.75);
+    }
+    .clock-label { color: rgba(243, 242, 239, 0.48); }
+    .clock-time { min-width: 3.5rem; font-variant-numeric: tabular-nums; font-weight: 500; color: #ffffff; }
+    .clock-sep { color: rgba(255, 255, 255, 0.25); }
+    .clock-date { font-weight: 500; }
+
+    .menu-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(8px);
+      border-radius: var(--radius-control); color: #ffffff; transition: background-color 0.25s ease;
+    }
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .menu-btn-inner {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+      font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .menu-btn-inner svg { font-size: 0.875rem; }
+    .menu-btn-text { display: none; }
+
+    @media (min-width: 640px) { .header-inner { padding: 1.15rem 2rem; } .menu-btn-text { display: inline; } }
+    @media (min-width: 768px) { .clock-chip { display: flex; } }
+    @media (min-width: 1024px) { .primary-nav { display: flex; } }
+
+    /* ==================== ABOUT HERO ==================== */
+    .about-hero {
+      position: relative; overflow: hidden;
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      background: linear-gradient(180deg, rgba(18, 21, 29, 0.82) 0%, rgba(11, 13, 18, 0.92) 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 7.5rem 1.25rem 4.5rem;
+    }
+    .subpage-watermark {
+      position: absolute; inset-inline: 0; top: 3.5rem; z-index: 0;
+      text-align: center; pointer-events: none; user-select: none;
+      font-weight: 700; line-height: 1; font-size: var(--text-watermark);
+      color: rgba(255, 255, 255, 0.03); white-space: nowrap;
+    }
+    .about-hero-grid {
+      position: relative; z-index: 10;
+      display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center;
+    }
+    .portrait-card {
+      border-radius: var(--radius-card); background: var(--ink); padding: 0.875rem;
+      color: #ffffff; box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    .portrait-img-box {
+      aspect-ratio: 4 / 5; border-radius: var(--radius-card-sm); overflow: hidden; background: #181818;
+    }
+    .portrait-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .portrait-meta { padding: 1rem 0.5rem 0.25rem; }
+    .portrait-meta-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; font-weight: 600; }
+    .portrait-status {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 500; color: var(--accent-from);
+    }
+    .portrait-status-dot { width: 0.4rem; height: 0.4rem; border-radius: var(--radius-pill); background: var(--accent-from); }
+    .portrait-sub { font-size: 0.75rem; color: rgba(255, 255, 255, 0.55); margin-top: 0.25rem; }
+
+    /* Terminal Frame (Dark Ink + Burnt Orange Accent) */
+    .terminal-box {
+      width: 100%; background: var(--ink); border-radius: var(--radius-card);
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden; cursor: pointer;
+    }
+    .terminal-bar {
+      display: flex; height: 2.5rem; align-items: center; justify-content: space-between;
+      padding: 0 1.25rem; background: #181818; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .terminal-dots { display: flex; gap: 0.45rem; }
+    .terminal-dots span { width: 0.75rem; height: 0.75rem; border-radius: var(--radius-pill); }
+    .terminal-dots span:nth-child(1) { background: #ff5f56; }
+    .terminal-dots span:nth-child(2) { background: #ffbd2e; }
+    .terminal-dots span:nth-child(3) { background: #27c93f; }
+    .terminal-user { font-family: ui-monospace, monospace; font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); font-weight: 500; }
+    .terminal-tag { font-family: ui-monospace, monospace; font-size: 0.7rem; background: rgba(255,255,255,0.08); color: #fff; padding: 0.2rem 0.6rem; border-radius: 0.4rem; }
+    .terminal-body { padding: 1.75rem; }
+    .terminal-prompt {
+      display: flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem;
+      font-family: ui-monospace, monospace; font-size: 0.8rem;
+    }
+    .tp-user { color: var(--accent-from); }
+    .tp-loc { color: rgba(255, 255, 255, 0.5); }
+    .tp-bling { color: var(--accent); }
+    .tp-cmd { color: rgba(255, 255, 255, 0.85); }
+    .terminal-cursor {
+      display: inline-block; width: 0.5rem; height: 1.1em; background: var(--accent-from);
+      animation: termBlink 1s step-end infinite; vertical-align: -0.15em; margin-left: 0.25rem;
+    }
+    @keyframes termBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .terminal-h1 { font-size: 2rem; font-weight: 600; color: #ffffff; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1rem; min-height: 1.2em; }
+    .terminal-h1-sub { display: block; font-size: 1.25rem; font-weight: 400; color: rgba(255, 255, 255, 0.5); margin-top: 0.35rem; }
+    .terminal-bio { font-size: 0.875rem; color: rgba(255, 255, 255, 0.75); line-height: 1.7; min-height: 2rem; }
+    .terminal-greeting { font-weight: 600; color: var(--accent-from); margin-bottom: 0.5rem; }
+    .terminal-greeting span { font-weight: 400; color: rgba(255, 255, 255, 0.5); font-size: 0.8rem; }
+
+    .highlight-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1.25rem; }
+    .highlight-pill {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-control); padding: 0.875rem 1rem;
+    }
+    .highlight-pill small { display: block; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .highlight-pill strong { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--foreground); margin-top: 0.2rem; }
+
+    @media (min-width: 640px) {
+      .about-hero { padding: 9rem 2rem 5rem; }
+      .terminal-h1 { font-size: 2.75rem; }
+      .terminal-h1-sub { font-size: 1.5rem; }
+      .highlight-pills { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .about-hero-grid { grid-template-columns: 5fr 7fr; gap: 3rem; }
+    }
+
+    /* ==================== SECTIONS & CARDS ==================== */
+    .band-section { padding: 5rem 1.25rem; }
+    .band-head { margin-bottom: 2.5rem; }
+    .band-title { margin-top: 0.75rem; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+    @media (min-width: 640px) { .band-section { padding: 5.5rem 2rem; } .band-title { font-size: 2.75rem; } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .surface-card {
+      background: var(--surface); border-radius: var(--radius-card); padding: 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--line);
+    }
+    .dark-card {
+      background: var(--ink); color: #ffffff; border-radius: var(--radius-card); padding: 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .card-icon-box {
+      width: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill);
+      background: var(--ink); color: #ffffff; display: grid; place-items: center;
+      margin-bottom: 1.25rem; font-size: 1.15rem;
+    }
+    .dark-card .card-icon-box { background: rgba(255, 255, 255, 0.1); color: var(--accent-from); }
+    .card-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.875rem; }
+    .bullet-list { display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.8125rem; color: rgba(243, 242, 239, 0.78); }
+    .bullet-list li { display: flex; align-items: center; gap: 0.55rem; }
+    .bullet-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent-from); flex-shrink: 0; }
+    .card-note { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--muted); }
+
+    /* UX Artifact Gallery */
+    .gallery-card {
+      margin-top: 2rem; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-card); padding: 1.75rem;
+    }
+    .gallery-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 1rem; }
+    .gallery-6 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .gallery-thumb {
+      aspect-ratio: 1; border-radius: var(--radius-card-sm); overflow: hidden;
+      border: 1px solid var(--line); background: var(--surface);
+    }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .gallery-thumb:hover img { transform: scale(1.06); }
+    @media (min-width: 640px) { .gallery-6 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .gallery-6 { grid-template-columns: repeat(6, 1fr); } }
+
+    /* Tools Rows */
+    .tool-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.875rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .surface-card .tool-head { border-bottom-color: var(--line); }
+    .tool-rows { display: flex; flex-direction: column; gap: 0.75rem; }
+    .tool-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8125rem; }
+    .tool-name { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 500; }
+    .tool-name svg { font-size: 1rem; color: var(--accent); flex-shrink: 0; }
+    .dark-card .tool-name svg { color: var(--accent-from); }
+    .tool-badge {
+      font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: var(--radius-pill);
+      background: rgba(177, 95, 44, 0.14); color: var(--accent); font-weight: 500;
+    }
+    .dark-card .tool-badge { background: rgba(207, 128, 71, 0.2); color: var(--accent-from); }
+    .tool-level { font-size: 0.75rem; color: var(--muted); }
+
+    /* Experience Timeline Cards */
+    .exp-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-card); padding: 1.75rem;
+    }
+    .exp-head {
+      display: flex; flex-direction: column; gap: 0.5rem;
+      padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line);
+    }
+    .exp-badge {
+      display: inline-block; padding: 0.25rem 0.75rem; border-radius: var(--radius-pill);
+      font-size: 0.75rem; font-weight: 600; background: var(--ink); color: #ffffff; margin-bottom: 0.4rem;
+    }
+    .exp-badge--accent { background: var(--accent); }
+    .exp-role { font-size: 1.35rem; font-weight: 600; }
+    .exp-org { font-size: 0.8125rem; color: var(--muted); }
+    .exp-tag { font-size: 0.75rem; color: rgba(243, 242, 239, 0.6); font-weight: 500; }
+    .exp-desc { font-size: 0.9rem; color: rgba(243, 242, 239, 0.78); line-height: 1.7; margin-bottom: 1.5rem; }
+    .exp-photos { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .exp-photo { aspect-ratio: 16 / 9; border-radius: var(--radius-card-sm); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+    .exp-photo img { width: 100%; height: 100%; object-fit: cover; }
+    @media (min-width: 640px) {
+      .exp-card { padding: 2.25rem; }
+      .exp-head { flex-direction: row; align-items: center; justify-content: space-between; }
+      .exp-photos { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Education & Certificates */
+    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+    .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card-sm); padding: 1.5rem; }
+    .edu-date { font-size: 0.75rem; font-weight: 500; color: var(--muted); display: block; margin-bottom: 0.35rem; }
+    .edu-school { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .edu-program { font-size: 0.8125rem; font-weight: 500; color: var(--accent-from); margin-bottom: 0.65rem; }
+    .edu-desc { font-size: 0.8125rem; color: rgba(243, 242, 239, 0.72); line-height: 1.6; }
+
+    .cer-grid-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .cer-grid-bot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+    .cer-thumb { aspect-ratio: 4 / 3; border-radius: var(--radius-control); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+    .cer-grid-bot .cer-thumb { aspect-ratio: 1; }
+    .cer-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    @media (min-width: 1024px) { .edu-grid { grid-template-columns: 7fr 5fr; } }
+
+    /* Footer, NavOverlay, Modal */
+    .site-footer {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      background: var(--ink); color: #ffffff;
+    }
+    .footer-inner { position: relative; z-index: 10; padding: 5rem 1.25rem 2.5rem; }
+    .footer-cta-row { display: flex; flex-direction: column; gap: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4rem; }
+    .footer-cta-title { max-width: 16ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+    .footer-brand svg { font-size: 1.25rem; color: var(--accent-from); }
+    .footer-tagline { margin-top: 1rem; max-width: 22rem; font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+    .footer-col-title { margin-bottom: 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(255,255,255,0.4); }
+    .footer-col-list { display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
+    .footer-legal { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+    .footer-legal-links { display: flex; gap: 1.5rem; }
+    .footer-watermark { position: absolute; inset-inline: 0; bottom: -1.5rem; z-index: 0; text-align: center; pointer-events: none; user-select: none; font-weight: 700; line-height: 1; font-size: var(--text-watermark); color: rgba(255,255,255,0.05); white-space: nowrap; }
+    @media (min-width: 640px) { .footer-inner { padding: 5rem 2rem 2.5rem; } .footer-cta-title { font-size: 3rem; } .footer-legal { flex-direction: row; } }
+    @media (min-width: 768px) { .footer-cta-title { font-size: 3.75rem; } .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-inner { padding-top: 6rem; } .footer-cta-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } .footer-cols { grid-template-columns: repeat(4, 1fr); } }
+
+    .nav-overlay { position: fixed; inset: 0; z-index: 115; display: flex; flex-direction: column; background: var(--ink); color: #ffffff; opacity: 0; pointer-events: none; }
+    .nav-overlay.is-open { pointer-events: auto; }
+    .nav-overlay-top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; }
+    .nav-overlay-brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+    .nav-overlay-brand svg { font-size: 1.25rem; color: var(--accent-from); }
+    .nav-overlay-close { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-control); padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.7); }
+    .nav-overlay-close:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .nav-overlay-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-inline: 1.25rem; }
+    .nav-overlay-list { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-overlay-item { width: 100%; display: flex; align-items: baseline; gap: 1rem; padding-block: 0.5rem; text-align: left; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; transform: translateY(1rem); opacity: 0; transition: transform 0.5s ease-out, opacity 0.5s ease-out; }
+    .nav-overlay.is-open .nav-overlay-item { transform: translateY(0); opacity: 1; }
+    .nav-overlay-idx { font-size: 1rem; font-weight: 400; color: rgba(255,255,255,0.3); transition: color 0.3s ease; }
+    .nav-overlay-label { color: rgba(255,255,255,0.7); transition: color 0.3s ease; }
+    .nav-overlay-item:hover .nav-overlay-idx { color: var(--accent-from); }
+    .nav-overlay-item:hover .nav-overlay-label { color: #fff; }
+    .nav-overlay-foot { display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 1.25rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(255,255,255,0.45); }
+    .nav-overlay-cta { color: rgba(255,255,255,0.75); text-align: left; }
+    .nav-overlay-cta:hover { color: #fff; text-decoration: underline; }
+    @media (min-width: 640px) { .nav-overlay-top { padding: 1.5rem 2rem; } .nav-overlay-body { padding-inline: 2rem; } .nav-overlay-item { font-size: 3.75rem; } .nav-overlay-foot { flex-direction: row; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; } }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-end; justify-content: center; padding: 1rem; background: rgba(17,17,17,0.3); backdrop-filter: blur(16px); opacity: 0; pointer-events: none; }
+    .modal-backdrop.is-open { pointer-events: auto; }
+    .modal-panel { position: relative; width: 100%; max-width: 32rem; overflow: hidden; border-radius: var(--radius-card); background: var(--surface); color: var(--foreground); padding: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55), 0 0 0 1px var(--line); opacity: 0; transform: translateY(28px); }
+    .modal-close { position: absolute; right: 1rem; top: 1rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--surface-2); color: rgba(243,242,239,0.72); }
+    .modal-close:hover { background: var(--accent-from); color: #0b0d12; }
+    .modal-head { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.375rem; }
+    .modal-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgba(243,242,239,0.65); }
+    .modal-eyebrow-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent-from); }
+    .modal-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    .modal-form { display: flex; flex-direction: column; gap: 1rem; }
+    .modal-field-label { display: block; margin-bottom: 0.375rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(243,242,239,0.55); }
+    .modal-input { width: 100%; border: 1px solid var(--line); background: rgba(255,255,255,0.04); border-radius: var(--radius-control); padding: 0.75rem 1rem; font-family: inherit; font-size: 0.875rem; color: var(--foreground); outline: none; }
+    .modal-input:focus { border-color: var(--accent-from); background: rgba(255,255,255,0.08); }
+    .modal-textarea { resize: none; }
+    .modal-foot { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .modal-note { font-size: 0.75rem; color: rgba(243,242,239,0.45); }
+    .modal-success { display: none; flex-direction: column; align-items: center; text-align: center; padding-block: 2rem; gap: 1rem; }
+    .modal-success.is-active { display: flex; }
+    .modal-success-badge { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: var(--radius-pill); background: rgba(207,128,71,0.16); color: var(--accent-from); font-size: 1.5rem; }
+    .modal-success-title { font-size: 1.5rem; font-weight: 600; }
+    .modal-success-text { max-width: 32ch; font-size: 0.875rem; color: rgba(243,242,239,0.65); }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } .modal-panel { padding: 2rem; } .modal-title { font-size: 1.875rem; } }
+    #flow-wave-bg {
       position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #10b981 0%, #111827 50%, #10b981 100%);
-      background-size: 200% 100%;
-      width: 0%;
-      z-index: 100;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
-      transition: width 0.12s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Watermark text styling with smooth parallax */
-    .watermark-hero {
-      font-family: var(--font-body);
-      color: rgba(0, 0, 0, 0.032);
-      user-select: none;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      opacity: 0.45;
       pointer-events: none;
-      letter-spacing: 0.05em;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
+    }
+    main, .site-footer {
+      position: relative;
+      z-index: 1;
     }
 
-    /* Green pulse indicator */
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.4; }
-    }
-    .status-dot {
-      animation: pulse-dot 2s infinite ease-in-out;
-    }
-
-    /* Header Scrolled Elevation */
-    header.scrolled {
-      box-shadow: 0 10px 30px -10px rgba(17, 24, 39, 0.08);
-      background-color: rgba(249, 249, 250, 0.95);
-    }
-
-    /* Precision Card Elevation */
-    .editorial-card {
-      background-color: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.75rem;
-      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04), 0 6px 16px -4px rgba(17, 24, 39, 0.03);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-    }
-    .editorial-card:hover {
-      transform: translateY(-5px);
-      border-color: #d1d5db;
-      box-shadow: 0 4px 6px -1px rgba(17, 24, 39, 0.05), 0 20px 32px -8px rgba(17, 24, 39, 0.08);
-    }
-
-    /* Luxury Scroll Reveal System */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.96) translateY(24px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-scale.revealed {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-
-    /* Stagger Delays for Grid Children */
-    .stagger-1 { transition-delay: 0.08s; }
-    .stagger-2 { transition-delay: 0.16s; }
-    .stagger-3 { transition-delay: 0.24s; }
-    .stagger-4 { transition-delay: 0.32s; }
-    .stagger-5 { transition-delay: 0.40s; }
-    .stagger-6 { transition-delay: 0.48s; }
   </style>
 </head>
-<body class="antialiased selection:bg-black selection:text-white relative bg-[#f9f9fa]">
+<body>
 
-  <!-- Top Progress Bar -->
-  <div id="scroll-progress"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- ================= TOP HEADER / NAVBAR ================= -->
-  <header class="sticky top-0 z-40 w-full bg-[#f9f9fa]/90 backdrop-blur-md border-b border-[#e5e7eb] transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Logo / Identity -->
-      <a href="index.html" class="flex items-center gap-2 group">
-        <span class="w-2 h-2 rounded-full bg-[#10b981] status-dot"></span>
-        <span class="font-bold text-sm tracking-tight text-[#111827] group-hover:text-black">RailGun</span>
-        <span class="text-xs text-[#6b7280] font-normal hidden sm:inline-block">/ Kantaphon</span>
+  <!-- Fixed Three.js Flow Wave Light Background -->
+  <canvas id="flow-wave-bg" aria-hidden="true"></canvas>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="brand-btn">
+        <span class="brand-inner" data-hover-scale="1.04">
+          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
+          </svg>
+          <span>RailGun</span>
+          <span class="brand-sub">/ Kantaphon</span>
+        </span>
       </a>
 
-      <!-- Center Minimal Capsule Navigation -->
-      <nav class="hidden md:flex items-center gap-1 bg-white border border-[#e5e7eb] px-3 py-1.5 rounded-full shadow-sm text-xs font-medium text-[#45464c]">
-        <a href="index.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-          home
-        </a>
-        <a href="projects.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-          Project
-        </a>
-        <a href="about.html" class="px-3.5 py-1 rounded-full bg-[#111827] text-white transition-all flex items-center gap-1.5 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-          About Me
-        </a>
-        <a href="contact.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-          contact
-        </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>home</span></a></li>
+          <li><a href="projects.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>Project</span></a></li>
+          <li>
+            <a href="about.html" class="nav-item-btn" aria-current="page">
+              <span class="nav-item-label" data-hover-lift>
+                <span class="nav-active-dot" aria-hidden="true"></span>
+                <span>About Me</span>
+              </span>
+            </a>
+          </li>
+          <li><a href="contact.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>contact</span></a></li>
+        </ul>
       </nav>
 
-      <!-- Right Action & Mobile Toggle -->
-      <div class="flex items-center gap-2.5">
-        <a href="contact.html" class="inline-flex items-center gap-1.5 bg-[#111827] text-white text-xs font-medium px-4 py-2 rounded-md hover:bg-[#1f2937] transition-all shadow-sm">
-          <span>contact</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-[#111827] hover:bg-gray-100 rounded-md">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+      <div class="header-right">
+        <div class="clock-chip" aria-label="Local time">
+          <span class="clock-label">Local time</span>
+          <span class="clock-time" data-live-time>9:41am</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span class="clock-date" data-live-date>12 March, 2025</span>
+        </div>
+
+        <button type="button" id="open-menu-btn" class="menu-btn" aria-haspopup="dialog" aria-controls="nav-menu" aria-expanded="false">
+          <span class="menu-btn-inner" data-hover-scale="1.05">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <span class="menu-btn-text">Menu</span>
+          </span>
         </button>
       </div>
-
-    </div>
-
-    <!-- Mobile Drawer / Dropdown -->
-    <div id="mobile-menu-drawer" class="md:hidden hidden bg-white border-b border-[#e5e7eb] px-4 py-4 space-y-2 shadow-lg">
-      <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">home</a>
-      <a href="projects.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">Project</a>
-      <a href="about.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-[#111827] text-white">About Me</a>
-      <a href="contact.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">contact</a>
     </div>
   </header>
 
-  <!-- ================= MAIN CONTENT ================= -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-28">
+  <main id="main">
 
-    <!-- HERO SECTION -->
-    <section class="relative mb-20">
-      <!-- Watermark Background -->
-      <div class="absolute -top-10 left-0 right-0 overflow-hidden pointer-events-none select-none z-0">
-        <span class="text-[14vw] font-bold watermark-hero uppercase leading-none block tracking-tighter whitespace-nowrap">
-          PROFILE // ABOUT ME
-        </span>
-      </div>
+    <!-- ==================== ABOUT HERO ==================== -->
+    <section class="about-hero">
+      <div class="subpage-watermark" aria-hidden="true">ABOUT ME</div>
 
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-4 sm:pt-8">
-        
-        <!-- Left Portrait Showcase -->
-        <div class="lg:col-span-5 relative order-2 lg:order-1 reveal-scale">
-          <div class="relative bg-white border border-[#e5e7eb] rounded-2xl p-3 shadow-lg">
-            <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
-              <img src="assets/me (1).png" alt="Kantaphon Chapchainai" class="w-full h-full object-cover object-top">
+      <div class="shell about-hero-grid">
+        <!-- Left: Portrait Card -->
+        <div class="portrait-card" data-spring-reveal data-delay="80" data-y="20">
+          <div class="portrait-img-box">
+            <img src="assets/me (1).png" alt="Kantaphon Chapchainai" />
+          </div>
+          <div class="portrait-meta">
+            <div class="portrait-meta-top">
+              <span>Kantaphon Chapchainai</span>
+              <span class="portrait-status"><span class="portrait-status-dot"></span> Open to Work</span>
             </div>
+            <p class="portrait-sub">Bangkok, Thailand • UX/UI Designer &amp; Design System Specialist</p>
+          </div>
+        </div>
 
-            <div class="p-4 bg-white space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#111827]">Kantaphon Chapchainai</span>
-                <span class="text-emerald-700 font-medium flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Open to Work</span>
+        <!-- Right: Terminal Bio -->
+        <div data-spring-reveal data-delay="160" data-y="20">
+          <div class="eyebrow eyebrow--dark" style="margin-bottom: 1rem;">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>UX/UI Designer • Healthcare &amp; Enterprise Systems</span>
+          </div>
+
+          <div id="terminal-window" class="terminal-box" title="คลิกเพื่อข้ามเอฟเฟกต์การพิมพ์">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="terminal-user">kantaphon@railgun: ~/about</span>
+              <span class="terminal-tag">bash</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-prompt">
+                <span class="tp-user">railgun@portfolio:</span>
+                <span class="tp-loc">~</span>
+                <span class="tp-bling">$</span>
+                <span id="term-cmd" class="tp-cmd"></span>
+                <span id="term-cursor" class="terminal-cursor"></span>
               </div>
-              <p class="text-[11px] text-[#76777d]">Bangkok, Thailand • UX/UI Designer & Design System Specialist</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- Right Hero Bio -->
-        <div class="lg:col-span-7 space-y-6 order-1 lg:order-2 reveal stagger-1">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>UX/UI Designer • Healthcare & Enterprise Systems</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl font-serif-display text-[#111827] leading-[1.15] tracking-tight">
-            Hi, I'm Kantaphon.<br>
-            <span class="text-gray-400 font-normal">Crafting purposeful digital experiences.</span>
-          </h1>
-
-          <!-- Greeting Box -->
-          <div class="editorial-card p-6 border-l-4 border-l-[#111827]">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-[#111827] mb-2 flex items-center gap-2">
-              <span>สวัสดีครับ</span>
-              <span class="text-xs text-[#76777d] font-normal">(เรียกผมว่า "กันต์" ก็ได้ครับ)</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed">
-              ผมเป็น UX/UI Designer ที่มีความเชี่ยวชาญในการออกแบบผลิตภัณฑ์ระบบโรงพยาบาลและ Enterprise Platform ที่มีความซับซ้อนสูง ให้กลายเป็นหน้าจอที่ใช้งานง่าย มีประสิทธิภาพ และสอดคล้องกับการทำงานจริงของบุคลากรหน้างาน ผมให้ความสำคัญกับการรับฟังความคิดเห็นจากคนในทีม เพราะความสำเร็จที่ยั่งยืนเกิดจากการทำงานร่วมกันเป็นทีมเดียวกันครับ
-            </p>
-          </div>
-
-          <!-- Quick Highlight Pills -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-            <div class="bg-white border border-[#e5e7eb] rounded-lg p-3">
-              <span class="text-[10px] uppercase font-semibold text-[#76777d] block">Focus</span>
-              <span class="text-xs font-bold text-[#111827]">Healthcare & EMR</span>
-            </div>
-            <div class="bg-white border border-[#e5e7eb] rounded-lg p-3">
-              <span class="text-[10px] uppercase font-semibold text-[#76777d] block">Collaboration</span>
-              <span class="text-xs font-bold text-[#111827]">BA / SA / Dev Team</span>
-            </div>
-            <div class="bg-white border border-[#e5e7eb] rounded-lg p-3">
-              <span class="text-[10px] uppercase font-semibold text-[#76777d] block">Mindset</span>
-              <span class="text-xs font-bold text-[#111827]">Data & User-Driven</span>
+              <h1 id="term-h1" class="terminal-h1"></h1>
+              <div id="term-desc" class="terminal-bio"></div>
             </div>
           </div>
 
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CORE SKILLS SECTION -->
-    <section class="mb-24">
-      <div class="flex items-center gap-2 mb-2 reveal">
-        <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#76777d]">Skillsets</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl font-serif-display text-[#111827] mb-8 reveal">
-        ทักษะและความเชี่ยวชาญหลัก
-      </h2>
-
-      <!-- 3 Core Skill Cards with Staggered Motion -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-        
-        <!-- Card 1: UX Design -->
-        <div class="editorial-card p-6 flex flex-col justify-between reveal stagger-1">
-          <div>
-            <div class="w-10 h-10 rounded-lg bg-[#f3f4f6] flex items-center justify-center text-[#111827] mb-4">
-              <i data-lucide="compass" class="w-5 h-5"></i>
+          <div class="highlight-pills">
+            <div class="highlight-pill">
+              <small>Focus</small>
+              <strong>Healthcare &amp; EMR</strong>
             </div>
-            <h3 class="text-base font-bold text-[#111827] mb-3">UX Design</h3>
-            <ul class="space-y-2 text-xs text-[#45464c]">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> User Research & Interviews</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> User Flow & Task Analysis</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Information Architecture</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Wireframing (Low-Fi)</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Interactive Prototyping</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Usability Testing</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Design Thinking Process</li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] text-[#76777d]">
-            Focus: ลดความสับสนและข้อผิดพลาดในการทำงาน
-          </div>
-        </div>
-
-        <!-- Card 2: UI Design -->
-        <div class="editorial-card p-6 flex flex-col justify-between reveal stagger-2">
-          <div>
-            <div class="w-10 h-10 rounded-lg bg-[#f3f4f6] flex items-center justify-center text-[#111827] mb-4">
-              <i data-lucide="palette" class="w-5 h-5"></i>
+            <div class="highlight-pill">
+              <small>Collaboration</small>
+              <strong>BA / SA / Dev Team</strong>
             </div>
-            <h3 class="text-base font-bold text-[#111827] mb-3">UI Design</h3>
-            <ul class="space-y-2 text-xs text-[#45464c]">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Visual Design & Aesthetics</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Design System & UI Libraries</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Responsive & Adaptive Layout</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Component Token Architecture</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Micro-interaction Design</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Typography & Visual Hierarchy</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Accessibility (WCAG 2.1)</li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] text-[#76777d]">
-            Focus: ความสวยงาม ทันสมัย และอ่านง่ายสบายตา
-          </div>
-        </div>
-
-        <!-- Card 3: Product Thinking -->
-        <div class="editorial-card p-6 flex flex-col justify-between reveal stagger-3">
-          <div>
-            <div class="w-10 h-10 rounded-lg bg-[#f3f4f6] flex items-center justify-center text-[#111827] mb-4">
-              <i data-lucide="brain" class="w-5 h-5"></i>
+            <div class="highlight-pill">
+              <small>Mindset</small>
+              <strong>Data &amp; User-Driven</strong>
             </div>
-            <h3 class="text-base font-bold text-[#111827] mb-3">Product Thinking</h3>
-            <ul class="space-y-2 text-xs text-[#45464c]">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Strategic Problem Solving</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> User-Centered Design (UCD)</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Business & User Need Alignment</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Requirement Analysis & PRD</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Feature Prioritization (MoSCoW)</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Cross-functional Collaboration</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span> Developer Handoff Quality</li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] text-[#76777d]">
-            Focus: ตอบโจทย์เป้าหมายธุรกิจและแก้ปัญหาผู้ใช้จริง
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 6 UX Artifact Screenshots Gallery -->
-      <div class="editorial-card p-6 reveal">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#76777d] mb-4">Design Artifacts & Wireframing Gallery</h4>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-          <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-            <img src="assets/Abount me UX  (12).jpg" alt="UX Artifact" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-            <img src="assets/Abount me UX  (2).jpg" alt="UX Artifact" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-            <img src="assets/Abount me UX  (4).jpg" alt="UX Artifact" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-            <img src="assets/Abount me UX  (9).jpg" alt="UX Artifact" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-            <img src="assets/Abount me UX  (7).jpg" alt="UX Artifact" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-            <img src="assets/Abount me UX  (11).jpg" alt="UX Artifact" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TOOLS & TECHNOLOGIES SECTION -->
-    <section class="mb-24">
-      <div class="flex items-center gap-2 mb-2 reveal">
-        <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#76777d]">Stack & Capabilities</span>
+    <!-- ==================== CORE SKILLS ==================== -->
+    <section class="shell band-section">
+      <div class="band-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>Skillsets</span>
+        </div>
+        <h2 class="band-title" data-line-reveal data-delay="80">
+          <span class="line-clip"><span class="line-inner">ทักษะและความเชี่ยวชาญหลัก</span></span>
+        </h2>
       </div>
-      <h2 class="text-3xl sm:text-4xl font-serif-display text-[#111827] mb-8 reveal">
-        เครื่องมือและเทคโนโลยีที่เชี่ยวชาญ (13 Programs)
-      </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <!-- Group 1: Design & Prototyping -->
-        <div class="editorial-card p-6 reveal stagger-1">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-            <h3 class="text-sm font-bold text-[#111827]">Design & Prototyping</h3>
-            <span class="text-[11px] font-mono text-[#76777d]">6 Tools</span>
+      <div class="grid-3">
+        <!-- UX Design -->
+        <div class="surface-card" data-spring-reveal data-y="24" data-delay="0">
+          <div>
+            <div class="card-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <h3 class="card-title">UX Design</h3>
+            <ul class="bullet-list">
+              <li><span class="bullet-dot"></span>User Research &amp; Interviews</li>
+              <li><span class="bullet-dot"></span>User Flow &amp; Task Analysis</li>
+              <li><span class="bullet-dot"></span>Information Architecture</li>
+              <li><span class="bullet-dot"></span>Wireframing (Low-Fi)</li>
+              <li><span class="bullet-dot"></span>Interactive Prototyping</li>
+              <li><span class="bullet-dot"></span>Usability Testing</li>
+              <li><span class="bullet-dot"></span>Design Thinking Process</li>
+            </ul>
           </div>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="figma" class="w-4 h-4 text-[#111827]"></i> Figma</span>
-              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Expert</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="layout" class="w-4 h-4 text-[#76777d]"></i> FigJam</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Advanced</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="image" class="w-4 h-4 text-[#76777d]"></i> Adobe Photoshop</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Advanced</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="pen-tool" class="w-4 h-4 text-[#76777d]"></i> Adobe Illustrator</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Advanced</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-[#76777d]"></i> Adobe XD</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Proficient</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="video" class="w-4 h-4 text-[#76777d]"></i> Premiere Pro</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Proficient</span>
-            </div>
-          </div>
+          <div class="card-note">Focus: ลดความสับสนและข้อผิดพลาดในการทำงาน</div>
         </div>
 
-        <!-- Group 2: Frontend & Engineering -->
-        <div class="editorial-card p-6 reveal stagger-2">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-            <h3 class="text-sm font-bold text-[#111827]">Frontend Engineering</h3>
-            <span class="text-[11px] font-mono text-[#76777d]">5 Stacks</span>
+        <!-- UI Design -->
+        <div class="dark-card" data-spring-reveal data-y="24" data-delay="100">
+          <div>
+            <div class="card-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </div>
+            <h3 class="card-title">UI Design</h3>
+            <ul class="bullet-list" style="color: rgba(255,255,255,0.75);">
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Visual Design &amp; Aesthetics</li>
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Design System &amp; UI Libraries</li>
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Responsive &amp; Adaptive Layout</li>
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Component Token Architecture</li>
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Micro-interaction Design</li>
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Typography &amp; Visual Hierarchy</li>
+              <li><span class="bullet-dot" style="background: var(--accent-from);"></span>Accessibility (WCAG 2.1)</li>
+            </ul>
           </div>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-[#111827]"></i> HTML5 & Semantic Web</span>
-              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Expert</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-[#76777d]"></i> CSS3 & Modern Flex/Grid</span>
-              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Expert</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="wind" class="w-4 h-4 text-[#76777d]"></i> Tailwind CSS</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Advanced</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="file-code" class="w-4 h-4 text-[#76777d]"></i> JavaScript (ES6+)</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Proficient</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="component" class="w-4 h-4 text-[#76777d]"></i> React & Components</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Proficient</span>
-            </div>
-          </div>
+          <div class="card-note" style="border-top-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.5);">Focus: ความสวยงาม ทันสมัย และอ่านง่ายสบายตา</div>
         </div>
 
-        <!-- Group 3: Productivity & Workflow -->
-        <div class="editorial-card p-6 reveal stagger-3">
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-            <h3 class="text-sm font-bold text-[#111827]">Workflow & AI Tools</h3>
-            <span class="text-[11px] font-mono text-[#76777d]">2 + AI</span>
+        <!-- Product Thinking -->
+        <div class="surface-card" data-spring-reveal data-y="24" data-delay="200">
+          <div>
+            <div class="card-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+            </div>
+            <h3 class="card-title">Product Thinking</h3>
+            <ul class="bullet-list">
+              <li><span class="bullet-dot"></span>Strategic Problem Solving</li>
+              <li><span class="bullet-dot"></span>User-Centered Design (UCD)</li>
+              <li><span class="bullet-dot"></span>Business &amp; User Need Alignment</li>
+              <li><span class="bullet-dot"></span>Requirement Analysis &amp; PRD</li>
+              <li><span class="bullet-dot"></span>Feature Prioritization (MoSCoW)</li>
+              <li><span class="bullet-dot"></span>Cross-functional Collaboration</li>
+              <li><span class="bullet-dot"></span>Developer Handoff Quality</li>
+            </ul>
           </div>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-[#111827]"></i> Notion</span>
-              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Documentation</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="github" class="w-4 h-4 text-[#76777d]"></i> GitHub & Git Versioning</span>
-              <span class="text-[11px] font-mono text-[#76777d]">Collaboration</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[#111827] flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-[#76777d]"></i> Antigravity & LLM Tools</span>
-              <span class="text-[11px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Agentic Workflow</span>
-            </div>
-          </div>
+          <div class="card-note">Focus: ตอบโจทย์เป้าหมายธุรกิจและแก้ปัญหาผู้ใช้จริง</div>
         </div>
+      </div>
 
+      <!-- 6 UX Artifacts Gallery -->
+      <div class="gallery-card" data-spring-reveal data-y="24" data-delay="120">
+        <div class="gallery-label">Design Artifacts &amp; Wireframing Gallery</div>
+        <div class="gallery-6">
+          <div class="gallery-thumb"><img src="assets/Abount me UX  (12).jpg" alt="UX Artifact 1" /></div>
+          <div class="gallery-thumb"><img src="assets/Abount me UX  (2).jpg" alt="UX Artifact 2" /></div>
+          <div class="gallery-thumb"><img src="assets/Abount me UX  (4).jpg" alt="UX Artifact 3" /></div>
+          <div class="gallery-thumb"><img src="assets/Abount me UX  (9).jpg" alt="UX Artifact 4" /></div>
+          <div class="gallery-thumb"><img src="assets/Abount me UX  (7).jpg" alt="UX Artifact 5" /></div>
+          <div class="gallery-thumb"><img src="assets/Abount me UX  (11).jpg" alt="UX Artifact 6" /></div>
+        </div>
       </div>
     </section>
 
-    <!-- WORK EXPERIENCE SECTION -->
-    <section class="mb-24">
-      <div class="flex items-center gap-2 mb-2 reveal">
-        <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#76777d]">Career History</span>
+    <!-- ==================== TOOLS & TECHNOLOGIES ==================== -->
+    <section class="shell band-section" style="padding-top: 0;">
+      <div class="band-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>Stack &amp; Capabilities</span>
+        </div>
+        <h2 class="band-title" data-line-reveal data-delay="80">
+          <span class="line-clip"><span class="line-inner">เครื่องมือและเทคโนโลยีที่เชี่ยวชาญ (13 Programs)</span></span>
+        </h2>
       </div>
-      <h2 class="text-3xl sm:text-4xl font-serif-display text-[#111827] mb-8 reveal">
-        ประสบการณ์การทำงาน
-      </h2>
 
-      <div class="space-y-8">
-        
-        <!-- Experience 1: Current -->
-        <div class="editorial-card p-6 sm:p-8 reveal stagger-1">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-gray-100">
+      <div class="grid-3">
+        <!-- Group 1 -->
+        <div class="surface-card" data-spring-reveal data-y="24" data-delay="0">
+          <div>
+            <div class="tool-head">
+              <strong>Design &amp; Prototyping</strong>
+              <span class="tool-level">6 Tools</span>
+            </div>
+            <div class="tool-rows">
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg> Figma</span><span class="tool-badge">Expert</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg> FigJam</span><span class="tool-level">Advanced</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Adobe Photoshop</span><span class="tool-level">Advanced</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg> Adobe Illustrator</span><span class="tool-level">Advanced</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Adobe XD</span><span class="tool-level">Proficient</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Premiere Pro</span><span class="tool-level">Proficient</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2 -->
+        <div class="dark-card" data-spring-reveal data-y="24" data-delay="100">
+          <div>
+            <div class="tool-head">
+              <strong>Frontend Engineering</strong>
+              <span class="tool-level" style="color: rgba(255,255,255,0.5);">5 Stacks</span>
+            </div>
+            <div class="tool-rows">
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg> HTML5 &amp; Semantic Web</span><span class="tool-badge">Expert</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> CSS3 &amp; Modern Flex/Grid</span><span class="tool-badge">Expert</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg> Tailwind CSS</span><span class="tool-level" style="color: rgba(255,255,255,0.6);">Advanced</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/></svg> JavaScript (ES6+)</span><span class="tool-level" style="color: rgba(255,255,255,0.6);">Proficient</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5 9 12l-3.5 3.5L2 12l3.5-3.5Z"/><path d="m12 2 3.5 3.5L12 9 8.5 5.5 12 2Z"/><path d="M18.5 8.5 22 12l-3.5 3.5L15 12l3.5-3.5Z"/><path d="m12 15 3.5 3.5L12 22l-3.5-3.5L12 15Z"/></svg> React &amp; Components</span><span class="tool-level" style="color: rgba(255,255,255,0.6);">Proficient</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3 -->
+        <div class="surface-card" data-spring-reveal data-y="24" data-delay="200">
+          <div>
+            <div class="tool-head">
+              <strong>Workflow &amp; AI Tools</strong>
+              <span class="tool-level">2 + AI</span>
+            </div>
+            <div class="tool-rows">
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Notion</span><span class="tool-badge">Documentation</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub &amp; Git Versioning</span><span class="tool-level">Collaboration</span></div>
+              <div class="tool-row"><span class="tool-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg> Antigravity &amp; LLM Tools</span><span class="tool-badge">Agentic Workflow</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORK EXPERIENCE ==================== -->
+    <section class="shell band-section" style="padding-top: 0;">
+      <div class="band-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>Career History</span>
+        </div>
+        <h2 class="band-title" data-line-reveal data-delay="80">
+          <span class="line-clip"><span class="line-inner">ประสบการณ์การทำงาน</span></span>
+        </h2>
+      </div>
+
+      <div class="exp-stack">
+        <!-- Exp 1 -->
+        <article class="exp-card" data-spring-reveal data-y="28" data-delay="0">
+          <div class="exp-head">
             <div>
-              <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 inline-block mb-1">ปัจจุบัน</span>
-              <h3 class="text-xl font-bold text-[#111827]">UX/UI Designer</h3>
-              <p class="text-xs text-[#76777d]">Healthcare Application Development</p>
+              <span class="exp-badge exp-badge--accent">ปัจจุบัน</span>
+              <h3 class="exp-role">UX/UI Designer</h3>
+              <p class="exp-org">Healthcare Application Development</p>
             </div>
-            <span class="text-xs font-mono text-[#76777d]">Hospital Platform Project</span>
+            <span class="exp-tag">Hospital Platform Project</span>
           </div>
-
-          <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed mb-6">
+          <p class="exp-desc">
             ออกแบบและพัฒนา UX/UI สำหรับผลิตภัณฑ์ด้านโรงพยาบาล โดยวิเคราะห์ Workflow และการทำงานจริงของบุคลากรแต่ละบทบาท ร่วมกับ TA, BA และ SA ในการระดมความคิด วิเคราะห์ Pain Point และออกแบบแนวทางแก้ไขที่ตอบโจทย์ผู้ใช้งาน เปลี่ยนความต้องการทางธุรกิจและกระบวนการทำงานที่ซับซ้อน ให้เป็น User Flow และ Interface ที่ใช้งานง่าย มีประสิทธิภาพ พร้อมทำงานร่วมกับทีม Developer อย่างใกล้ชิดเพื่อส่งมอบ Design ที่สอดคล้องกับระบบจริง
           </p>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div class="aspect-[16/9] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-              <img src="assets/Abount me EXP (3).jpg" alt="Experience Photo 1" class="w-full h-full object-cover">
-            </div>
-            <div class="aspect-[16/9] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-              <img src="assets/Abount me EXP (11).jpg" alt="Experience Photo 2" class="w-full h-full object-cover">
-            </div>
+          <div class="exp-photos">
+            <div class="exp-photo"><img src="assets/Abount me EXP (3).jpg" alt="Experience Photo 1" /></div>
+            <div class="exp-photo"><img src="assets/Abount me EXP (11).jpg" alt="Experience Photo 2" /></div>
           </div>
-        </div>
+        </article>
 
-        <!-- Experience 2: 2025 -->
-        <div class="editorial-card p-6 sm:p-8 reveal stagger-2">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-gray-100">
+        <!-- Exp 2 -->
+        <article class="exp-card" data-spring-reveal data-y="28" data-delay="80">
+          <div class="exp-head">
             <div>
-              <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-[#45464c] inline-block mb-1">2025</span>
-              <h3 class="text-xl font-bold text-[#111827]">UX/UI Designer</h3>
-              <p class="text-xs text-[#76777d]">Enterprise Digital Solutions</p>
+              <span class="exp-badge">2025</span>
+              <h3 class="exp-role">UX/UI Designer</h3>
+              <p class="exp-org">Enterprise Digital Solutions</p>
             </div>
-            <span class="text-xs font-mono text-[#76777d]">Internal Systems & Branding</span>
+            <span class="exp-tag">Internal Systems &amp; Branding</span>
           </div>
-
-          <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed mb-6">
+          <p class="exp-desc">
             ออกแบบ UI ตาม Requirement และโจทย์ที่ได้รับมอบหมาย ให้สอดคล้องกับการใช้งานจริงภายในองค์กร ระดมความคิดและแลกเปลี่ยนแนวทางแก้ไขปัญหาร่วมกับทีมออกแบบและทีมพัฒนา เพื่อให้ได้ Solution ที่เหมาะสม จัดทำ Graphic Design และสื่อประกอบต่าง ๆ เพื่อสนับสนุนการสื่อสารและการทำงานภายในองค์กร
           </p>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div class="aspect-[16/9] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-              <img src="assets/Abount me EXP (8).jpg" alt="Experience Photo 3" class="w-full h-full object-cover">
-            </div>
-            <div class="aspect-[16/9] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-              <img src="assets/Abount me EXP (10).jpg" alt="Experience Photo 4" class="w-full h-full object-cover">
-            </div>
+          <div class="exp-photos">
+            <div class="exp-photo"><img src="assets/Abount me EXP (8).jpg" alt="Experience Photo 3" /></div>
+            <div class="exp-photo"><img src="assets/Abount me EXP (10).jpg" alt="Experience Photo 4" /></div>
           </div>
-        </div>
+        </article>
 
-        <!-- Experience 3: 2021 -->
-        <div class="editorial-card p-6 sm:p-8 reveal stagger-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-gray-100">
+        <!-- Exp 3 -->
+        <article class="exp-card" data-spring-reveal data-y="28" data-delay="160">
+          <div class="exp-head">
             <div>
-              <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-[#45464c] inline-block mb-1">2021</span>
-              <h3 class="text-xl font-bold text-[#111827]">ผู้ช่วยฝ่ายอำนวยการยุทธการ</h3>
-              <p class="text-xs text-[#76777d]">Graphic Design & Media Production</p>
+              <span class="exp-badge">2021</span>
+              <h3 class="exp-role">ผู้ช่วยฝ่ายอำนวยการยุทธการ</h3>
+              <p class="exp-org">Graphic Design &amp; Media Production</p>
             </div>
-            <span class="text-xs font-mono text-[#76777d]">Visual Communication</span>
+            <span class="exp-tag">Visual Communication</span>
           </div>
-
-          <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed mb-6">
+          <p class="exp-desc">
             ปฏิบัติหน้าที่ด้าน Graphic Design และ Video Editing ตามที่ได้รับมอบหมาย เพื่อสนับสนุนภารกิจและการดำเนินงานของหน่วยงาน ออกแบบสื่อประชาสัมพันธ์ เอกสาร และภาพประกอบ รวมถึงตัดต่อวิดีโอสำหรับกิจกรรมและการฝึกอบรมต่าง ๆ ประสานงานและทำงานร่วมกับทีมเพื่อจัดทำสื่อและสนับสนุนภารกิจให้มีความถูกต้อง ชัดเจน
           </p>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div class="aspect-[16/9] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-              <img src="assets/Abount me EXP (5).jpg" alt="Experience Photo 5" class="w-full h-full object-cover">
-            </div>
-            <div class="aspect-[16/9] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-              <img src="assets/Abount me EXP (4).jpg" alt="Experience Photo 6" class="w-full h-full object-cover">
-            </div>
+          <div class="exp-photos">
+            <div class="exp-photo"><img src="assets/Abount me EXP (5).jpg" alt="Experience Photo 5" /></div>
+            <div class="exp-photo"><img src="assets/Abount me EXP (4).jpg" alt="Experience Photo 6" /></div>
           </div>
-        </div>
-
+        </article>
       </div>
     </section>
 
-    <!-- EDUCATION & CERTIFICATES SECTION -->
-    <section class="mb-24">
-      <div class="flex items-center gap-2 mb-2 reveal">
-        <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#76777d]">Background</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl font-serif-display text-[#111827] mb-8 reveal">
-        การศึกษาและประกาศนียบัตร
-      </h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Education Cards -->
-        <div class="lg:col-span-7 space-y-4">
-          
-          <div class="editorial-card p-6 reveal stagger-1">
-            <span class="text-[11px] font-mono text-[#76777d] block mb-1">MAY 2024 – APR 2025</span>
-            <h3 class="text-base font-bold text-[#111827]">Southeast Asia University × WeStride Bootcamp</h3>
-            <p class="text-xs font-medium text-emerald-700 mb-2">UX/UI Designer & Developer Program</p>
-            <p class="text-xs text-[#45464c] leading-relaxed">
-              หลักสูตรเข้มข้นที่เน้นการปฏิบัติจริงด้าน UX/UI Design, User Research, Design Thinking, Prototyping และ Front-end Web Development ผ่านโปรเจกต์และการแก้ปัญหาตามโจทย์ทางธุรกิจจริง
-            </p>
-          </div>
-
-          <div class="editorial-card p-6 reveal stagger-2">
-            <span class="text-[11px] font-mono text-[#76777d] block mb-1">AUG – OCT 2022</span>
-            <h3 class="text-base font-bold text-[#111827]">Mahidol University</h3>
-            <p class="text-xs font-medium text-emerald-700 mb-2">UX Design for Mobile Application Development</p>
-            <p class="text-xs text-[#45464c] leading-relaxed">
-              ศึกษาหลักการออกแบบประสบการณ์ผู้ใช้สำหรับสมาร์ตโฟนและแท็บเล็ต ครอบคลุม User-Centered Design, Wireframing, และหลักการ Usability & Accessibility บนอุปกรณ์เคลื่อนที่
-            </p>
-          </div>
-
-          <div class="editorial-card p-6 reveal stagger-3">
-            <span class="text-[11px] font-mono text-[#76777d] block mb-1">APR 2016 – OCT 2019</span>
-            <h3 class="text-base font-bold text-[#111827]">Vocational College Chiang Rai</h3>
-            <p class="text-xs font-medium text-emerald-700 mb-2">Faculty of Fine Arts and Design — Design Program (GPA 3.20)</p>
-            <p class="text-xs text-[#45464c] leading-relaxed">
-              ศึกษาพื้นฐานการออกแบบศิลปะประยุกต์ การสื่อสารด้วยภาพ (Visual Communication), Graphic Design, Composition, Typography และทักษะการแก้ปัญหาเชิงสร้างสรรค์
-            </p>
-          </div>
-
+    <!-- ==================== EDUCATION & CERTIFICATES ==================== -->
+    <section class="shell band-section" style="padding-top: 0;">
+      <div class="band-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>Background</span>
         </div>
+        <h2 class="band-title" data-line-reveal data-delay="80">
+          <span class="line-clip"><span class="line-inner">การศึกษาและประกาศนียบัตร</span></span>
+        </h2>
+      </div>
 
-        <!-- Certificates Gallery -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="editorial-card p-6 reveal stagger-2">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#76777d] mb-4">Certifications & Credentials</h4>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="aspect-[4/3] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (4).jpg" alt="Certificate 1" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/3] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (2).jpg" alt="Certificate 2" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/3] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (3).jpg" alt="Certificate 3" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-[4/3] rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (5).jpg" alt="Certificate 4" class="w-full h-full object-cover">
-              </div>
-            </div>
-            <div class="grid grid-cols-3 gap-2 mt-3">
-              <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (6).jpg" alt="Certificate 5" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (7).jpg" alt="Certificate 6" class="w-full h-full object-cover">
-              </div>
-              <div class="aspect-square rounded-lg overflow-hidden border border-[#e5e7eb] bg-gray-50">
-                <img src="assets/Abount me cer (8).jpg" alt="Certificate 7" class="w-full h-full object-cover">
-              </div>
-            </div>
+      <div class="edu-grid">
+        <div class="edu-list">
+          <div class="edu-card" data-spring-reveal data-y="20" data-delay="0">
+            <span class="edu-date">MAY 2024 – APR 2025</span>
+            <h3 class="edu-school">Southeast Asia University × WeStride Bootcamp</h3>
+            <p class="edu-program">UX/UI Designer &amp; Developer Program</p>
+            <p class="edu-desc">หลักสูตรเข้มข้นที่เน้นการปฏิบัติจริงด้าน UX/UI Design, User Research, Design Thinking, Prototyping และ Front-end Web Development ผ่านโปรเจกต์และการแก้ปัญหาตามโจทย์ทางธุรกิจจริง</p>
+          </div>
+
+          <div class="edu-card" data-spring-reveal data-y="20" data-delay="80">
+            <span class="edu-date">AUG – OCT 2022</span>
+            <h3 class="edu-school">Mahidol University</h3>
+            <p class="edu-program">UX Design for Mobile Application Development</p>
+            <p class="edu-desc">ศึกษาหลักการออกแบบประสบการณ์ผู้ใช้สำหรับสมาร์ตโฟนและแท็บเล็ต ครอบคลุม User-Centered Design, Wireframing, และหลักการ Usability &amp; Accessibility บนอุปกรณ์เคลื่อนที่</p>
+          </div>
+
+          <div class="edu-card" data-spring-reveal data-y="20" data-delay="160">
+            <span class="edu-date">APR 2016 – OCT 2019</span>
+            <h3 class="edu-school">Vocational College Chiang Rai</h3>
+            <p class="edu-program">Faculty of Fine Arts and Design — Design Program (GPA 3.20)</p>
+            <p class="edu-desc">ศึกษาพื้นฐานการออกแบบศิลปะประยุกต์ การสื่อสารด้วยภาพ (Visual Communication), Graphic Design, Composition, Typography และทักษะการแก้ปัญหาเชิงสร้างสรรค์</p>
           </div>
         </div>
 
+        <div class="surface-card" data-spring-reveal data-y="24" data-delay="120">
+          <div>
+            <div class="gallery-label">Certifications &amp; Credentials</div>
+            <div class="cer-grid-top">
+              <div class="cer-thumb"><img src="assets/Abount me cer (4).jpg" alt="Certificate 1" /></div>
+              <div class="cer-thumb"><img src="assets/Abount me cer (2).jpg" alt="Certificate 2" /></div>
+              <div class="cer-thumb"><img src="assets/Abount me cer (3).jpg" alt="Certificate 3" /></div>
+              <div class="cer-thumb"><img src="assets/Abount me cer (5).jpg" alt="Certificate 4" /></div>
+            </div>
+            <div class="cer-grid-bot">
+              <div class="cer-thumb"><img src="assets/Abount me cer (6).jpg" alt="Certificate 5" /></div>
+              <div class="cer-thumb"><img src="assets/Abount me cer (7).jpg" alt="Certificate 6" /></div>
+              <div class="cer-thumb"><img src="assets/Abount me cer (8).jpg" alt="Certificate 7" /></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- CALL TO ACTION (MATCHING PROJECTS.HTML CTA BOX) -->
-    <section class="mt-20 border border-[#e5e7eb] bg-white rounded-xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-xs reveal-scale">
-      <div class="space-y-2">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#76777d]">ร่วมงานกับเรา</span>
-        <h3 class="text-2xl sm:text-3xl font-serif-display text-[#111827]">
-          มีโปรเจกต์ที่อยากพัฒนาร่วมกันไหม?
-        </h3>
-        <p class="text-xs sm:text-sm text-[#45464c] max-w-xl leading-relaxed">
-          พร้อมให้คำปรึกษาด้านการวิจัย การออกแบบประสบการณ์ผู้ใช้ และการพัฒนาสถาปัตยกรรมระบบดิจิทัลสำหรับองค์กรชั้นนำ
-        </p>
-      </div>
-
-      <div class="shrink-0">
-        <a href="contact.html" class="inline-flex items-center gap-2.5 bg-[#111827] text-white text-xs font-semibold px-6 py-3.5 rounded-md hover:bg-[#1f2937] transition-all shadow-md">
-          <span>เริ่มต้นพูดคุยงาน</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- Sub Footer Bottom Row with Lucide Icons -->
-    <div class="mt-14 pt-6 border-t border-[#e5e7eb] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#76777d] reveal">
-      <p>© 2026 Kantaphon (RailGun). สงวนลิขสิทธิ์ทั้งหมด.</p>
-      <div class="flex items-center gap-6 uppercase font-mono tracking-wider">
-        <a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="linkedin" class="w-3 h-3"></i>
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="github" class="w-3 h-3"></i>
-          <span>GitHub</span>
-        </a>
-        <a href="about.html" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="user" class="w-3 h-3"></i>
-          <span>About Me</span>
-        </a>
-        <a href="contact.html" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="mail" class="w-3 h-3"></i>
-          <span>contact</span>
-        </a>
-      </div>
-    </div>
 
   </main>
 
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
-  <script>
-    // Initialize Lucide Icons
-    function initIcons() {
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-cta-row">
+        <h2 class="footer-cta-title" data-line-reveal data-line-stagger="100">
+          <span class="line-clip"><span class="line-inner">มีโปรเจกต์ที่อยากพัฒนา</span></span>
+          <span class="line-clip"><span class="line-inner">ร่วมกันไหม?</span></span>
+        </h2>
+        <span class="pill-wrap" data-pill-root>
+          <button type="button" class="pill-btn pill-btn--light pill-btn--arrow" data-open-request>
+            <span>เริ่มต้นพูดคุยงาน</span>
+            <span class="pill-badge" data-arrow-dir="up-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </span>
+          </button>
+        </span>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">
+            <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+            <span>RailGun</span>
+          </div>
+          <p class="footer-tagline">Kantaphon Chapchainai — UX/UI Designer &amp; Frontend Enthusiast ผู้เชี่ยวชาญด้านระบบโรงพยาบาล EMR และ Enterprise Digital Architecture</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html" class="anim-link" data-hover-link><span>home</span></a></li>
+            <li><a href="projects.html" class="anim-link" data-hover-link><span>Project</span></a></li>
+            <li><a href="about.html" class="anim-link" data-hover-link><span>About Me</span></a></li>
+            <li><a href="contact.html" class="anim-link" data-hover-link><span>contact</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Expertise</div>
+          <ul class="footer-col-list">
+            <li><a href="projects.html" class="anim-link" data-hover-link><span>UX Design &amp; Research</span></a></li>
+            <li><a href="projects.html" class="anim-link" data-hover-link><span>UI &amp; Design Systems</span></a></li>
+            <li><a href="projects.html" class="anim-link" data-hover-link><span>Product Thinking</span></a></li>
+            <li><a href="projects.html" class="anim-link" data-hover-link><span>Frontend Handoff</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-col-list">
+            <li><a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>LinkedIn</span></a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>GitHub</span></a></li>
+            <li><a href="mailto:kantaphonchapchainai@gmail.com" class="anim-link" data-hover-link><span>Email</span></a></li>
+            <li><a href="tel:0903283039" class="anim-link" data-hover-link><span>090-328-3039</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© 2026 Kantaphon (RailGun). All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="projects.html" class="anim-link" data-hover-link data-link-small><span>Projects</span></a>
+          <a href="contact.html" class="anim-link" data-hover-link data-link-small><span>Contact</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-watermark" aria-hidden="true">RAILGUN</div>
+  </footer>
+
+  <!-- ==================== NAV OVERLAY & MODAL ==================== -->
+  <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div class="shell nav-overlay-top">
+      <div class="nav-overlay-brand">
+        <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        <span>RailGun</span>
+      </div>
+      <button type="button" id="close-menu-btn" class="nav-overlay-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20" /></svg>
+        <span>Close</span>
+      </button>
+    </div>
+    <nav class="shell nav-overlay-body" aria-label="Fullscreen navigation">
+      <ul class="nav-overlay-list">
+        <li><a href="index.html" class="nav-overlay-item" style="transition-delay: 80ms;"><span class="nav-overlay-idx">01</span><span class="nav-overlay-label">home</span></a></li>
+        <li><a href="projects.html" class="nav-overlay-item" style="transition-delay: 125ms;"><span class="nav-overlay-idx">02</span><span class="nav-overlay-label">Project</span></a></li>
+        <li><a href="about.html" class="nav-overlay-item" style="transition-delay: 170ms;"><span class="nav-overlay-idx">03</span><span class="nav-overlay-label">About Me</span></a></li>
+        <li><a href="contact.html" class="nav-overlay-item" style="transition-delay: 215ms;"><span class="nav-overlay-idx">04</span><span class="nav-overlay-label">contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="shell nav-overlay-foot">
+      <span>Local time — <span data-live-time>9:41am</span></span>
+      <button type="button" id="menu-start-project" class="nav-overlay-cta" style="display: inline-flex; align-items: center; gap: 0.45rem;"><span>Start a project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20" /></svg>
+      </button>
+      <div id="modal-form-view">
+        <div class="modal-head">
+          <div class="modal-eyebrow"><span class="modal-eyebrow-dot"></span><span>Start a project</span></div>
+          <h2 id="modal-heading" class="modal-title">Tell us what you're building.</h2>
+        </div>
+        <form id="request-form" class="modal-form">
+          <div><label for="req-name" class="modal-field-label">Name</label><input id="req-name" type="text" required placeholder="Your name" class="modal-input" /></div>
+          <div><label for="req-email" class="modal-field-label">Email</label><input id="req-email" type="email" required placeholder="you@company.com" class="modal-input" /></div>
+          <div><label for="req-project" class="modal-field-label">Project</label><textarea id="req-project" rows="4" required placeholder="A few words about your project, timeline, and goals." class="modal-input modal-textarea"></textarea></div>
+          <div class="modal-foot">
+            <span class="modal-note">We reply within one business day.</span>
+            <span class="pill-wrap" data-pill-root>
+              <button type="submit" id="req-submit-btn" class="pill-btn pill-btn--dark pill-btn--arrow">
+                <span id="req-submit-label">Send request</span>
+                <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
+      <div id="modal-success-view" class="modal-success">
+        <div class="modal-success-badge"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg></div>
+        <h2 class="modal-success-title">Request received</h2>
+        <p class="modal-success-text">Thanks for reaching out — we'll get back to you within one business day.</p>
+        <span class="pill-wrap" data-pill-root><button type="button" id="modal-done-btn" class="pill-btn pill-btn--dark pill-btn--plain"><span>Close</span></button></span>
+      </div>
+    </div>
+  </div>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs",
+        "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.143.0/examples/jsm/"
       }
     }
-
-    // Toggle Mobile Navigation Drawer
-    function toggleMobileMenu() {
-      const drawer = document.getElementById('mobile-menu-drawer');
-      if (drawer) {
-        drawer.classList.toggle('hidden');
-        initIcons();
-      }
-    }
-
-    // Luxury Scroll Animation Engine
-    document.addEventListener('DOMContentLoaded', () => {
-      initIcons();
-
-      const observerOptions = {
-        root: null,
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px"
-      };
-
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
-
-      document.querySelectorAll('.reveal, .reveal-scale').forEach(el => {
-        revealObserver.observe(el);
-      });
-
-      // Parallax Watermark & Navbar Elevation on Scroll
-      const watermark = document.querySelector('.watermark-hero');
-      const header = document.querySelector('header');
-      const progressBar = document.getElementById('scroll-progress');
-
-      window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-
-        // Progress bar with luxury width
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (docHeight > 0 && progressBar) {
-          progressBar.style.width = (scrollY / docHeight * 100) + '%';
-        }
-
-        // Header subtle shadow elevation
-        if (header) {
-          header.classList.toggle('scrolled', scrollY > 20);
-        }
-
-        // Watermark subtle parallax
-        if (watermark) {
-          watermark.style.transform = `translate3d(0, ${Math.min(scrollY * 0.1, 75)}px, 0)`;
-        }
-      }, { passive: true });
-    });
   </script>
+
+  <script type="module">
+    import Lenis from 'lenis';
+
+    function applyAdaptiveGrid() {
+      const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
+      const w = window.innerWidth;
+      const widthReduction = ((baseWidth - w) / baseWidth) * 100;
+      const size = FONT_BASE - (FONT_BASE * (widthReduction * coef)) / 100;
+      if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+      else document.documentElement.style.removeProperty('font-size');
+    }
+    applyAdaptiveGrid();
+    window.addEventListener('resize', applyAdaptiveGrid);
+
+    window.scrollTo(0, 0);
+    const lenis = new Lenis({ smoothWheel: true });
+    function rafLenis(t) { lenis.raf(t); requestAnimationFrame(rafLenis); }
+    requestAnimationFrame(rafLenis);
+
+    function stopScroll() {
+      lenis.stop();
+      const html = document.documentElement;
+      html.style.position = 'relative'; html.style.overflow = 'hidden'; html.style.height = '100%';
+    }
+    function startScroll() {
+      const html = document.documentElement;
+      html.style.removeProperty('position'); html.style.removeProperty('overflow'); html.style.removeProperty('height');
+      lenis.start();
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isHoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function animateSpring({ from, to, tension = 210, friction = 26, onUpdate, onComplete }) {
+      if (prefersReducedMotion) { onUpdate(to); if (onComplete) onComplete(); return () => {}; }
+      const keys = Object.keys(to);
+      const state = {};
+      keys.forEach(k => { state[k] = { x: from[k] !== undefined ? from[k] : to[k], v: 0, target: to[k] }; });
+      let rafId = null, lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.032) || 1 / 60;
+        lastTime = now;
+        let settled = true;
+        const vals = {};
+        for (const k of keys) {
+          const s = state[k];
+          const accel = tension * (s.target - s.x) - friction * s.v;
+          s.v += accel * dt; s.x += s.v * dt;
+          if (Math.abs(s.target - s.x) > 0.001 || Math.abs(s.v) > 0.001) settled = false;
+          else { s.x = s.target; s.v = 0; }
+          vals[k] = s.x;
+        }
+        onUpdate(vals);
+        if (!settled) rafId = requestAnimationFrame(tick);
+        else if (onComplete) onComplete();
+      }
+      rafId = requestAnimationFrame(tick);
+      return () => { if (rafId) cancelAnimationFrame(rafId); };
+    }
+
+    function bindHoverSpring(triggerEl, targetEl, cfg) {
+      if (!isHoverDevice || prefersReducedMotion || !triggerEl || !targetEl) return;
+      let cancel = null;
+      const current = { ...cfg.from };
+      triggerEl.addEventListener('mouseenter', () => {
+        if (cancel) cancel();
+        cancel = animateSpring({ from: { ...current }, to: cfg.to, tension: cfg.tension, friction: cfg.friction,
+          onUpdate: (vals) => { Object.assign(current, vals); cfg.apply(targetEl, vals); } });
+      });
+      triggerEl.addEventListener('mouseleave', () => {
+        if (cancel) cancel();
+        cancel = animateSpring({ from: { ...current }, to: cfg.from, tension: cfg.tension, friction: cfg.friction,
+          onUpdate: (vals) => { Object.assign(current, vals); cfg.apply(targetEl, vals); } });
+      });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const rawH = now.getHours();
+      const timeStr = `${rawH % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}${rawH >= 12 ? 'pm' : 'am'}`;
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const dateStr = `${now.getDate()} ${months[now.getMonth()]}, ${now.getFullYear()}`;
+      document.querySelectorAll('[data-live-time]').forEach(el => { el.textContent = timeStr; });
+      document.querySelectorAll('[data-live-date]').forEach(el => { el.textContent = dateStr; });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Terminal Typewriter
+    (function initAboutTerminal() {
+      const cmdEl = document.getElementById('term-cmd');
+      const h1El = document.getElementById('term-h1');
+      const descEl = document.getElementById('term-desc');
+      const cursor = document.getElementById('term-cursor');
+      const container = document.getElementById('terminal-window');
+      if (!cmdEl || !h1El || !descEl || !cursor) return;
+
+      const cmdText = 'cat bio.md';
+      const h1Main = "Hi, I'm Kantaphon.";
+      const h1Sub = 'Crafting purposeful digital experiences.';
+      const greetingBody = 'ผมเป็น UX/UI Designer ที่มีความเชี่ยวชาญในการออกแบบผลิตภัณฑ์ระบบโรงพยาบาลและ Enterprise Platform ที่มีความซับซ้อนสูง ให้กลายเป็นหน้าจอที่ใช้งานง่าย มีประสิทธิภาพ และสอดคล้องกับการทำงานจริงของบุคลากรหน้างาน ผมให้ความสำคัญกับการรับฟังความคิดเห็นจากคนในทีม เพราะความสำเร็จที่ยั่งยืนเกิดจากการทำงานร่วมกันเป็นทีมเดียวกันครับ';
+
+      function segment(text) {
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          return Array.from(new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(text), s => s.segment);
+        }
+        return text.match(/[\u0E00-\u0E7F][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*|[^\u0E00-\u0E7F]/g) || text.split('');
+      }
+
+      let isSkipped = false;
+      function finishImmediately() {
+        isSkipped = true;
+        cmdEl.textContent = cmdText;
+        h1El.innerHTML = `${h1Main}<span class="terminal-h1-sub">${h1Sub}</span>`;
+        descEl.innerHTML = `<div class="terminal-greeting">สวัสดีครับ <span>(เรียกผมว่า "กันต์" ก็ได้ครับ)</span></div><p id="bio-body-p">${greetingBody}</p>`;
+        document.getElementById('bio-body-p')?.appendChild(cursor);
+      }
+
+      container?.addEventListener('click', () => { if (!isSkipped) finishImmediately(); });
+      if (prefersReducedMotion) { finishImmediately(); return; }
+
+      let cmdIdx = 0;
+      function typeCmd() {
+        if (isSkipped) return;
+        if (cmdIdx < cmdText.length) {
+          cmdEl.textContent += cmdText[cmdIdx++];
+          setTimeout(typeCmd, 28 + Math.random() * 14);
+        } else {
+          setTimeout(() => { if (!isSkipped) { h1El.appendChild(cursor); typeH1(); } }, 160);
+        }
+      }
+
+      let h1Idx = 0, subIdx = 0, curMain = '', curSub = '';
+      function renderH1() {
+        h1El.innerHTML = curMain + (curSub ? `<span class="terminal-h1-sub">${curSub}</span>` : '');
+        h1El.appendChild(cursor);
+      }
+      function typeH1() {
+        if (isSkipped) return;
+        if (h1Idx < h1Main.length) {
+          curMain += h1Main[h1Idx++]; renderH1(); setTimeout(typeH1, 18 + Math.random() * 10);
+        } else if (subIdx < h1Sub.length) {
+          curSub += h1Sub[subIdx++]; renderH1(); setTimeout(typeH1, 14 + Math.random() * 10);
+        } else {
+          setTimeout(() => { if (!isSkipped) { descEl.appendChild(cursor); typeDesc(); } }, 140);
+        }
+      }
+
+      const bodyGraphemes = segment(greetingBody);
+      let bodyIdx = 0, curBody = '';
+      function typeDesc() {
+        if (isSkipped) return;
+        descEl.innerHTML = `<div class="terminal-greeting">สวัสดีครับ <span>(เรียกผมว่า "กันต์" ก็ได้ครับ)</span></div><p id="bio-body-p"></p>`;
+        const pEl = document.getElementById('bio-body-p');
+        function nextChar() {
+          if (isSkipped) return;
+          if (bodyIdx < bodyGraphemes.length) {
+            curBody += bodyGraphemes[bodyIdx++];
+            pEl.textContent = curBody;
+            pEl.appendChild(cursor);
+            setTimeout(nextChar, 12 + Math.random() * 8);
+          } else {
+            pEl.textContent = greetingBody;
+            pEl.appendChild(cursor);
+          }
+        }
+        nextChar();
+      }
+      setTimeout(typeCmd, 280);
+    })();
+
+    // Reveals & Hovers
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.hasAttribute('data-spring-reveal')) {
+          const yFrom = Number(el.dataset.y ?? 20), delay = Number(el.dataset.delay || 0);
+          setTimeout(() => {
+            animateSpring({
+              from: { op: 0, y: yFrom }, to: { op: 1, y: 0 }, tension: 200, friction: 24,
+              onUpdate: ({ op, y }) => { el.style.opacity = op; el.style.transform = `translate3d(0, ${y}px, 0)`; }
+            });
+          }, delay);
+        } else if (el.hasAttribute('data-line-reveal')) {
+          const delay = Number(el.dataset.delay || 0);
+          el.querySelectorAll('.line-inner').forEach((inner, i) => { inner.style.transitionDelay = `${delay + i * 100}ms`; });
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        }
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-spring-reveal], [data-line-reveal]').forEach(el => io.observe(el));
+
+    document.querySelectorAll('[data-hover-scale]').forEach(el => {
+      bindHoverSpring(el.parentElement || el, el, {
+        from: { scale: 1 }, to: { scale: Number(el.dataset.hoverScale || 1.04) }, tension: 320, friction: 18,
+        apply: (t, { scale }) => { t.style.transform = `scale(${scale})`; }
+      });
+    });
+    document.querySelectorAll('[data-hover-lift]').forEach(el => {
+      bindHoverSpring(el.parentElement || el, el, {
+        from: { y: 0, op: 0.75 }, to: { y: -2, op: 1 }, tension: 320, friction: 22,
+        apply: (t, { y, op }) => { t.style.transform = `translate3d(0, ${y}px, 0)`; t.style.opacity = op; }
+      });
+    });
+    document.querySelectorAll('[data-pill-root]').forEach(root => {
+      const badgeIcon = root.querySelector('.pill-badge svg');
+      const dir = root.querySelector('.pill-badge')?.dataset.arrowDir;
+      bindHoverSpring(root, root, {
+        from: { scale: 1 }, to: { scale: 1.04 }, tension: 320, friction: 18,
+        apply: (t, { scale }) => { t.style.transform = `scale(${scale})`; }
+      });
+      if (badgeIcon) {
+        bindHoverSpring(root, badgeIcon, {
+          from: { x: 0, y: 0 }, to: dir === 'up-right' ? { x: 2, y: -2 } : { x: 3, y: 0 }, tension: 320, friction: 18,
+          apply: (t, { x, y }) => { t.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
+        });
+      }
+    });
+    document.querySelectorAll('[data-hover-link]').forEach(link => {
+      const span = link.querySelector('span');
+      const isSmall = link.hasAttribute('data-link-small');
+      bindHoverSpring(link, span, {
+        from: { x: 0, op: isSmall ? 0.7 : 0.65 }, to: { x: isSmall ? 3 : 4, op: 1 }, tension: 320, friction: 22,
+        apply: (t, { x, op }) => { t.style.transform = `translate3d(${x}px, 0, 0)`; t.style.opacity = op; }
+      });
+    });
+
+    // Nav Overlay & Request Modal
+    const navMenu = document.getElementById('nav-menu');
+    const openMenuBtn = document.getElementById('open-menu-btn');
+    function openNavMenu() {
+      stopScroll(); navMenu.classList.add('is-open'); navMenu.setAttribute('aria-hidden', 'false');
+      animateSpring({ from: { op: 0 }, to: { op: 1 }, tension: 280, friction: 32, onUpdate: ({ op }) => { navMenu.style.opacity = op; } });
+    }
+    function closeNavMenu(keepLocked = false) {
+      navMenu.classList.remove('is-open'); navMenu.setAttribute('aria-hidden', 'true');
+      animateSpring({ from: { op: 1 }, to: { op: 0 }, tension: 280, friction: 32,
+        onUpdate: ({ op }) => { navMenu.style.opacity = op; },
+        onComplete: () => { if (!keepLocked) startScroll(); } });
+    }
+    openMenuBtn?.addEventListener('click', openNavMenu);
+    document.getElementById('close-menu-btn')?.addEventListener('click', () => closeNavMenu(false));
+
+    const reqModal = document.getElementById('request-modal');
+    const reqPanel = document.getElementById('modal-panel');
+    const reqForm = document.getElementById('request-form');
+    const formView = document.getElementById('modal-form-view');
+    const successView = document.getElementById('modal-success-view');
+    const submitBtn = document.getElementById('req-submit-btn');
+    const submitLabel = document.getElementById('req-submit-label');
+
+    function openRequestModal() {
+      stopScroll(); reqModal.classList.add('is-open'); reqModal.setAttribute('aria-hidden', 'false');
+      animateSpring({ from: { bgOp: 0, y: 28, op: 0 }, to: { bgOp: 1, y: 0, op: 1 }, tension: 260, friction: 30,
+        onUpdate: ({ bgOp, y, op }) => { reqModal.style.opacity = bgOp; reqPanel.style.opacity = op; reqPanel.style.transform = `translate3d(0, ${y}px, 0)`; } });
+    }
+    function closeRequestModal() {
+      reqModal.classList.remove('is-open'); reqModal.setAttribute('aria-hidden', 'true');
+      animateSpring({ from: { bgOp: 1, y: 0, op: 1 }, to: { bgOp: 0, y: 18, op: 0 }, tension: 260, friction: 30,
+        onUpdate: ({ bgOp, y, op }) => { reqModal.style.opacity = bgOp; reqPanel.style.opacity = op; reqPanel.style.transform = `translate3d(0, ${y}px, 0)`; },
+        onComplete: () => {
+          startScroll();
+          setTimeout(() => {
+            reqForm?.reset(); if (formView) formView.style.display = 'block';
+            successView?.classList.remove('is-active');
+            if (submitLabel) submitLabel.textContent = 'Send request'; if (submitBtn) submitBtn.disabled = false;
+          }, 300);
+        } });
+    }
+    document.querySelectorAll('[data-open-request]').forEach(b => b.addEventListener('click', openRequestModal));
+    document.getElementById('menu-start-project')?.addEventListener('click', () => { closeNavMenu(true); setTimeout(openRequestModal, 120); });
+    document.getElementById('close-modal-btn')?.addEventListener('click', closeRequestModal);
+    document.getElementById('modal-done-btn')?.addEventListener('click', closeRequestModal);
+    reqModal?.addEventListener('click', (e) => { if (e.target === reqModal) closeRequestModal(); });
+    reqForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitLabel) submitLabel.textContent = 'Sending…'; if (submitBtn) submitBtn.disabled = true;
+      setTimeout(() => { if (formView) formView.style.display = 'none'; successView?.classList.add('is-active'); }, 450);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (reqModal?.classList.contains('is-open')) closeRequestModal();
+        if (navMenu?.classList.contains('is-open')) closeNavMenu(false);
+      }
+    });
+
+    /* ==================== 14. THREE.JS FLOW WAVE (LIGHT THEME BACKGROUND) ==================== */
+    (async function initFlowWaveBackground() {
+      const canvas = document.getElementById('flow-wave-bg');
+      if (!canvas) return;
+      try {
+        const THREE = await import('three');
+        const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+        const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+        const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+        const { ShaderPass } = await import('three/addons/postprocessing/ShaderPass.js');
+        const { GammaCorrectionShader } = await import('three/addons/shaders/GammaCorrectionShader.js');
+        const { CopyShader } = await import('three/addons/shaders/CopyShader.js');
+
+        // Soft & gentle sky-blue wave + motes, clearly visible yet faint
+        const bgColor         = '#0b0d12';
+        const flameColor      = '#161b26';
+        const flameColor2     = '#1e2433';
+        const flameAmt        = 0.22;
+        const atmoColor       = '#cf8047';
+        const atmoCount       = 140;
+        const atmoSize        = 11;
+        const atmoSpeed       = 0.22;
+        const colorLow        = '#1e293b';
+        const colorHigh       = '#cf8047';
+        const waveOpacity     = 0.24;
+        const pointSize       = 4.0;
+        const brightness      = 1.0;
+        const waveHeight      = 3;
+        const flow            = 0.4;
+        const tilt            = 0;
+        const scale           = 0.275;
+        const scrollRise      = 1.0;
+        const camStartY       = 7,  camStartZ = 16;
+        const camEndY         = 0.8, camEndZ  = -2;
+        const lookStartZ      = 2,  lookEndZ  = -16;
+        const parallax        = 1.2;
+        const pointerRadius   = 7.0;
+        const pointerStrength = 0.9;
+
+        const Lerp = (a, b, t) => a + (b - a) * t;
+        const clampVal = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        function hexToVec3(hex) {
+          const n = parseInt(hex.slice(1), 16);
+          return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+        }
+
+        const renderer = new THREE.WebGL1Renderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.VSMShadowMap;
+
+        const scene = new THREE.Scene();
+        scene.background = null;
+        scene.fog = new THREE.Fog(0x0b0d12, 2, 18);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 400);
+        camera.position.set(0, camStartY, camStartZ);
+
+        const LAYERS = { NONE: 0, TORUS_SCENE: 1, BLOOM_SCENE: 2, ENTIRE_SCENE: 3 };
+        camera.layers.enable(LAYERS.TORUS_SCENE);
+        camera.layers.enable(LAYERS.BLOOM_SCENE);
+        camera.layers.enable(LAYERS.ENTIRE_SCENE);
+        scene.add(camera);
+
+        const renderPass = new RenderPass(scene, camera);
+
+        const torusComposer = new EffectComposer(renderer);
+        torusComposer.renderToScreen = false;
+        torusComposer.addPass(renderPass);
+        torusComposer.addPass(new ShaderPass(GammaCorrectionShader));
+        torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.18, 0.2, 0.2));
+        torusComposer.addPass(new ShaderPass(CopyShader));
+
+        const bloomComposer = new EffectComposer(renderer);
+        bloomComposer.renderToScreen = false;
+        bloomComposer.addPass(renderPass);
+        bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.25, 0.5, 0.2));
+        bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
+
+        const finalPass = new ShaderPass({
+          uniforms: {
+            iTime:        { value: 0 },
+            tDiffuse:     { value: null },
+            torusTexture: { value: null },
+            bloomTexture: { value: null },
+            haloTexture:  { value: null },
+            uBg:          { value: hexToVec3(bgColor) },
+            uFlameA:      { value: hexToVec3(flameColor) },
+            uFlameB:      { value: hexToVec3(flameColor2) },
+            uFlameAmt:    { value: flameAmt }
+          },
+          vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }`,
+          fragmentShader: `
+            uniform float iTime; uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;
+            uniform vec3 uBg; uniform vec3 uFlameA; uniform vec3 uFlameB; uniform float uFlameAmt;
+            varying vec2 vUv;
+            vec3 warp3d(vec3 pos, float t){ float curv=.8,a=1.9,b=0.7; pos*=2.;
+              pos.x+=curv*sin(t+a*pos.y)+t*b; pos.y+=curv*cos(t+a*pos.x);
+              pos.y+=curv*sin(t+a*pos.z)+t*b; pos.z+=curv*cos(t+a*pos.y);
+              pos.z+=curv*sin(t+a*pos.x)+t*b; pos.x+=curv*cos(t+a*pos.z);
+              return 0.5+0.5*cos(pos.xyz+vec3(1,2,4)); }
+            void main(){
+              vec2 uv = 2.*vUv - 1.;
+              vec3 w = pow(warp3d(vec3(uv.x, sin(uv.y), uv.y), iTime*1.2), vec3(1.5));
+              float edgeMask = smoothstep(0.25, 1.0, abs(uv.y));
+              float md = smoothstep(-0.7, 1.0, -uv.y*uv.x);
+              float hazeA = clamp(w.x * w.y * edgeMask * md * md * uFlameAmt * 1.4, 0.0, 0.35);
+              float hazeB = clamp(w.z * edgeMask * md * uFlameAmt * 0.9, 0.0, 0.25);
+              vec3 bg = uBg * (1.0 - 0.025 * length(uv));
+              bg = mix(bg, uFlameA, hazeA);
+              bg = mix(bg, uFlameB, hazeB);
+              vec4 sceneCol = texture2D(tDiffuse, vUv);
+              vec3 col = mix(bg, sceneCol.rgb, clamp(sceneCol.a, 0.0, 1.0));
+              vec3 bloom = texture2D(bloomTexture, vUv).xyz * 0.08;
+              gl_FragColor = vec4(clamp(col + bloom * 0.15, 0.0, 1.0), 1.0);
+            }
+          `
+        });
+        finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture;
+        finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture;
+
+        const finalComposer = new EffectComposer(renderer);
+        finalComposer.addPass(renderPass);
+        finalComposer.addPass(finalPass);
+
+        const SNOISE = `
+          vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+          vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+          float snoise(vec3 v){
+            const vec2 C = vec2(1.0/6.0, 1.0/3.0); const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+            vec3 i = floor(v + dot(v, C.yyy)); vec3 x0 = v - i + dot(i, C.xxx);
+            vec3 g = step(x0.yzx, x0.xyz); vec3 l = 1.0 - g;
+            vec3 i1 = min(g.xyz, l.zxy); vec3 i2 = max(g.xyz, l.zxy);
+            vec3 x1 = x0 - i1 + 1.0 * C.xxx; vec3 x2 = x0 - i2 + 2.0 * C.xxx; vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+            i = mod(i, 289.0);
+            vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+            float n_ = 1.0/7.0; vec3 ns = n_ * D.wyz - D.xzx;
+            vec4 j = p - 49.0 * floor(p * ns.z *ns.z);
+            vec4 x_ = floor(j * ns.z); vec4 y_ = floor(j - 7.0 * x_);
+            vec4 x = x_ *ns.x + ns.yyyy; vec4 y = y_ *ns.x + ns.yyyy; vec4 h = 1.0 - abs(x) - abs(y);
+            vec4 b0 = vec4(x.xy, y.xy); vec4 b1 = vec4(x.zw, y.zw);
+            vec4 s0 = floor(b0)*2.0 + 1.0; vec4 s1 = floor(b1)*2.0 + 1.0; vec4 sh = -step(h, vec4(0.0));
+            vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy; vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+            vec3 p0 = vec3(a0.xy,h.x); vec3 p1 = vec3(a0.zw,h.y); vec3 p2 = vec3(a1.xy,h.z); vec3 p3 = vec3(a1.zw,h.w);
+            vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+            p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+            vec4 m = max(0.5 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0); m = m * m;
+            return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+          }
+        `;
+
+        const waveGeo = new THREE.SphereGeometry(4.2, 200, 600);
+        const waveUniforms = {
+          uTime:          { value: 0 },
+          uStream:        { value: 0 },
+          uAppear:        { value: 0 },
+          uColLow:        { value: hexToVec3(colorLow) },
+          uColHigh:       { value: hexToVec3(colorHigh) },
+          uOpacity:       { value: waveOpacity },
+          uSize:          { value: pointSize },
+          uBrightness:    { value: brightness },
+          uWaveHeight:    { value: waveHeight },
+          uFlow:          { value: flow },
+          uScale:         { value: scale },
+          uCursor:        { value: new THREE.Vector3() },
+          uRepelRadius:   { value: pointerRadius },
+          uRepelStrength: { value: pointerStrength },
+          uActivity:      { value: 0 }
+        };
+        const waveMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.NormalBlending,
+          uniforms: waveUniforms,
+          vertexShader: `
+            uniform float uTime; uniform float uStream; uniform float uSize; uniform float uWaveHeight; uniform float uFlow; uniform float uScale;
+            uniform vec3 uColLow; uniform vec3 uColHigh;
+            uniform vec3 uCursor; uniform float uRepelRadius; uniform float uRepelStrength; uniform float uActivity;
+            varying float vFade; varying vec3 vColor;
+            ${SNOISE}
+            void main() {
+              vec3 wp = vec3(position.x * 13.0, 0.0, position.z * 25.0);
+              wp.x += position.y * 6.0;
+              float zc = wp.z + uStream;
+              float wn = snoise(vec3(wp.x * 0.08, zc * 0.08, uTime * 0.15 * uFlow)) * 2.0;
+              wn += snoise(vec3(wp.x * 0.16, zc * 0.16, uTime * 0.3 * uFlow)) * 0.8;
+              wp.y += wn * uWaveHeight;
+
+              vec3 finalPos = wp * uScale;
+              vec4 modelPosition = modelMatrix * vec4(finalPos, 1.0);
+              vec3 toP = modelPosition.xyz - uCursor;
+              float cd = length(toP);
+              float fall = smoothstep(uRepelRadius, 0.0, cd);
+              modelPosition.xyz += normalize(toP + vec3(0.0001)) * fall * uRepelStrength * uActivity;
+              vec4 mvPosition = viewMatrix * modelPosition;
+
+              float colMix = smoothstep(-3.0, 3.0, position.y + position.x * 0.5);
+              vColor = mix(uColLow, uColHigh, clamp(colMix, 0.0, 1.0));
+              vFade = 1.0;
+
+              gl_PointSize = uSize * (10.0 / -mvPosition.z);
+              gl_PointSize = max(gl_PointSize, 1.5);
+              gl_Position = projectionMatrix * mvPosition;
+            }
+          `,
+          fragmentShader: `
+            uniform float uOpacity; uniform float uBrightness; uniform float uAppear;
+            varying float vFade; varying vec3 vColor;
+            void main() {
+              vec2 xy = gl_PointCoord - 0.5;
+              float ll = length(xy);
+              if (ll > 0.5) discard;
+              float a = smoothstep(0.5, 0.1, ll);
+              gl_FragColor = vec4(vColor * uBrightness, vFade * a * uOpacity * uAppear);
+            }
+          `
+        });
+        const wavePts = new THREE.Points(waveGeo, waveMat);
+        wavePts.frustumCulled = false;
+        wavePts.layers.enable(LAYERS.ENTIRE_SCENE);
+        const waveGroup = new THREE.Group();
+        waveGroup.add(wavePts);
+        scene.add(waveGroup);
+
+        // Ambient Motes (Soft comfortable blue atoms, subtle presence)
+        const atmoMat = (() => {
+          const N = Math.round(atmoCount);
+          const positions = new Float32Array(N * 3);
+          const sizes = new Float32Array(N);
+          const seeds = new Float32Array(N);
+          for (let i = 0; i < N; i++) {
+            positions[i * 3]     = 2 * Math.random() - 1;
+            positions[i * 3 + 1] = 2 * Math.random() - 1;
+            positions[i * 3 + 2] = 2 * Math.random() - 1;
+            sizes[i] = atmoSize * (0.4 + Math.random());
+            seeds[i] = Math.random();
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('seed', new THREE.BufferAttribute(seeds, 1));
+
+          const mat = new THREE.ShaderMaterial({
+            transparent: true,
+            blending: THREE.NormalBlending,
+            depthWrite: false,
+            depthTest: false,
+            uniforms: {
+              uTime:  { value: 0 },
+              uColor: { value: hexToVec3(atmoColor) },
+              uRes:   { value: new THREE.Vector2(window.innerWidth * (window.devicePixelRatio || 1), window.innerHeight * (window.devicePixelRatio || 1)) }
+            },
+            vertexShader: `
+              attribute float size; attribute float seed; uniform float uTime; uniform vec2 uRes;
+              varying float vA;
+              vec3 warp(vec3 p, float t){ float c=0.9,a=1.9,b=0.02,s=0.05; p*=2.;
+                p.x+=c*sin(s*t+a*p.y)+t*b; p.y+=c*cos(s*t+a*p.x); p.y+=c*sin(s*t+a*p.z)+t*b;
+                p.z+=c*cos(s*t+a*p.y); p.z+=c*sin(s*t+a*p.x)+t*b; p.x+=c*cos(s*t+a*p.z);
+                return cos(p+vec3(1,2,4)); }
+              void main(){
+                vec3 v = position*4.0 + warp(position, uTime)*1.2;
+                vec4 mv = modelViewMatrix * vec4(v, 1.0);
+                float r = length(v); float farF = 1.0 - smoothstep(5.0, 6.5, r); float nearF = smoothstep(0.0, 0.5, -mv.z);
+                vA = farF * nearF;
+                gl_PointSize = size * uRes.y / 900.0 / -mv.z; gl_PointSize = max(gl_PointSize, 1.0);
+                gl_Position = projectionMatrix * mv;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uColor; varying float vA;
+              void main(){ vec2 p = gl_PointCoord - 0.5; float l = length(p); if (l > 0.5) discard;
+                float tex = smoothstep(0.5, 0.0, l); gl_FragColor = vec4(uColor, tex * vA * 0.28); }
+            `
+          });
+          const pts = new THREE.Points(geo, mat);
+          pts.frustumCulled = false;
+          pts.layers.enable(LAYERS.ENTIRE_SCENE);
+          pts.onBeforeRender = () => {
+            const t = performance.now() / 1000;
+            mat.uniforms.uTime.value = t * atmoSpeed * 8.0;
+            pts.position.copy(camera.position);
+            finalPass.uniforms.iTime.value = t;
+          };
+          scene.add(pts);
+          return mat;
+        })();
+
+        // Scroll & Pointer state
+        let scrollTarget = 0, scrollSmooth = 0, scrollCurrent = 0;
+        function updateScrollTarget() {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          scrollTarget = max > 0 ? clampVal(window.scrollY / max, 0, 1) : 0;
+        }
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+        updateScrollTarget();
+
+        const mouseTarget = { x: 0, y: 0 }, mouse = { x: 0, y: 0 };
+        const POINTER = { world: new THREE.Vector3(), activity: 0, active: false, lastMove: performance.now() };
+        window.addEventListener('mousemove', (e) => {
+          mouseTarget.x = (e.clientX / window.innerWidth) * 2 - 1;
+          mouseTarget.y = -((e.clientY / window.innerHeight) * 2 - 1);
+          POINTER.active = true;
+          POINTER.lastMove = performance.now();
+        }, { passive: true });
+        window.addEventListener('mouseout', () => { POINTER.active = false; }, { passive: true });
+
+        const _ndc = new THREE.Vector3(), _dir = new THREE.Vector3(), _tgt = new THREE.Vector3();
+        function updatePointerWorld() {
+          _tgt.set(0, 0, 0);
+          if (POINTER.active) {
+            _ndc.set(mouse.x, mouse.y, 0.5).unproject(camera);
+            _dir.copy(_ndc).sub(camera.position).normalize();
+            const dn = _dir.z;
+            if (Math.abs(dn) > 1e-4) {
+              const tt = -camera.position.z / dn;
+              if (tt > 0 && Number.isFinite(tt)) _tgt.copy(camera.position).addScaledVector(_dir, tt);
+            }
+          }
+          POINTER.world.lerp(_tgt, 0.12);
+          const idle = (performance.now() - POINTER.lastMove) / 1000;
+          POINTER.activity += (((POINTER.active && idle < 3) ? 1 : 0) - POINTER.activity) * 0.06;
+        }
+
+        function resizeFlowWave() {
+          const w = window.innerWidth, h = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          renderer.setPixelRatio(dpr);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          [torusComposer, bloomComposer, finalComposer].forEach(c => {
+            c.setPixelRatio(dpr);
+            c.setSize(w, h);
+          });
+          atmoMat.uniforms.uRes.value.set(w * dpr, h * dpr);
+          updateScrollTarget();
+        }
+        window.addEventListener('resize', resizeFlowWave);
+        resizeFlowWave();
+
+        let stream = 0;
+        const appearStart = performance.now();
+        let t0 = performance.now() / 1000;
+
+        function animateFlowWave() {
+          requestAnimationFrame(animateFlowWave);
+          scrollSmooth  = Lerp(scrollSmooth, scrollTarget, 0.10);
+          scrollCurrent = Lerp(scrollCurrent, scrollSmooth, 0.06);
+          mouse.x = Lerp(mouse.x, mouseTarget.x, 0.06);
+          mouse.y = Lerp(mouse.y, mouseTarget.y, 0.06);
+
+          const t = performance.now() / 1000;
+          const dt = Math.min(0.05, t - t0);
+          t0 = t;
+          waveUniforms.uTime.value = t;
+          stream += dt * (flow * 2.0) * 4.0;
+          waveUniforms.uStream.value = stream;
+          waveUniforms.uWaveHeight.value = waveHeight * (1 + scrollCurrent * scrollRise);
+
+          const ea = Math.min(scrollCurrent / 0.35, 1.0);
+          const e = ea * ea * (3 - 2 * ea);
+          const camY = Lerp(camStartY, camEndY, e);
+          const camZ = Lerp(camStartZ, camEndZ, e);
+          camera.position.set(mouse.x * parallax, camY + mouse.y * parallax * 0.3, camZ);
+          camera.lookAt(mouse.x * parallax * 0.5, Lerp(0.0, 0.6, e), Lerp(lookStartZ, lookEndZ, e));
+          waveGroup.rotation.x = -tilt;
+          waveGroup.rotation.y = 0;
+          updatePointerWorld();
+
+          waveUniforms.uCursor.value.copy(POINTER.world);
+          waveUniforms.uActivity.value = POINTER.activity;
+          const elapsed = (performance.now() - appearStart) / 1000;
+          waveUniforms.uAppear.value = Math.max(0, Math.min(1, (elapsed - 0.2) / 1.4));
+
+          camera.layers.set(LAYERS.TORUS_SCENE);  torusComposer.render();
+          camera.layers.set(LAYERS.BLOOM_SCENE);  bloomComposer.render();
+          camera.layers.set(LAYERS.ENTIRE_SCENE); finalComposer.render();
+        }
+        animateFlowWave();
+      } catch (err) {
+        console.warn('Flow Wave background fallback:', err);
+      }
+    })();
+  </script>
+  <script defer src="lang-switcher.js"></script>
 </body>
 </html>

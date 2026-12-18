@@ -1,1164 +1,2478 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ผลงานที่คัดสรร [Selected Works] • RailGun (Kantaphon)</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Google Fonts: Modern Plus Jakarta Sans + Anuphan (Modern Loopless Thai) + Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ผลงานที่คัดสรร [9] • RailGun (Kantaphon)</title>
+  <meta name="description" content="รวบรวมผลงานออกแบบระบบ EMR ทางการแพทย์ ระบบ AI ช่วยเหลือแพทย์ ระบบคิว และแพลตฟอร์มระดับองค์กร โดย Kantaphon (RailGun)" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --font-display: 'Plus Jakarta Sans', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Plus Jakarta Sans', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      --background: #0b0d12;
+      --foreground: #f3f2ef;
+      --ink: #07080c;
+      --muted: #9ca3af;
+      --subtle: #6b7280;
+      --line: rgba(255, 255, 255, 0.1);
+      --surface: #12151d;
+      --surface-2: #191d28;
+      --accent: #b15f2c;
+      --accent-from: #cf8047;
+      --accent-to: #97501f;
+      --hero-from: #0b0d12;
+      --hero-to: #12151d;
+      --radius-pill: 9999px;
+      --radius-card: 2rem;
+      --radius-card-sm: 1.25rem;
+      --radius-control: 0.875rem;
+      --text-watermark: 13rem;
+      --container-shell: 88rem;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
-      font-family: var(--font-body);
-      background-color: #f9f9fa;
-      color: #1a1c1d;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: 'Onest', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
-      letter-spacing: -0.015em;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
+    img { display: block; }
+    svg { display: block; width: 1em; height: 1em; flex-shrink: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
     }
 
-    .font-serif-display {
-      font-family: var(--font-display);
-      font-weight: 700;
-      letter-spacing: -0.035em;
+    /* rem-based Adaptive Grid */
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px)  { html { font-size: 4.444444vw; } }
+
+    .shell { max-width: var(--container-shell); margin-inline: auto; width: 100%; }
+
+    .skip-link {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link:focus {
+      position: fixed; left: 1rem; top: 1rem; z-index: 200; width: auto; height: auto;
+      margin: 0; overflow: visible; clip: auto; white-space: normal;
+      border-radius: var(--radius-control); background: var(--ink);
+      padding: 0.5rem 1rem; font-size: 0.875rem; color: #fff;
     }
 
-    /* Scroll progress bar - Luxury Emerald Glow */
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #10b981 0%, #111827 50%, #10b981 100%);
-      background-size: 200% 100%;
-      width: 0%;
-      z-index: 100;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
-      transition: width 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Shared Components */
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+    .eyebrow-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); flex-shrink: 0; }
+    .eyebrow--dark { color: rgba(243, 242, 239, 0.72); }
+    .eyebrow--dark .eyebrow-dot { background: var(--accent-from); }
+    .eyebrow--light { color: rgba(255, 255, 255, 0.75); }
+    .eyebrow--light .eyebrow-dot { background: var(--accent-from); }
+
+    .pill-wrap { display: inline-block; will-change: transform; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 0.75rem; border-radius: var(--radius-pill);
+      font-size: 0.875rem; font-weight: 500; white-space: nowrap;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .pill-btn--arrow { padding: 0.375rem 0.375rem 0.375rem 1.5rem; }
+    .pill-btn--plain { padding: 0.875rem 1.75rem; }
+    .pill-btn--dark { background: var(--accent-from); color: #0b0d12; font-weight: 600; }
+    .pill-btn--light { background: #f3f2ef; color: #0b0d12; font-weight: 600; }
+    .pill-btn--outline { border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(18, 21, 29, 0.65); color: var(--foreground); }
+    .pill-badge {
+      width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+      border-radius: var(--radius-pill); font-size: 1rem; flex-shrink: 0;
+    }
+    .pill-btn--dark .pill-badge, .pill-btn--light .pill-badge { background: #0b0d12; color: #ffffff; }
+    .pill-btn--outline .pill-badge { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+
+    .tag-chip {
+      display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.9); border-radius: var(--radius-pill);
+      padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 500;
+    }
+    .tag-chip--accent {
+      background: rgba(177, 95, 44, 0.25);
+      border-color: rgba(207, 128, 71, 0.45);
+      color: #ffd7ba;
     }
 
-    /* Watermark text styling with smooth parallax */
-    .watermark-hero {
-      font-family: var(--font-body);
-      color: rgba(0, 0, 0, 0.032);
+    .anim-link { display: inline-flex; }
+    .anim-link span { display: inline-block; will-change: transform, opacity; }
+
+    /* Text & Spring Reveals */
+    .line-clip { display: block; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
+    .line-inner {
+      display: block; transform: translateY(105%); opacity: 0;
+      transition: transform 900ms cubic-bezier(0.215, 0.61, 0.355, 1),
+                  opacity 900ms cubic-bezier(0.215, 0.61, 0.355, 1);
+      will-change: transform, opacity;
+    }
+    .is-visible .line-inner { transform: translateY(0%); opacity: 1; }
+    [data-spring-reveal] { opacity: 0; will-change: transform, opacity; }
+
+    /* ==================== HEADER ==================== */
+    .site-header {
+      position: fixed; inset-inline: 0; top: 0; z-index: 50;
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 1.25rem; }
+    .brand-btn { display: inline-flex; align-items: center; }
+    .brand-inner {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem;
+      font-weight: 600; letter-spacing: -0.01em; will-change: transform; color: #ffffff;
+    }
+    .brand-inner svg { font-size: 1.25rem; color: var(--accent-from); }
+    .brand-sub { font-size: 0.75rem; font-weight: 500; color: rgba(255, 255, 255, 0.55); }
+
+    .primary-nav { display: none; }
+    .primary-nav ul { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; }
+    .nav-item-btn { display: inline-flex; align-items: center; gap: 0.375rem; padding-block: 0.25rem; color: #ffffff; }
+    .nav-item-label { display: inline-flex; align-items: center; gap: 0.35rem; opacity: 0.72; will-change: transform, opacity; }
+    .nav-item-btn[aria-current="page"] .nav-item-label { opacity: 1; font-weight: 600; }
+    .nav-active-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent-from); }
+
+    .header-right { display: flex; align-items: center; gap: 0.625rem; }
+    .clock-chip {
+      display: none; align-items: center; gap: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px);
+      border-radius: var(--radius-control); padding: 0.5rem 0.75rem;
+      font-size: 0.75rem; color: rgba(255, 255, 255, 0.75);
+    }
+    .clock-label { color: rgba(255, 255, 255, 0.48); }
+    .clock-time { min-width: 3.5rem; font-variant-numeric: tabular-nums; font-weight: 500; color: #ffffff; }
+    .clock-sep { color: rgba(255, 255, 255, 0.3); }
+    .clock-date { font-weight: 500; }
+
+    .menu-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px);
+      border-radius: var(--radius-control); color: #ffffff; transition: background-color 0.25s ease;
+    }
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .menu-btn-inner {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+      font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .menu-btn-inner svg { font-size: 0.875rem; }
+    .menu-btn-text { display: none; }
+
+    @media (min-width: 640px) { .header-inner { padding: 1.15rem 2rem; } .menu-btn-text { display: inline; } }
+    @media (min-width: 768px) { .clock-chip { display: flex; } }
+    @media (min-width: 1024px) { .primary-nav { display: flex; } }
+
+    /* ==================== 3D MIRROR HALL STAGE ==================== */
+    .mirror-hall-section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(207, 128, 71, 0.12) 0%, #11141c 48%, #0b0d12 100%);
+      border-bottom: 1px solid var(--line);
+      color: #ffffff;
+      padding: 6.5rem 0 2.5rem;
       user-select: none;
+    }
+    .mh-stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      letter-spacing: 0.05em;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+      opacity: 0.85;
+    }
+    .mh-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding-inline: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .mh-kicker {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 0.65rem;
+    }
+    .mh-title {
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+    .mh-subtitle {
+      margin-top: 0.65rem;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    @media (min-width: 640px) {
+      .mirror-hall-section { padding: 7rem 0 3rem; }
+      .mh-title { font-size: 3.75rem; }
+      .mh-subtitle { font-size: 0.95rem; }
+    }
+
+    /* 3D Perspective Viewport */
+    .mh-viewport {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 28rem;
+      perspective: 72rem;
+      perspective-origin: 50% 34%;
+      cursor: grab;
+      touch-action: pan-y;
+      overflow: hidden;
+    }
+    .mh-viewport.is-dragging { cursor: grabbing; }
+    .mh-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    .mh-water-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 17.6rem;
+      height: 12rem;
+      background: linear-gradient(180deg, rgba(11, 13, 18, 0.25) 0%, rgba(11, 13, 18, 0.88) 75%, #0b0d12 100%);
+      pointer-events: none;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .mh-slide {
+      position: absolute;
+      left: 50%;
+      top: 1.25rem;
+      width: 11.5rem;
+      margin-left: -5.75rem;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: filter 0.3s ease;
+    }
+    .mh-slide-label {
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.52);
+      margin-bottom: 0.65rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.3s ease;
+    }
+    .mh-slide.is-active .mh-slide-label {
+      color: #ffffff;
+    }
+    .mh-card-frame {
+      position: relative;
+      width: 100%;
+      height: 15.5rem;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      background: #0d1224;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: box-shadow 0.35s ease;
+    }
+    .mh-slide.is-active .mh-card-frame {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(207, 128, 71, 0.7), 0 0 32px rgba(207, 128, 71, 0.22);
+    }
+    .mh-card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .mh-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 35%, rgba(2, 4, 12, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.85rem;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .mh-slide.is-active .mh-card-overlay,
+    .mh-slide:hover .mh-card-overlay {
+      opacity: 1;
+    }
+    .mh-card-cat {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-from);
+      font-weight: 600;
+    }
+    .mh-card-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-top: 0.15rem;
+    }
+
+    /* Water Reflection directly beneath each card */
+    .mh-reflection {
+      position: relative;
+      width: 100%;
+      height: 9.5rem;
+      margin-top: 0.35rem;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      opacity: 0.5;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.32) 45%, transparent 95%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.32) 45%, transparent 95%);
+      filter: url(#mh-water-ripple) brightness(0.75) contrast(1.08);
+    }
+    .mh-reflection img {
+      width: 100%;
+      height: 15.5rem;
+      object-fit: cover;
+      transform: scaleY(-1);
+    }
+
+    @media (min-width: 640px) {
+      .mh-viewport { height: 32.5rem; perspective: 82rem; }
+      .mh-water-horizon { top: 20.4rem; }
+      .mh-slide { width: 13.75rem; margin-left: -6.875rem; }
+      .mh-card-frame { height: 18.25rem; }
+      .mh-reflection { height: 11.25rem; }
+      .mh-reflection img { height: 18.25rem; }
+    }
+
+    /* Bottom Mirror Hall HUD */
+    .mh-hud {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.7rem;
+      padding-inline: 1.25rem;
+      margin-top: -0.5rem;
+    }
+    .mh-counter {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .mh-counter-cur { color: var(--accent-from); font-weight: 600; }
+    .mh-active-title {
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .mh-active-desc {
+      max-width: 36rem;
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.55;
+    }
+    .mh-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.25rem;
+    }
+    .mh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+    .mh-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.45); }
+    .mh-btn--accent {
+      background: var(--accent);
+      border-color: var(--accent-from);
+    }
+    .mh-btn--accent:hover { background: var(--accent-from); }
+
+    .mh-dots-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+    .mh-nav-arrow {
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.75);
+      transition: all 0.2s ease;
+    }
+    .mh-nav-arrow:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .mh-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .mh-dot {
+      width: 0.35rem;
+      height: 0.35rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+    }
+    .mh-dot.is-active {
+      width: 1.5rem;
+      background: var(--accent-from);
+      box-shadow: 0 0 12px rgba(207, 128, 71, 0.55);
+    }
+    .mh-hint {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.06em;
+    }
+
+    /* ==================== FILTER & CONTROLS ==================== */
+    .controls-section { padding: 3.5rem 1.25rem 2rem; }
+    .controls-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .category-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.625rem 1.25rem; border-radius: var(--radius-pill);
+      font-size: 0.8125rem; font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: rgba(243, 242, 239, 0.78);
+      transition: all 0.25s ease;
+    }
+    .filter-pill:hover { border-color: rgba(207, 128, 71, 0.55); color: #ffffff; }
+    .filter-pill.is-active {
+      background: var(--accent-from); border-color: var(--accent-from); color: #0b0d12; font-weight: 600;
+    }
+    .filter-count { font-size: 0.75rem; opacity: 0.72; }
+
+    .controls-bar {
+      display: flex; flex-direction: column; gap: 1rem;
+      padding-top: 1rem; border-top: 1px solid var(--line);
+    }
+    .subtag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .subtag-chip {
+      padding: 0.4rem 0.9rem; border-radius: var(--radius-pill);
+      font-size: 0.75rem; font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: rgba(243, 242, 239, 0.72);
+      transition: all 0.2s ease;
+    }
+    .subtag-chip:hover { border-color: rgba(255, 255, 255, 0.35); color: var(--foreground); }
+    .subtag-chip.is-active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .search-view-group { display: flex; align-items: center; gap: 0.625rem; width: 100%; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-icon {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none; font-size: 0.95rem;
+    }
+    .search-input {
+      width: 100%; border: 1px solid var(--line); background: var(--surface);
+      border-radius: var(--radius-pill); padding: 0.6rem 1rem 0.6rem 2.5rem;
+      font-family: inherit; font-size: 0.8125rem; color: var(--foreground); outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .search-input:focus { border-color: var(--accent-from); background: var(--surface-2); }
+
+    .view-switcher {
+      display: flex; align-items: center; padding: 0.2rem;
+      border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+    }
+    .view-btn {
+      width: 2rem; height: 2rem; display: grid; place-items: center;
+      border-radius: 0.6rem; color: var(--muted); transition: all 0.2s ease;
+    }
+    .view-btn.is-active { background: var(--accent-from); color: #0b0d12; }
+
+    @media (min-width: 640px) { .controls-section { padding: 4rem 2rem 2rem; } }
+    @media (min-width: 1024px) {
+      .controls-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+      .search-view-group { width: auto; }
+      .search-wrap { width: 18rem; }
+    }
+
+    /* ==================== PROJECTS GRID / LIST ==================== */
+    .projects-section { padding: 1rem 1.25rem 4rem; }
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .projects-grid.is-list { grid-template-columns: 1fr; }
+
+    .project-card {
+      position: relative; border-radius: var(--radius-card); background: var(--surface);
+      color: #ffffff; overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
       will-change: transform;
+      transition: border-color 0.25s ease;
+    }
+    .project-card:hover { border-color: rgba(207, 128, 71, 0.45); }
+    .project-media {
+      position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden;
+      background: #141414; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .project-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover .project-media img { transform: scale(1.05); }
+    .project-badges {
+      position: absolute; top: 1rem; left: 1rem; z-index: 2;
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .status-pill {
+      padding: 0.3rem 0.7rem; border-radius: var(--radius-pill);
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.03em;
+      background: rgba(10, 10, 10, 0.75); backdrop-filter: blur(8px);
+      color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .status-pill--accent { background: var(--accent); border-color: transparent; }
+    .project-ext-btn {
+      position: absolute; top: 1rem; right: 1rem; z-index: 3;
+      width: 2.35rem; height: 2.35rem; display: grid; place-items: center;
+      border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.92);
+      color: var(--ink); font-size: 1rem; transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+    .project-card:hover .project-ext-btn { background: var(--accent-from); color: #ffffff; }
+
+    .project-body {
+      padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+    }
+    .project-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.45); margin-bottom: 0.5rem;
+    }
+    .project-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.5rem; line-height: 1.3; }
+    .project-desc { font-size: 0.875rem; color: rgba(255, 255, 255, 0.62); line-height: 1.6; }
+    .project-foot {
+      padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.75rem; color: rgba(255, 255, 255, 0.5);
     }
 
-    /* Green pulse indicator */
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.4; }
+    @media (min-width: 640px) {
+      .projects-section { padding: 1.5rem 2rem 5rem; }
+      .projects-grid.is-list .project-card { flex-direction: row; }
+      .projects-grid.is-list .project-media { width: 22rem; aspect-ratio: auto; min-height: 15rem; flex-shrink: 0; border-bottom: none; border-right: 1px solid rgba(255, 255, 255, 0.08); }
     }
-    .status-dot {
-      animation: pulse-dot 2s infinite ease-in-out;
+    @media (min-width: 768px) {
+      .projects-grid:not(.is-list) { grid-template-columns: repeat(2, 1fr); }
     }
-
-    /* Header Scrolled Elevation */
-    header.scrolled {
-      box-shadow: 0 10px 30px -10px rgba(17, 24, 39, 0.08);
-      background-color: rgba(249, 249, 250, 0.95);
+    @media (min-width: 1024px) {
+      .projects-grid:not(.is-list) { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* Precision Card Elevation */
-    .editorial-card {
-      background-color: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.5rem; /* 8px as per md spec */
-      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04), 0 6px 16px -4px rgba(17, 24, 39, 0.03);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    .no-results {
+      display: none; text-align: center; padding: 4rem 2rem;
+      border: 1px solid var(--line); border-radius: var(--radius-card);
+      background: var(--surface); margin-bottom: 2rem;
     }
-    .editorial-card:hover {
-      transform: translateY(-5px);
-      border-color: #d1d5db;
-      box-shadow: 0 4px 6px -1px rgba(17, 24, 39, 0.05), 0 20px 32px -8px rgba(17, 24, 39, 0.08);
-    }
+    .no-results.is-visible { display: block; }
+    .no-results p { color: rgba(243, 242, 239, 0.68); margin-bottom: 1rem; }
 
-    /* Luxury Scroll Reveal System */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
+    .archive-note { text-align: center; margin-top: 2.5rem; }
+    .archive-note-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.625rem 1.25rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--line); background: var(--surface);
+      font-size: 0.8125rem; font-weight: 500; color: rgba(243, 242, 239, 0.82);
     }
-    .reveal.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .archive-note-sub { margin-top: 0.6rem; font-size: 0.75rem; color: var(--muted); }
 
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.96) translateY(24px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-scale.revealed {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-
-    /* Stagger Delays for Grid Children */
-    .stagger-1 { transition-delay: 0.08s; }
-    .stagger-2 { transition-delay: 0.16s; }
-    .stagger-3 { transition-delay: 0.24s; }
-    .stagger-4 { transition-delay: 0.32s; }
-    .stagger-5 { transition-delay: 0.40s; }
-    .stagger-6 { transition-delay: 0.48s; }
-
-    /* Tabular list transition */
+    /* ==================== SERVICES ==================== */
+    .services-section { background: transparent; border-top: 1px solid var(--line); }
+    .services-inner { padding: 4.5rem 1.25rem 5rem; }
+    .services-title { margin: 1rem 0 2.5rem; max-width: 18ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--foreground); }
+    .services-list > li { border-top: 1px solid var(--line); }
+    .services-list > li:first-child { border-top: none; }
     .service-row {
-      transition: background-color 0.2s ease, padding 0.2s ease, border-color 0.2s ease;
+      display: flex; align-items: center; gap: 1rem; border-radius: var(--radius-card-sm);
+      padding: 1.5rem 1rem; background: transparent;
     }
-    .service-row:hover {
-      background-color: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    .service-index { width: 1.75rem; font-size: 0.875rem; font-weight: 500; color: var(--accent-from); flex-shrink: 0; }
+    .service-name { flex: 1; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; color: var(--foreground); }
+    .service-desc { display: none; max-width: 24rem; font-size: 0.875rem; color: var(--muted); }
+    .service-arrow {
+      width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+      border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); color: #ffffff; flex-shrink: 0;
     }
+    @media (min-width: 640px) {
+      .services-inner { padding: 5rem 2rem; }
+      .services-title { font-size: 3rem; }
+      .service-row { gap: 1.5rem; padding: 2rem 1.5rem; }
+      .service-index { width: 2.5rem; }
+      .service-name { font-size: 1.65rem; }
+      .service-arrow { width: 3rem; height: 3rem; }
+    }
+    @media (min-width: 1024px) { .service-desc { display: block; } }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      background: var(--ink); color: #ffffff;
+    }
+    .footer-inner { position: relative; z-index: 10; padding: 5rem 1.25rem 2.5rem; }
+    .footer-cta-row {
+      display: flex; flex-direction: column; gap: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 4rem;
+    }
+    .footer-cta-title { max-width: 16ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+    .footer-brand svg { font-size: 1.25rem; color: var(--accent-from); }
+    .footer-tagline { margin-top: 1rem; max-width: 22rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.55); }
+    .footer-col-title { margin-bottom: 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(255, 255, 255, 0.4); }
+    .footer-col-list { display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
+    .footer-legal {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem;
+      font-size: 0.75rem; color: rgba(255, 255, 255, 0.45);
+    }
+    .footer-legal-links { display: flex; gap: 1.5rem; }
+    .footer-watermark {
+      position: absolute; inset-inline: 0; bottom: -1.5rem; z-index: 0;
+      text-align: center; pointer-events: none; user-select: none; font-weight: 700;
+      line-height: 1; font-size: var(--text-watermark); color: rgba(255, 255, 255, 0.05); white-space: nowrap;
+    }
+    @media (min-width: 640px) { .footer-inner { padding: 5rem 2rem 2.5rem; } .footer-cta-title { font-size: 3rem; } .footer-legal { flex-direction: row; } }
+    @media (min-width: 768px) { .footer-cta-title { font-size: 3.75rem; } .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) {
+      .footer-inner { padding-top: 6rem; }
+      .footer-cta-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .footer-cols { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ==================== PROJECT DETAIL MODAL & REQUEST MODAL & NAV OVERLAY ==================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-end; justify-content: center;
+      padding: 1rem; background: rgba(17, 17, 17, 0.35); backdrop-filter: blur(16px);
+      opacity: 0; pointer-events: none;
+    }
+    .modal-backdrop.is-open { pointer-events: auto; }
+    .modal-panel {
+      position: relative; width: 100%; max-width: 32rem; overflow: hidden; border-radius: var(--radius-card);
+      background: var(--surface); color: var(--foreground); padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--line);
+      opacity: 0; transform: translateY(28px);
+    }
+    .modal-panel--wide { max-width: 52rem; max-height: 90vh; overflow-y: auto; }
+    .modal-close {
+      position: absolute; right: 1rem; top: 1rem; z-index: 5; width: 2.25rem; height: 2.25rem;
+      display: grid; place-items: center; border-radius: var(--radius-pill);
+      background: var(--surface-2); color: rgba(243, 242, 239, 0.72); transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .modal-close:hover { background: var(--accent-from); color: #0b0d12; }
+    .proj-modal-img-wrap {
+      border-radius: var(--radius-card-sm); overflow: hidden; border: 1px solid var(--line);
+      background: var(--ink); margin-block: 1.25rem;
+    }
+    .proj-modal-img-wrap img { width: 100%; max-height: 24rem; object-fit: cover; }
+    .proj-modal-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .proj-modal-meta {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-card-sm);
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.8125rem;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } .modal-panel { padding: 2rem; } }
+    @media (min-width: 768px) { .proj-modal-grid { grid-template-columns: 1.6fr 1fr; } }
+
+    .modal-head { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.375rem; }
+    .modal-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgba(243, 242, 239, 0.65); }
+    .modal-eyebrow-dot { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent-from); }
+    .modal-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    .modal-form { display: flex; flex-direction: column; gap: 1rem; }
+    .modal-field-label { display: block; margin-bottom: 0.375rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(243, 242, 239, 0.55); }
+    .modal-input {
+      width: 100%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-control); padding: 0.75rem 1rem; font-family: inherit;
+      font-size: 0.875rem; color: var(--foreground); outline: none; transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .modal-input:focus { border-color: var(--accent-from); background: rgba(255, 255, 255, 0.08); }
+    .modal-textarea { resize: none; }
+    .modal-foot { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .modal-note { font-size: 0.75rem; color: rgba(243, 242, 239, 0.45); }
+    .modal-success { display: none; flex-direction: column; align-items: center; text-align: center; padding-block: 2rem; gap: 1rem; }
+    .modal-success.is-active { display: flex; }
+    .modal-success-badge { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: var(--radius-pill); background: rgba(207, 128, 71, 0.16); color: var(--accent-from); font-size: 1.5rem; }
+    .modal-success-title { font-size: 1.5rem; font-weight: 600; }
+    .modal-success-text { max-width: 32ch; font-size: 0.875rem; color: rgba(243, 242, 239, 0.65); }
+
+    .nav-overlay {
+      position: fixed; inset: 0; z-index: 115; display: flex; flex-direction: column;
+      background: var(--ink); color: #ffffff; opacity: 0; pointer-events: none;
+    }
+    .nav-overlay.is-open { pointer-events: auto; }
+    .nav-overlay-top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; }
+    .nav-overlay-brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+    .nav-overlay-brand svg { font-size: 1.25rem; color: var(--accent-from); }
+    .nav-overlay-close {
+      display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-control); padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.7);
+    }
+    .nav-overlay-close:hover { border-color: rgba(255, 255, 255, 0.4); color: #ffffff; }
+    .nav-overlay-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-inline: 1.25rem; }
+    .nav-overlay-list { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-overlay-item {
+      width: 100%; display: flex; align-items: baseline; gap: 1rem; padding-block: 0.5rem;
+      text-align: left; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em;
+      transform: translateY(1rem); opacity: 0; transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+    }
+    .nav-overlay.is-open .nav-overlay-item { transform: translateY(0); opacity: 1; }
+    .nav-overlay-idx { font-size: 1rem; font-weight: 400; color: rgba(255, 255, 255, 0.3); transition: color 0.3s ease; }
+    .nav-overlay-label { color: rgba(255, 255, 255, 0.7); transition: color 0.3s ease; }
+    .nav-overlay-item:hover .nav-overlay-idx { color: var(--accent-from); }
+    .nav-overlay-item:hover .nav-overlay-label { color: #ffffff; }
+    .nav-overlay-foot {
+      display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem 1.25rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .nav-overlay-cta { color: rgba(255, 255, 255, 0.75); text-align: left; }
+    .nav-overlay-cta:hover { color: #ffffff; text-decoration: underline; }
+    @media (min-width: 640px) {
+      .nav-overlay-top { padding: 1.5rem 2rem; }
+      .nav-overlay-body { padding-inline: 2rem; }
+      .nav-overlay-item { font-size: 3.75rem; }
+      .nav-overlay-foot { flex-direction: row; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; }
+    }
+    #flow-wave-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    main, .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
   </style>
 </head>
-<body class="antialiased selection:bg-black selection:text-white relative bg-[#f9f9fa]">
+<body>
 
-  <!-- Top Progress Bar -->
-  <div id="scroll-progress"></div>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- ================= TOP HEADER / NAVBAR ================= -->
-  <header class="sticky top-0 z-40 w-full bg-[#f9f9fa]/90 backdrop-blur-md border-b border-[#e5e7eb] transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Logo / Identity -->
-      <a href="index.html" class="flex items-center gap-2 group">
-        <span class="w-2 h-2 rounded-full bg-[#10b981] status-dot"></span>
-        <span class="font-bold text-sm tracking-tight text-[#111827] group-hover:text-black">RailGun</span>
-        <span class="text-xs text-[#6b7280] font-normal hidden sm:inline-block">/ Kantaphon</span>
+  <!-- Fixed Three.js Flow Wave Light Background -->
+  <canvas id="flow-wave-bg" aria-hidden="true"></canvas>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="brand-btn">
+        <span class="brand-inner" data-hover-scale="1.04">
+          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
+          </svg>
+          <span>RailGun</span>
+          <span class="brand-sub">/ Kantaphon</span>
+        </span>
       </a>
 
-      <!-- Center Minimal Capsule Navigation -->
-      <nav class="hidden md:flex items-center gap-1 bg-white border border-[#e5e7eb] px-3 py-1.5 rounded-full shadow-sm text-xs font-medium text-[#45464c]">
-        <a href="index.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-          home
-        </a>
-        <a href="projects.html" class="px-3.5 py-1 rounded-full bg-[#111827] text-white transition-all flex items-center gap-1.5 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-          Project
-        </a>
-        <a href="about.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-          About Me
-        </a>
-        <a href="contact.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-          contact
-        </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>home</span></a></li>
+          <li>
+            <a href="projects.html" class="nav-item-btn" aria-current="page">
+              <span class="nav-item-label" data-hover-lift>
+                <span class="nav-active-dot" aria-hidden="true"></span>
+                <span>Project</span>
+              </span>
+            </a>
+          </li>
+          <li><a href="about.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>About Me</span></a></li>
+          <li><a href="contact.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>contact</span></a></li>
+        </ul>
       </nav>
 
-      <!-- Right Action & Mobile Toggle -->
-      <div class="flex items-center gap-2.5">
-        <a href="contact.html" class="inline-flex items-center gap-1.5 bg-[#111827] text-white text-xs font-medium px-4 py-2 rounded-md hover:bg-[#1f2937] transition-all shadow-sm">
-          <span>contact</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-[#111827] hover:bg-gray-100 rounded-md">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+      <div class="header-right">
+        <div class="clock-chip" aria-label="Local time">
+          <span class="clock-label">Local time</span>
+          <span class="clock-time" data-live-time>9:41am</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span class="clock-date" data-live-date>12 March, 2025</span>
+        </div>
+
+        <button type="button" id="open-menu-btn" class="menu-btn" aria-haspopup="dialog" aria-controls="nav-menu" aria-expanded="false">
+          <span class="menu-btn-inner" data-hover-scale="1.05">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="menu-btn-text">Menu</span>
+          </span>
         </button>
       </div>
-
-    </div>
-
-    <!-- Mobile Drawer / Dropdown -->
-    <div id="mobile-menu-drawer" class="md:hidden hidden bg-white border-b border-[#e5e7eb] px-4 py-4 space-y-2 shadow-lg">
-      <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">home</a>
-      <a href="projects.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-[#111827] text-white">Project</a>
-      <a href="about.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">About Me</a>
-      <a href="contact.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">contact</a>
     </div>
   </header>
 
-  <!-- ================= MAIN CONTENT ================= -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-28">
+  <main id="main">
 
-    <!-- HERO HEADER SECTION (Matching Editorial Minimalist Image) -->
-    <section class="relative mb-12">
-      <!-- Giant Background Watermark -->
-      <div class="absolute -top-10 left-0 right-0 overflow-hidden pointer-events-none select-none z-0">
-        <span class="text-[14vw] font-bold watermark-hero uppercase leading-none block tracking-tighter whitespace-nowrap">
-          ARCHIVE // WORKS
-        </span>
-      </div>
+    <!-- SVG Water Displacement Filter for Mirror Hall Reflection -->
+    <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="mh-water-ripple" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="mh-turbulence" type="fractalNoise" baseFrequency="0.014 0.065" numOctaves="2" seed="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
 
-      <div class="relative z-10 pt-4 max-w-4xl">
-        <!-- Headline Display (Newsreader Editorial Serif + Thai Bold) -->
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-normal font-serif-display text-[#111827] tracking-tight mb-4 leading-tight">
-          ผลงานที่คัดสรร <span class="font-sans font-medium text-2xl sm:text-3xl text-[#45464c]">[9]</span>
+    <!-- ==================== 3D MIRROR HALL HERO SHOWCASE ==================== -->
+    <section class="mirror-hall-section" id="mirror-hall-section">
+      <canvas id="mh-stars" class="mh-stars" aria-hidden="true"></canvas>
+
+      <div class="mh-header">
+        <div class="mh-kicker" data-spring-reveal data-delay="40" data-y="8">RAILGUN • ARCHIVE N° 09</div>
+        <h1 class="mh-title" data-line-reveal data-delay="100">
+          <span class="line-clip"><span class="line-inner">Project Mirror Hall</span></span>
         </h1>
-
-        <!-- Subtitle Description -->
-        <p class="text-sm sm:text-base text-[#45464c] leading-relaxed max-w-3xl">
-          รวบรวมผลงานออกแบบระบบนิเวศ EMR ทางการแพทย์, ระบบ AI ช่วยเหลือแพทย์และจัดลำดับเหตุฉุกเฉิน, ระบบคิวและนัดหมาย, สถาปัตยกรรมการเบิกจ่ายสิทธิการรักษา และแอปพลิเคชันดิจิทัลระดับองค์กรที่ตอบโจทย์ผู้ใช้งานจริงอย่างคุ้มค่า
-        </p>
-      </div>
-    </section>
-
-    <!-- ================= CONTROLS & FILTER SYSTEM ================= -->
-    <section class="mb-10 space-y-4">
-      
-      <!-- Top Level Category Pills -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="setCategory('all', this)" class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#111827] text-white shadow-sm transition-all">
-          <span>ทุกหมวดหมู่</span>
-          <span class="text-[11px] opacity-70">[9]</span>
-        </button>
-        <button onclick="setCategory('hospital', this)" class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:border-[#111827] hover:text-black transition-all">
-          <span>ระบบโรงพยาบาล & EMR</span>
-          <span class="text-[11px] text-[#76777d]">[4]</span>
-        </button>
-        <button onclick="setCategory('ai', this)" class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:border-[#111827] hover:text-black transition-all">
-          <span>AI & จัดการเหตุฉุกเฉิน</span>
-          <span class="text-[11px] text-[#76777d]">[2]</span>
-        </button>
-        <button onclick="setCategory('clinic', this)" class="category-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:border-[#111827] hover:text-black transition-all">
-          <span>คลินิก & สิทธิการรักษา</span>
-          <span class="text-[11px] text-[#76777d]">[3]</span>
-        </button>
-      </div>
-
-      <!-- Secondary Filter Row: Sub-tags + Realtime Search + View Switcher -->
-      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pt-2 border-t border-[#e5e7eb]">
-        
-        <!-- Sub-tag Quick Chips -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="setSubTag('all', this)" class="subtag-chip px-2.5 py-1 rounded text-[11px] font-medium bg-[#111827] text-white transition-all">ทั้งหมด</button>
-          <button onclick="setSubTag('ipd', this)" class="subtag-chip px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:text-black hover:border-gray-400 transition-all">ระบบในวอร์ด (IPD)</button>
-          <button onclick="setSubTag('emr', this)" class="subtag-chip px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:text-black hover:border-gray-400 transition-all">ระบบแพทย์ & EMR</button>
-          <button onclick="setSubTag('ai-emerg', this)" class="subtag-chip px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:text-black hover:border-gray-400 transition-all">ระบบ AI ฉุกเฉิน</button>
-          <button onclick="setSubTag('queue', this)" class="subtag-chip px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:text-black hover:border-gray-400 transition-all">การจัดการคิว OPD</button>
-          <button onclick="setSubTag('claims', this)" class="subtag-chip px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-[#e5e7eb] text-[#45464c] hover:text-black hover:border-gray-400 transition-all">การเบิกจ่าย & เคลม</button>
-        </div>
-
-        <!-- Search Input & Grid/List View Switcher with Lucide Icons -->
-        <div class="flex items-center gap-2 w-full lg:w-auto">
-          <div class="relative flex-1 lg:w-72">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[#76777d]">
-              <i data-lucide="search" class="w-3.5 h-3.5"></i>
-            </span>
-            <input 
-              id="search-input" 
-              type="text" 
-              placeholder="ค้นหาตามชื่อโปรเจกต์ หรือเทคโนโลยี..." 
-              oninput="handleSearch()"
-              class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-[#e5e7eb] rounded-md focus:outline-none focus:border-[#111827] focus:ring-1 focus:ring-[#111827] text-[#111827] placeholder-[#76777d]"
-            >
-          </div>
-
-          <div class="flex items-center border border-[#e5e7eb] rounded-md bg-white p-0.5 shrink-0">
-            <button id="view-grid-btn" onclick="setViewMode('grid')" class="p-1.5 rounded text-xs text-black bg-gray-100 flex items-center justify-center" title="Grid View">
-              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-            </button>
-            <button id="view-list-btn" onclick="setViewMode('list')" class="p-1.5 rounded text-xs text-gray-400 hover:text-black flex items-center justify-center" title="List View">
-              <i data-lucide="list" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ================= 3-COLUMN PROJECT SHOWCASE GRID ================= -->
-    <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-
-      <!-- Card 1: WardSync -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="hospital"
-        data-subtag="ipd emr"
-        data-title="WardSync Inpatient Ward Management System"
-        data-desc="ระบบบริหารจัดการหอผู้ป่วยใน เชื่อมต่อการทำงานของทีมแพทย์ พยาบาล และเภสัชกร รวมข้อมูลผู้ป่วย แผนการรักษา และคำสั่งแพทย์ไว้ในที่เดียว"
-        onclick="openProjectModal('WardSync — Inpatient Ward Management System', 'Inpatient Ward Management', 'Multi-Disciplinary Team', 'assets/WardSync.png', 'WardSync is an Inpatient Ward Management System engineered to support multidisciplinary hospital teams (doctors, nurses, and pharmacists). By consolidating patient data, treatment plans, doctor orders, and nursing notes into a unified platform.', 'Porjet%20v2/WardSync.html', 'Lead UX/UI Design • Hospital Workflow', '2025')"
-      >
-        <!-- Media Container (16:10 Aspect Ratio) -->
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/WardSync.png" 
-            alt="WardSync System" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <!-- Top Left Badges -->
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">เสร็จสิ้น</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#10b981]/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">ระบบ IPD หอผู้ป่วย</span>
-          </div>
-          <!-- Top Right Action Arrow (Lucide) -->
-          <a href="Porjet%20v2/WardSync.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <!-- Metadata & Content -->
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Inpatient System</span>
-              <span>Hospital Scale</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-[#10b981] transition-colors mb-2 leading-snug">
-              WardSync — Inpatient Ward Management
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              ระบบบริหารจัดการหอผู้ป่วยใน เชื่อมต่อการทำงานของทีมแพทย์ พยาบาล และเภสัชกร รวมข้อมูลผู้ป่วย แผนการรักษา และคำสั่งแพทย์ไว้ในที่เดียว
-            </p>
-          </div>
-
-          <!-- Bottom Micro Footer -->
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: Lead UX/UI Design</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 2: SafePulse -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="ai hospital"
-        data-subtag="ai-emerg"
-        data-title="SafePulse Real-Time Emergency Incident Platform"
-        data-desc="แพลตฟอร์มบริหารจัดการเหตุฉุกเฉินและอุบัติการณ์ด้วย AI ช่วยวิเคราะห์ระดับความรุนแรง จัดลำดับความสำคัญ และติดตามการสั่งการแบบเรียลไทม์"
-        onclick="openProjectModal('SafePulse — Emergency Incident Management Platform', 'Emergency & Triage', 'AI Incident System', 'assets/SafePulse.png', 'SafePulse is an incident management platform that leverages AI to receive reports, analyze severity, prioritize emergency events, and track hospital operations in real time.', 'Porjet%20v2/SafePulse.html', 'Product Design • AI Workflow', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/SafePulse.png" 
-            alt="SafePulse Platform" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">เสร็จสิ้น</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">AI ประเมินวิกฤต</span>
-          </div>
-          <a href="Porjet%20v2/SafePulse.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Emergency Incident</span>
-              <span>AI Severity Triage</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-rose-600 transition-colors mb-2 leading-snug">
-              SafePulse — Real-Time Emergency Incident
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              แพลตฟอร์มบริหารจัดการเหตุฉุกเฉินและอุบัติการณ์ด้วย AI ช่วยวิเคราะห์ระดับความรุนแรง จัดลำดับความสำคัญ และติดตามการสั่งการแบบเรียลไทม์
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: Product Design & AI Flow</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 3: DoctorCopilot AI -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="ai hospital"
-        data-subtag="emr ai-emerg"
-        data-title="DoctorCopilot AI Intelligent Clinical Assistant"
-        data-desc="ผู้ช่วยอัจฉริยะสำหรับแพทย์ แปลงบทสนทนาระหว่างแพทย์กับผู้ป่วยเป็นข้อมูลทางคลินิกแบบเรียลไทม์ พร้อมสรุปบันทึกเวชระเบียน SOAP Notes อัตโนมัติ"
-        onclick="openProjectModal('DoctorCopilot AI — Intelligent Clinical Assistant', 'AI Healthcare', 'Clinical Decision Support', 'assets/DoctorCopilot-AI.jpg', 'DoctorCopilot AI is an intelligent clinical assistant for physicians that transcribes doctor-patient audio conversations into clinical data in real time, automatically generating SOAP notes and recommending ICD codes.', 'Porjet%20v2/DoctorCopilot%20AI.html', 'UX/UI Design • Clinical AI', '2026')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/DoctorCopilot-AI.jpg" 
-            alt="DoctorCopilot AI" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">กำลังพัฒนา</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">Clinical Assistant</span>
-          </div>
-          <a href="Porjet%20v2/DoctorCopilot%20AI.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Clinical Assistant</span>
-              <span>Speech to SOAP Notes</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-indigo-600 transition-colors mb-2 leading-snug">
-              DoctorCopilot AI — Clinical Assistant
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              ผู้ช่วยอัจฉริยะสำหรับแพทย์ แปลงบทสนทนาระหว่างแพทย์กับผู้ป่วยเป็นข้อมูลทางคลินิกแบบเรียลไทม์ พร้อมสรุปบันทึกเวชระเบียน SOAP Notes อัตโนมัติ
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: UX/UI Design • Clinical AI</span>
-            <span class="font-mono">2026</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 4: MediQueue -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="hospital"
-        data-subtag="queue"
-        data-title="MediQueue Smart Outpatient Queue and Booking"
-        data-desc="แพลตฟอร์มจัดการคิวและนัดหมายอัจฉริยะ เชื่อมต่อผู้ป่วย แพทย์ และเจ้าหน้าที่เพื่อลดระยะเวลาการรอคอยในโรงพยาบาล พร้อมแจ้งเตือนคิวแบบเรียลไทม์"
-        onclick="openProjectModal('MediQueue — Smart Outpatient Queue & Booking', 'Queue & Logistics', 'Hospital Smart App', 'assets/MediQueue.png', 'A smart queue and scheduling platform connecting patients, doctors, and clinic staff to eliminate long hospital waiting times and streamline daily appointments.', 'Porjet%20v2/MediQueue.html', 'UX Research • Mobile & Web UI', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/MediQueue.png" 
-            alt="MediQueue Platform" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">เสร็จสิ้น</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">ระบบคิว OPD</span>
-          </div>
-          <a href="Porjet%20v2/MediQueue.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Queue & Scheduling</span>
-              <span>Patient Experience</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-blue-600 transition-colors mb-2 leading-snug">
-              MediQueue — Outpatient Queue & Booking
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              แพลตฟอร์มจัดการคิวและนัดหมายอัจฉริยะ เชื่อมต่อผู้ป่วย แพทย์ และเจ้าหน้าที่เพื่อลดระยะเวลาการรอคอยในโรงพยาบาล พร้อมแจ้งเตือนคิวแบบเรียลไทม์
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: UX Research & Mobile UI</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 5: ClaimGuard -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="clinic"
-        data-subtag="claims"
-        data-title="ClaimGuard Healthcare Claims & Billing Platform"
-        data-desc="ระบบตรวจสอบและบริหารจัดการการเคลมสิทธิการรักษาพยาบาล ติดตามสถานะการเบิกจ่าย ตรวจสอบข้อผิดพลาดในเอกสาร และควบคุมรายรับของโรงพยาบาล"
-        onclick="openProjectModal('ClaimGuard — Healthcare Claims & Billing Platform', 'Fintech & Health', 'Enterprise Billing', 'assets/ClaimGuard.jpg', 'A healthcare claims management platform designed to monitor billing workflows, track claim statuses, verify eligibility, audit documentation errors, and manage outstanding revenue.', 'Porjet%20v2/Claim.html', 'System Architecture • UX/UI', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/ClaimGuard.jpg" 
-            alt="ClaimGuard Platform" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">เสร็จสิ้น</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">ตรวจสอบสิทธิ & เคลม</span>
-          </div>
-          <a href="Porjet%20v2/Claim.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Claims Audit</span>
-              <span>Revenue Cycle Ops</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-amber-600 transition-colors mb-2 leading-snug">
-              ClaimGuard — Claims & Billing Audit
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              ระบบตรวจสอบและบริหารจัดการการเคลมสิทธิการรักษาพยาบาล ติดตามสถานะการเบิกจ่าย ตรวจสอบข้อผิดพลาดในเอกสาร และควบคุมรายรับของโรงพยาบาล
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: System Flow & Dashboard UX</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 6: Clinic Smart -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="clinic"
-        data-subtag="emr"
-        data-title="Clinic Smart Modular EHR for Specialized Clinics"
-        data-desc="แพลตฟอร์มบริหารจัดการคลินิกเฉพาะทาง (จักษุ ทันตกรรม ฯลฯ) จัดโครงสร้าง Flow การซักประวัติและเวชระเบียนให้ตรงกับความต้องการของแต่ละสาขาการแพทย์"
-        onclick="openProjectModal('Clinic Smart — Tailored Specialized Medical Platform', 'Clinic Platform', 'EHR & Practice', 'assets/Clinicsmart.jpg', 'A tailored management platform designed for specialized medical clinics (e.g., Ophthalmology, Dentistry), structuring workflows and charting around specific clinical requirements.', 'Porjet%20v2/Clinic.html', 'UX/UI Design • Design System', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/Clinicsmart.jpg" 
-            alt="Clinic Smart" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">กำลังพัฒนา</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-teal-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">คลินิกเฉพาะทาง</span>
-          </div>
-          <a href="Porjet%20v2/Clinic.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Specialized Clinic EHR</span>
-              <span>Custom Charting</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-teal-600 transition-colors mb-2 leading-snug">
-              Clinic Smart — Specialized Clinic EHR
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              แพลตฟอร์มบริหารจัดการคลินิกเฉพาะทาง (จักษุ ทันตกรรม ฯลฯ) จัดโครงสร้าง Flow การซักประวัติและเวชระเบียนให้ตรงกับความต้องการของแต่ละสาขาการแพทย์
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: UX/UI Design & System</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 7: HerbaMed -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="clinic"
-        data-subtag="emr"
-        data-title="HerbaMed Traditional Chinese Medicine Platform"
-        data-desc="แพลตฟอร์มบริหารจัดการคลินิกแพทย์แผนจีน รองรับการนัดหมาย บันทึกประวัติการฝังเข็ม การจ่ายยาสมุนไพร และติดตามอาการเฉพาะทาง"
-        onclick="openProjectModal('HerbaMed — Traditional Chinese Medicine Platform', 'TCM Clinic', 'Alternative Medicine EHR', 'assets/HerbaMed.jpg', 'A specialized management platform for Traditional Chinese Medicine (TCM) clinics. It supports appointments, patient registration, acupuncture charts, and herbal prescriptions.', 'Porjet%20v2/Chinese%20Med.html', 'UX/UI Design • Specialized Flow', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/HerbaMed.jpg" 
-            alt="HerbaMed Platform" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">กำลังพัฒนา</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-700/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">แพทย์แผนจีน</span>
-          </div>
-          <a href="Porjet%20v2/Chinese%20Med.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>TCM Clinic Practice</span>
-              <span>Acupuncture & Herbs</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-emerald-700 transition-colors mb-2 leading-snug">
-              HerbaMed — Traditional Chinese Medicine
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              แพลตฟอร์มบริหารจัดการคลินิกแพทย์แผนจีน รองรับการนัดหมาย บันทึกประวัติการฝังเข็ม การจ่ายยาสมุนไพร และติดตามอาการเฉพาะทาง
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: UX/UI Design • Specialized Flow</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 8: HospiCore -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="hospital"
-        data-subtag="ipd emr"
-        data-title="HospiCore Comprehensive Enterprise HIS Platform"
-        data-desc="แพลตฟอร์มระดับองค์กรสำหรับบริหารจัดการโรงพยาบาลทั้งระบบ ครอบคลุม OPD, IPD, เภสัชกรรม, ห้องปฏิบัติการ (Lab), การเงิน และแดชบอร์ดผู้บริหาร"
-        onclick="openProjectModal('HospiCore — Enterprise HIS Hospital Platform', 'Hospital System', 'Enterprise HIS Platform', 'assets/HospiCore.jpg', 'A comprehensive, multi-module enterprise platform designed to support core hospital operations, including Patient Registration, OPD, IPD, Nursing, Pharmacy, Laboratory, Referrals, Billing, and Executive Dashboards.', 'Porjet%20v2/HIS.html', 'Enterprise UX • Multi-Module', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/HospiCore.jpg" 
-            alt="HospiCore Platform" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">กำลังพัฒนา</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">ระบบโรงพยาบาลรวม HIS</span>
-          </div>
-          <a href="Porjet%20v2/HIS.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Enterprise HIS</span>
-              <span>Hospital Core System</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-violet-600 transition-colors mb-2 leading-snug">
-              HospiCore — Enterprise HIS Platform
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              แพลตฟอร์มระดับองค์กรสำหรับบริหารจัดการโรงพยาบาลทั้งระบบ ครอบคลุม OPD, IPD, เภสัชกรรม, ห้องปฏิบัติการ (Lab), การเงิน และแดชบอร์ดผู้บริหาร
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: Enterprise Architecture & UI</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 9: SafeWave -->
-      <article 
-        class="project-card editorial-card flex flex-col group cursor-pointer overflow-hidden reveal"
-        data-category="ai"
-        data-subtag="ai-emerg"
-        data-title="SafeWave Real-Time Disaster Warning Platform"
-        data-desc="ระบบแจ้งเตือนภัยพิบัติและสถานการณ์ฉุกเฉินล่วงหน้าแบบเรียลไทม์ ประมวลผลข้อมูลหลายแหล่งด้วย AI พร้อมส่งการแจ้งเตือนตามพิกัดภูมิศาสตร์"
-        onclick="openProjectModal('SafeWave — Real-Time Disaster Warning Platform', 'Disaster & Alerts', 'Emergency Geo-Warning', 'assets/SafeWave.png', 'SafeWave is a real-time disaster monitoring and early warning platform. It aggregates multi-source data, assesses threats via AI, and delivers geo-targeted emergency alerts to help citizens and authorities prepare and respond effectively.', 'Porjet%20v2/SafeWave.html', 'Product Design • Geo-Mapping UI', '2025')"
-      >
-        <div class="relative w-full aspect-[16/10] bg-[#141b2b] overflow-hidden border-b border-[#f0f2f5]">
-          <img 
-            src="assets/SafeWave.png" 
-            alt="SafeWave Platform" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-            onerror="this.src='assets/SafePulse.png'"
-          >
-          <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111827] text-white tracking-wider uppercase shadow-sm">กำลังพัฒนา</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-600/90 backdrop-blur-sm text-white tracking-wider uppercase shadow-sm">เตือนภัยพิบัติ AI</span>
-          </div>
-          <a href="Porjet%20v2/SafeWave.html" onclick="event.stopPropagation();" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-black flex items-center justify-center text-xs shadow-md group-hover:bg-black group-hover:text-white transition-colors z-10">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <div class="p-5 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-medium text-[#76777d] uppercase tracking-wider mb-1.5">
-              <span>Disaster Early Warning</span>
-              <span>Geo-Targeted Alerts</span>
-            </div>
-            <h3 class="text-base font-semibold text-[#111827] tracking-tight group-hover:text-sky-600 transition-colors mb-2 leading-snug">
-              SafeWave — Disaster Warning Platform
-            </h3>
-            <p class="text-xs text-[#45464c] line-clamp-2 leading-relaxed mb-4">
-              ระบบแจ้งเตือนภัยพิบัติและสถานการณ์ฉุกเฉินล่วงหน้าแบบเรียลไทม์ ประมวลผลข้อมูลหลายแหล่งด้วย AI พร้อมส่งการแจ้งเตือนตามพิกัดภูมิศาสตร์
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-[#f0f2f5] flex items-center justify-between text-[11px] text-[#76777d]">
-            <span>บทบาท: Product Design & Geo-Mapping UI</span>
-            <span class="font-mono">2025</span>
-          </div>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- Empty State for Search / Filter -->
-    <div id="no-results" class="hidden text-center py-16 bg-white border border-[#e5e7eb] rounded-lg p-8 my-8">
-      <p class="text-gray-400 text-sm mb-2">ไม่พบโครงการที่ตรงกับเงื่อนไขการค้นหา</p>
-      <button onclick="resetFilters()" class="text-xs font-semibold text-black underline">ล้างตัวกรองทั้งหมด</button>
-    </div>
-
-    <!-- Center Expand Indicator with Lucide check -->
-    <div class="text-center mb-24">
-      <button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white border border-[#e5e7eb] text-xs font-medium text-[#45464c] hover:border-[#111827] hover:text-black transition-all shadow-sm">
-        <span>แสดงโครงการที่คัดสรรครบทั้ง 9 โครงการ</span>
-        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>
-      </button>
-      <p class="text-[11px] text-[#76777d] mt-2">ผลงานทั้งหมดสร้างขึ้นจากความต้องการจริง และส่งต่อการพัฒนาได้อย่างสมบูรณ์</p>
-    </div>
-
-    <!-- ================= SERVICES SECTION (Matching Editorial Minimalist Image) ================= -->
-    <section class="relative pt-12 pb-16 border-t border-[#e5e7eb]">
-      <!-- Background Watermark -->
-      <div class="absolute -top-6 left-0 right-0 overflow-hidden pointer-events-none select-none z-0">
-        <span class="text-[12vw] font-bold watermark-hero uppercase leading-none block tracking-tighter whitespace-nowrap">
-          SERVICES
-        </span>
-      </div>
-
-      <div class="relative z-10 mb-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#76777d] mb-1">ความเชี่ยวชาญเฉพาะทาง</p>
-        <h2 class="text-2xl sm:text-3xl font-serif-display font-normal text-[#111827] tracking-tight">
-          ด้านที่เชี่ยวชาญเป็นพิเศษ
-        </h2>
-      </div>
-
-      <!-- Tabular List Items with Lucide Icons -->
-      <div class="space-y-3 relative z-10">
-        
-        <!-- Service Item 1 -->
-        <a href="about.html" class="service-row block bg-white/70 border border-[#e5e7eb] rounded-lg p-5 sm:p-6 transition-all group">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5">
-              <span class="text-[11px] font-mono text-[#76777d] uppercase block mb-1">01 / สถาปัตยกรรมระบบการแพทย์</span>
-              <h3 class="text-lg font-semibold text-[#111827] group-hover:text-black transition-colors">
-                ระบบ EMR และคลินิกทางการแพทย์
-              </h3>
-            </div>
-            <div class="md:col-span-6">
-              <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed">
-                ออกแบบระบบจัดการข้อมูลผู้ป่วยตามมาตรฐานสากล เพิ่มความถูกต้องแม่นยำ ปลอดภัยต่อข้อมูลสุขภาพ และลดภาระงานของบุคลากร
-              </p>
-            </div>
-            <div class="md:col-span-1 text-right hidden md:block">
-              <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-black group-hover:text-white inline-flex items-center justify-center text-xs transition-colors">
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Service Item 2 -->
-        <a href="about.html" class="service-row block bg-white/70 border border-[#e5e7eb] rounded-lg p-5 sm:p-6 transition-all group">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5">
-              <span class="text-[11px] font-mono text-[#76777d] uppercase block mb-1">02 / เวิร์กโฟลว์ผู้ป่วย & การจัดคิว</span>
-              <h3 class="text-lg font-semibold text-[#111827] group-hover:text-black transition-colors">
-                เวิร์กโฟลว์ในหอผู้ป่วย (IPD) และศูนย์กระจายคิว
-              </h3>
-            </div>
-            <div class="md:col-span-6">
-              <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed">
-                วิเคราะห์ Workflow แพทย์ พยาบาล เภสัชกร เพื่อลดความซ้ำซ้อนของการบันทึกข้อมูล และเพิ่มประสิทธิภาพการรักษาผู้ป่วยได้ทันเวลา
-              </p>
-            </div>
-            <div class="md:col-span-1 text-right hidden md:block">
-              <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-black group-hover:text-white inline-flex items-center justify-center text-xs transition-colors">
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Service Item 3 -->
-        <a href="about.html" class="service-row block bg-white/70 border border-[#e5e7eb] rounded-lg p-5 sm:p-6 transition-all group">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5">
-              <span class="text-[11px] font-mono text-[#76777d] uppercase block mb-1">03 / ปัญญาประดิษฐ์ทางการแพทย์</span>
-              <h3 class="text-lg font-semibold text-[#111827] group-hover:text-black transition-colors">
-                ระบบ AI ช่วยแพทย์และวิเคราะห์อุบัติการณ์
-              </h3>
-            </div>
-            <div class="md:col-span-6">
-              <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed">
-                การแปลงเสียงสนทนาเป็นบันทึก SOAP Notes อัตโนมัติ และการจัดลำดับความรุนแรงของวิกฤตฉุกเฉินแบบเรียลไทม์
-              </p>
-            </div>
-            <div class="md:col-span-1 text-right hidden md:block">
-              <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-black group-hover:text-white inline-flex items-center justify-center text-xs transition-colors">
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Service Item 4 -->
-        <a href="about.html" class="service-row block bg-white/70 border border-[#e5e7eb] rounded-lg p-5 sm:p-6 transition-all group">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-5">
-              <span class="text-[11px] font-mono text-[#76777d] uppercase block mb-1">04 / โครงสร้างระบบดีไซน์</span>
-              <h3 class="text-lg font-semibold text-[#111827] group-hover:text-black transition-colors">
-                ระบบดีไซน์และสถาปัตยกรรมโทเค็น (Figma & Code)
-              </h3>
-            </div>
-            <div class="md:col-span-6">
-              <p class="text-xs sm:text-sm text-[#45464c] leading-relaxed">
-                สร้าง Design Tokens ใน Figma ที่เชื่อมต่อไปยัง React/Tailwind เพื่อความสม่ำเสมอและส่งต่องานการพัฒนาที่รวดเร็ว
-              </p>
-            </div>
-            <div class="md:col-span-1 text-right hidden md:block">
-              <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-black group-hover:text-white inline-flex items-center justify-center text-xs transition-colors">
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- ================= FOOTER CTA SECTION ================= -->
-    <section class="mt-16 pt-16 border-t border-[#e5e7eb] flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#76777d] mb-2">ติดต่อและเริ่มงานร่วมกัน</p>
-        <h2 class="text-3xl sm:text-4xl font-serif-display font-normal text-[#111827] tracking-tight leading-tight mb-3">
-          มีโปรเจกต์ที่อยากพัฒนาร่วมกันไหม?
-        </h2>
-        <p class="text-xs sm:text-sm text-[#45464c] max-w-xl leading-relaxed">
-          พร้อมให้คำปรึกษาด้านการวิจัย การออกแบบประสบการณ์ผู้ใช้ และการพัฒนาสถาปัตยกรรมระบบดิจิทัลสำหรับองค์กรชั้นนำ
+        <p class="mh-subtitle" data-spring-reveal data-delay="180" data-y="10">
+          ผลงานที่คัดสรรทั้ง 9 โปรเจกต์ — ระบบโรงพยาบาล EMR, Clinical AI และ Enterprise Platforms
         </p>
       </div>
 
-      <div class="shrink-0">
-        <a href="contact.html" class="inline-flex items-center gap-2.5 bg-[#111827] text-white text-xs font-semibold px-6 py-3.5 rounded-md hover:bg-[#1f2937] transition-all shadow-md">
-          <span>เริ่มต้นพูดคุยงาน</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </a>
+      <div id="mh-viewport" class="mh-viewport" aria-label="Interactive 3D Project Carousel">
+        <div class="mh-water-horizon" aria-hidden="true"></div>
+        <div id="mh-ring" class="mh-ring"></div>
+      </div>
+
+      <div class="mh-hud">
+        <div class="mh-counter">
+          <span id="mh-idx-cur" class="mh-counter-cur">01</span> / 09
+        </div>
+        <div id="mh-active-title" class="mh-active-title">WARDSYNC PLATFORM</div>
+        <p id="mh-active-desc" class="mh-active-desc">
+          ระบบบริหารจัดการหอผู้ป่วยใน เชื่อมต่อการทำงานของทีมแพทย์ พยาบาล และเภสัชกร รวมข้อมูลผู้ป่วย แผนการรักษา และคำสั่งแพทย์ไว้ในที่เดียว
+        </p>
+
+        <div class="mh-actions">
+          <button type="button" id="mh-preview-btn" class="mh-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>ดูรายละเอียด</span>
+          </button>
+          <a id="mh-casestudy-link" href="Porjet%20v2/WardSync.html" class="mh-btn mh-btn--accent">
+            <span>อ่าน Case Study ฉบับเต็ม</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <div class="mh-dots-bar">
+          <button type="button" id="mh-prev-btn" class="mh-nav-arrow" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <div id="mh-dots" class="mh-dots" aria-label="Project slide indicators"></div>
+          <button type="button" id="mh-next-btn" class="mh-nav-arrow" aria-label="Next project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="mh-hint">ลากซ้าย-ขวาเพื่อหมุนแกลเลอรี • คลิกการ์ดด้านหน้าเพื่อเปิดดูรายละเอียด</div>
       </div>
     </section>
 
-    <!-- Sub Footer Bottom Row with Lucide Icons -->
-    <div class="mt-14 pt-6 border-t border-[#e5e7eb] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#76777d]">
-      <p>© 2026 Kantaphon (RailGun). สงวนลิขสิทธิ์ทั้งหมด.</p>
-      <div class="flex items-center gap-6 uppercase font-mono tracking-wider">
-        <a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="linkedin" class="w-3 h-3"></i>
-          <span>LinkedIn</span>
-        </a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="github" class="w-3 h-3"></i>
-          <span>GitHub</span>
-        </a>
-        <a href="about.html" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="user" class="w-3 h-3"></i>
-          <span>About Me</span>
-        </a>
-        <a href="contact.html" class="inline-flex items-center gap-1.5 hover:text-black transition-colors">
-          <i data-lucide="mail" class="w-3 h-3"></i>
-          <span>contact</span>
-        </a>
+    <!-- ==================== CONTROLS & FILTER ==================== -->
+    <section class="shell controls-section">
+      <div class="controls-stack">
+        <div class="category-row">
+          <button type="button" class="filter-pill is-active" data-cat="all">ทุกหมวดหมู่ <span class="filter-count">[10]</span></button>
+          <button type="button" class="filter-pill" data-cat="hospital">ระบบโรงพยาบาล &amp; EMR <span class="filter-count">[5]</span></button>
+          <button type="button" class="filter-pill" data-cat="ai">AI &amp; จัดการเหตุฉุกเฉิน <span class="filter-count">[2]</span></button>
+          <button type="button" class="filter-pill" data-cat="clinic">คลินิก &amp; สิทธิการรักษา <span class="filter-count">[3]</span></button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="subtag-row">
+            <button type="button" class="subtag-chip is-active" data-sub="all">ทั้งหมด</button>
+            <button type="button" class="subtag-chip" data-sub="ipd">ระบบในวอร์ด (IPD)</button>
+            <button type="button" class="subtag-chip" data-sub="emr">ระบบแพทย์ &amp; EMR</button>
+            <button type="button" class="subtag-chip" data-sub="ai-emerg">ระบบ AI ฉุกเฉิน</button>
+            <button type="button" class="subtag-chip" data-sub="queue">การจัดการคิว OPD</button>
+            <button type="button" class="subtag-chip" data-sub="claims">การเบิกจ่าย &amp; เคลม</button>
+          </div>
+
+          <div class="search-view-group">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input id="search-input" type="text" placeholder="ค้นหาตามชื่อโปรเจกต์ หรือเทคโนโลยี..." class="search-input" />
+            </div>
+
+            <div class="view-switcher">
+              <button type="button" id="view-grid-btn" class="view-btn is-active" title="Grid View" aria-label="Grid View">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              </button>
+              <button type="button" id="view-list-btn" class="view-btn" title="List View" aria-label="List View">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ==================== 10 PROJECTS GRID ==================== -->
+    <section class="shell projects-section">
+      <div id="projects-grid" class="projects-grid">
+
+        <!-- 0: R9 Health Connect -->
+        <article class="project-card" data-hover-card data-category="hospital" data-subtag="queue emr" data-title="R9 Health Connect Regional Queue and Cross-Hospital Health Portal" data-desc="พอร์ทัลกลางระดับเขตสุขภาพที่ 9 เชื่อมโยงข้อมูลสุขภาพ คิว/SLA และผล Lab ข้ามโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด ตามมาตรฐาน PDPA และ HL7 FHIR / LOINC" data-modal-title="R9 Health Connect — Regional Health Orchestration Portal" data-modal-tag1="Regional Portal (89 Hospitals)" data-modal-tag2="Queue, SLA &amp; Cross-Lab" data-modal-img="assets/MediQueue.png" data-modal-desc="Regional Orchestration Portal for Health Region 9 connecting 89 public hospitals across 4 provinces (Nakhon Ratchasima, Buriram, Surin, Chaiyaphum) with Queue/SLA analytics, Cross-Hospital Lab Viewer (LOINC / SOP-LAB-PHARM-001), 5-role RBAC, PDPA masking, and Patient ThaID e-HN onboarding." data-modal-link="Porjet%20v2/R9HealthConnect.html" data-modal-role="UX/UI Design • System Spec" data-modal-year="2026">
+          <div class="project-media">
+            <img src="assets/MediQueue.png" alt="R9 Health Connect Portal" />
+            <div class="project-badges">
+              <span class="status-pill">Blueprint</span>
+              <span class="status-pill status-pill--accent">89 รพ. เขตสุขภาพที่ 9</span>
+            </div>
+            <a href="Porjet%20v2/R9HealthConnect.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open R9 Health Connect case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Regional Portal</span><span>89 Hospitals • PDPA</span></div>
+              <h3 class="project-title">R9 Health Connect — Regional Queue &amp; Cross-Lab</h3>
+              <p class="project-desc">พอร์ทัลกลางระดับเขตสุขภาพที่ 9 เชื่อมโยงข้อมูลสุขภาพ คิว/SLA และผล Lab ข้ามโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด ตามมาตรฐาน PDPA และ HL7 FHIR / LOINC</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: UX/UI &amp; System Spec</span><span>2026</span></div>
+          </div>
+        </article>
+
+        <!-- 1: WardSync -->
+        <article class="project-card" data-hover-card data-category="hospital" data-subtag="ipd emr" data-title="WardSync Inpatient Ward Management System" data-desc="ระบบบริหารจัดการหอผู้ป่วยใน เชื่อมต่อการทำงานของทีมแพทย์ พยาบาล และเภสัชกร รวมข้อมูลผู้ป่วย แผนการรักษา และคำสั่งแพทย์ไว้ในที่เดียว" data-modal-title="WardSync — Inpatient Ward Management System" data-modal-tag1="Inpatient Ward Management" data-modal-tag2="Multi-Disciplinary Team" data-modal-img="assets/WardSync.png" data-modal-desc="WardSync is an Inpatient Ward Management System engineered to support multidisciplinary hospital teams (doctors, nurses, and pharmacists). By consolidating patient data, treatment plans, doctor orders, and nursing notes into a unified platform." data-modal-link="Porjet%20v2/WardSync.html" data-modal-role="Lead UX/UI Design • Hospital Workflow" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/WardSync.png" alt="WardSync System" />
+            <div class="project-badges">
+              <span class="status-pill">เสร็จสิ้น</span>
+              <span class="status-pill status-pill--accent">ระบบ IPD หอผู้ป่วย</span>
+            </div>
+            <a href="Porjet%20v2/WardSync.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open WardSync case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Inpatient System</span><span>Hospital Scale</span></div>
+              <h3 class="project-title">WardSync — Inpatient Ward Management</h3>
+              <p class="project-desc">ระบบบริหารจัดการหอผู้ป่วยใน เชื่อมต่อการทำงานของทีมแพทย์ พยาบาล และเภสัชกร รวมข้อมูลผู้ป่วย แผนการรักษา และคำสั่งแพทย์ไว้ในที่เดียว</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: Lead UX/UI Design</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 2: SafePulse -->
+        <article class="project-card" data-hover-card data-category="ai hospital" data-subtag="ai-emerg" data-title="SafePulse Real-Time Emergency Incident Platform" data-desc="แพลตฟอร์มบริหารจัดการเหตุฉุกเฉินและอุบัติการณ์ด้วย AI ช่วยวิเคราะห์ระดับความรุนแรง จัดลำดับความสำคัญ และติดตามการสั่งการแบบเรียลไทม์" data-modal-title="SafePulse — Emergency Incident Management Platform" data-modal-tag1="Emergency &amp; Triage" data-modal-tag2="AI Incident System" data-modal-img="assets/SafePulse.png" data-modal-desc="SafePulse is an incident management platform that leverages AI to receive reports, analyze severity, prioritize emergency events, and track hospital operations in real time." data-modal-link="Porjet%20v2/SafePulse.html" data-modal-role="Product Design • AI Workflow" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/SafePulse.png" alt="SafePulse Platform" />
+            <div class="project-badges">
+              <span class="status-pill">เสร็จสิ้น</span>
+              <span class="status-pill status-pill--accent">AI ประเมินวิกฤต</span>
+            </div>
+            <a href="Porjet%20v2/SafePulse.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open SafePulse case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Emergency Incident</span><span>AI Severity Triage</span></div>
+              <h3 class="project-title">SafePulse — Real-Time Emergency Incident</h3>
+              <p class="project-desc">แพลตฟอร์มบริหารจัดการเหตุฉุกเฉินและอุบัติการณ์ด้วย AI ช่วยวิเคราะห์ระดับความรุนแรง จัดลำดับความสำคัญ และติดตามการสั่งการแบบเรียลไทม์</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: Product Design &amp; AI Flow</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 3: DoctorCopilot AI -->
+        <article class="project-card" data-hover-card data-category="ai hospital" data-subtag="emr ai-emerg" data-title="DoctorCopilot AI Intelligent Clinical Assistant" data-desc="ผู้ช่วยอัจฉริยะสำหรับแพทย์ แปลงบทสนทนาระหว่างแพทย์กับผู้ป่วยเป็นข้อมูลทางคลินิกแบบเรียลไทม์ พร้อมสรุปบันทึกเวชระเบียน SOAP Notes อัตโนมัติ" data-modal-title="DoctorCopilot AI — Intelligent Clinical Assistant" data-modal-tag1="AI Healthcare" data-modal-tag2="Clinical Decision Support" data-modal-img="assets/DoctorCopilot-AI.jpg" data-modal-desc="DoctorCopilot AI is an intelligent clinical assistant for physicians that transcribes doctor-patient audio conversations into clinical data in real time, automatically generating SOAP notes and recommending ICD codes." data-modal-link="Porjet%20v2/DoctorCopilot%20AI.html" data-modal-role="UX/UI Design • Clinical AI" data-modal-year="2026">
+          <div class="project-media">
+            <img src="assets/DoctorCopilot-AI.jpg" alt="DoctorCopilot AI" />
+            <div class="project-badges">
+              <span class="status-pill">กำลังพัฒนา</span>
+              <span class="status-pill status-pill--accent">Clinical Assistant</span>
+            </div>
+            <a href="Porjet%20v2/DoctorCopilot%20AI.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open DoctorCopilot AI case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Clinical Assistant</span><span>Speech to SOAP Notes</span></div>
+              <h3 class="project-title">DoctorCopilot AI — Clinical Assistant</h3>
+              <p class="project-desc">ผู้ช่วยอัจฉริยะสำหรับแพทย์ แปลงบทสนทนาระหว่างแพทย์กับผู้ป่วยเป็นข้อมูลทางคลินิกแบบเรียลไทม์ พร้อมสรุปบันทึกเวชระเบียน SOAP Notes อัตโนมัติ</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: UX/UI Design • Clinical AI</span><span>2026</span></div>
+          </div>
+        </article>
+
+        <!-- 4: MediQueue -->
+        <article class="project-card" data-hover-card data-category="hospital" data-subtag="queue" data-title="MediQueue Smart Outpatient Queue and Booking" data-desc="แพลตฟอร์มจัดการคิวและนัดหมายอัจฉริยะ เชื่อมต่อผู้ป่วย แพทย์ และเจ้าหน้าที่เพื่อลดระยะเวลาการรอคอยในโรงพยาบาล พร้อมแจ้งเตือนคิวแบบเรียลไทม์" data-modal-title="MediQueue — Smart Outpatient Queue &amp; Booking" data-modal-tag1="Queue &amp; Logistics" data-modal-tag2="Hospital Smart App" data-modal-img="assets/MediQueue.png" data-modal-desc="A smart queue and scheduling platform connecting patients, doctors, and clinic staff to eliminate long hospital waiting times and streamline daily appointments." data-modal-link="Porjet%20v2/MediQueue.html" data-modal-role="UX Research • Mobile &amp; Web UI" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/MediQueue.png" alt="MediQueue Platform" />
+            <div class="project-badges">
+              <span class="status-pill">เสร็จสิ้น</span>
+              <span class="status-pill status-pill--accent">ระบบคิว OPD</span>
+            </div>
+            <a href="Porjet%20v2/MediQueue.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open MediQueue case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Queue &amp; Scheduling</span><span>Patient Experience</span></div>
+              <h3 class="project-title">MediQueue — Outpatient Queue &amp; Booking</h3>
+              <p class="project-desc">แพลตฟอร์มจัดการคิวและนัดหมายอัจฉริยะ เชื่อมต่อผู้ป่วย แพทย์ และเจ้าหน้าที่เพื่อลดระยะเวลาการรอคอยในโรงพยาบาล พร้อมแจ้งเตือนคิวแบบเรียลไทม์</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: UX Research &amp; Mobile UI</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 5: ClaimGuard -->
+        <article class="project-card" data-hover-card data-category="clinic" data-subtag="claims" data-title="ClaimGuard Healthcare Claims & Billing Platform" data-desc="ระบบตรวจสอบและบริหารจัดการการเคลมสิทธิการรักษาพยาบาล ติดตามสถานะการเบิกจ่าย ตรวจสอบข้อผิดพลาดในเอกสาร และควบคุมรายรับของโรงพยาบาล" data-modal-title="ClaimGuard — Healthcare Claims &amp; Billing Platform" data-modal-tag1="Fintech &amp; Health" data-modal-tag2="Enterprise Billing" data-modal-img="assets/ClaimGuard.jpg" data-modal-desc="A healthcare claims management platform designed to monitor billing workflows, track claim statuses, verify eligibility, audit documentation errors, and manage outstanding revenue." data-modal-link="Porjet%20v2/Claim.html" data-modal-role="System Architecture • UX/UI" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/ClaimGuard.jpg" alt="ClaimGuard Platform" />
+            <div class="project-badges">
+              <span class="status-pill">เสร็จสิ้น</span>
+              <span class="status-pill status-pill--accent">ตรวจสอบสิทธิ &amp; เคลม</span>
+            </div>
+            <a href="Porjet%20v2/Claim.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open ClaimGuard case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Claims Audit</span><span>Revenue Cycle Ops</span></div>
+              <h3 class="project-title">ClaimGuard — Claims &amp; Billing Audit</h3>
+              <p class="project-desc">ระบบตรวจสอบและบริหารจัดการการเคลมสิทธิการรักษาพยาบาล ติดตามสถานะการเบิกจ่าย ตรวจสอบข้อผิดพลาดในเอกสาร และควบคุมรายรับของโรงพยาบาล</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: System Flow &amp; Dashboard UX</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 6: Clinic Smart -->
+        <article class="project-card" data-hover-card data-category="clinic" data-subtag="emr" data-title="Clinic Smart Modular EHR for Specialized Clinics" data-desc="แพลตฟอร์มบริหารจัดการคลินิกเฉพาะทาง (จักษุ ทันตกรรม ฯลฯ) จัดโครงสร้าง Flow การซักประวัติและเวชระเบียนให้ตรงกับความต้องการของแต่ละสาขาการแพทย์" data-modal-title="Clinic Smart — Tailored Specialized Medical Platform" data-modal-tag1="Clinic Platform" data-modal-tag2="EHR &amp; Practice" data-modal-img="assets/Clinicsmart.jpg" data-modal-desc="A tailored management platform designed for specialized medical clinics (e.g., Ophthalmology, Dentistry), structuring workflows and charting around specific clinical requirements." data-modal-link="Porjet%20v2/Clinic.html" data-modal-role="UX/UI Design • Design System" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/Clinicsmart.jpg" alt="Clinic Smart" />
+            <div class="project-badges">
+              <span class="status-pill">กำลังพัฒนา</span>
+              <span class="status-pill status-pill--accent">คลินิกเฉพาะทาง</span>
+            </div>
+            <a href="Porjet%20v2/Clinic.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open Clinic Smart case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Specialized Clinic EHR</span><span>Custom Charting</span></div>
+              <h3 class="project-title">Clinic Smart — Specialized Clinic EHR</h3>
+              <p class="project-desc">แพลตฟอร์มบริหารจัดการคลินิกเฉพาะทาง (จักษุ ทันตกรรม ฯลฯ) จัดโครงสร้าง Flow การซักประวัติและเวชระเบียนให้ตรงกับความต้องการของแต่ละสาขาการแพทย์</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: UX/UI Design &amp; System</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 7: HerbaMed -->
+        <article class="project-card" data-hover-card data-category="clinic" data-subtag="emr" data-title="HerbaMed Traditional Chinese Medicine Platform" data-desc="แพลตฟอร์มบริหารจัดการคลินิกแพทย์แผนจีน รองรับการนัดหมาย บันทึกประวัติการฝังเข็ม การจ่ายยาสมุนไพร และติดตามอาการเฉพาะทาง" data-modal-title="HerbaMed — Traditional Chinese Medicine Platform" data-modal-tag1="TCM Clinic" data-modal-tag2="Alternative Medicine EHR" data-modal-img="assets/HerbaMed.jpg" data-modal-desc="A specialized management platform for Traditional Chinese Medicine (TCM) clinics. It supports appointments, patient registration, acupuncture charts, and herbal prescriptions." data-modal-link="Porjet%20v2/Chinese%20Med.html" data-modal-role="UX/UI Design • Specialized Flow" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/HerbaMed.jpg" alt="HerbaMed Platform" />
+            <div class="project-badges">
+              <span class="status-pill">กำลังพัฒนา</span>
+              <span class="status-pill status-pill--accent">แพทย์แผนจีน</span>
+            </div>
+            <a href="Porjet%20v2/Chinese%20Med.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open HerbaMed case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>TCM Clinic Practice</span><span>Acupuncture &amp; Herbs</span></div>
+              <h3 class="project-title">HerbaMed — Traditional Chinese Medicine</h3>
+              <p class="project-desc">แพลตฟอร์มบริหารจัดการคลินิกแพทย์แผนจีน รองรับการนัดหมาย บันทึกประวัติการฝังเข็ม การจ่ายยาสมุนไพร และติดตามอาการเฉพาะทาง</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: UX/UI Design • Specialized Flow</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 8: HospiCore -->
+        <article class="project-card" data-hover-card data-category="hospital" data-subtag="ipd emr" data-title="HospiCore Comprehensive Enterprise HIS Platform" data-desc="แพลตฟอร์มระดับองค์กรสำหรับบริหารจัดการโรงพยาบาลทั้งระบบ ครอบคลุม OPD, IPD, เภสัชกรรม, ห้องปฏิบัติการ (Lab), การเงิน และแดชบอร์ดผู้บริหาร" data-modal-title="HospiCore — Enterprise HIS Hospital Platform" data-modal-tag1="Hospital System" data-modal-tag2="Enterprise HIS Platform" data-modal-img="assets/HospiCore.jpg" data-modal-desc="A comprehensive, multi-module enterprise platform designed to support core hospital operations, including Patient Registration, OPD, IPD, Nursing, Pharmacy, Laboratory, Referrals, Billing, and Executive Dashboards." data-modal-link="Porjet%20v2/HIS.html" data-modal-role="Enterprise UX • Multi-Module" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/HospiCore.jpg" alt="HospiCore Platform" />
+            <div class="project-badges">
+              <span class="status-pill">กำลังพัฒนา</span>
+              <span class="status-pill status-pill--accent">ระบบโรงพยาบาลรวม HIS</span>
+            </div>
+            <a href="Porjet%20v2/HIS.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open HospiCore case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Enterprise HIS</span><span>Hospital Core System</span></div>
+              <h3 class="project-title">HospiCore — Enterprise HIS Platform</h3>
+              <p class="project-desc">แพลตฟอร์มระดับองค์กรสำหรับบริหารจัดการโรงพยาบาลทั้งระบบ ครอบคลุม OPD, IPD, เภสัชกรรม, ห้องปฏิบัติการ (Lab), การเงิน และแดชบอร์ดผู้บริหาร</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: Enterprise Architecture &amp; UI</span><span>2025</span></div>
+          </div>
+        </article>
+
+        <!-- 9: SafeWave -->
+        <article class="project-card" data-hover-card data-category="ai" data-subtag="ai-emerg" data-title="SafeWave Real-Time Disaster Warning Platform" data-desc="ระบบแจ้งเตือนภัยพิบัติและสถานการณ์ฉุกเฉินล่วงหน้าแบบเรียลไทม์ ประมวลผลข้อมูลหลายแหล่งด้วย AI พร้อมส่งการแจ้งเตือนตามพิกัดภูมิศาสตร์" data-modal-title="SafeWave — Real-Time Disaster Warning Platform" data-modal-tag1="Disaster &amp; Alerts" data-modal-tag2="Emergency Geo-Warning" data-modal-img="assets/SafeWave.png" data-modal-desc="SafeWave is a real-time disaster monitoring and early warning platform. It aggregates multi-source data, assesses threats via AI, and delivers geo-targeted emergency alerts to help citizens and authorities prepare and respond effectively." data-modal-link="Porjet%20v2/SafeWave.html" data-modal-role="Product Design • Geo-Mapping UI" data-modal-year="2025">
+          <div class="project-media">
+            <img src="assets/SafeWave.png" alt="SafeWave Platform" onerror="this.src='assets/SafePulse.png'" />
+            <div class="project-badges">
+              <span class="status-pill">กำลังพัฒนา</span>
+              <span class="status-pill status-pill--accent">เตือนภัยพิบัติ AI</span>
+            </div>
+            <a href="Porjet%20v2/SafeWave.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open SafeWave case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Disaster Early Warning</span><span>Geo-Targeted Alerts</span></div>
+              <h3 class="project-title">SafeWave — Disaster Warning Platform</h3>
+              <p class="project-desc">ระบบแจ้งเตือนภัยพิบัติและสถานการณ์ฉุกเฉินล่วงหน้าแบบเรียลไทม์ ประมวลผลข้อมูลหลายแหล่งด้วย AI พร้อมส่งการแจ้งเตือนตามพิกัดภูมิศาสตร์</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: Product Design &amp; Geo-Mapping UI</span><span>2025</span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="no-results" class="no-results">
+        <p>ไม่พบโครงการที่ตรงกับเงื่อนไขการค้นหา</p>
+        <button type="button" id="reset-filters-btn" class="pill-btn pill-btn--dark pill-btn--plain">ล้างตัวกรองทั้งหมด</button>
+      </div>
+
+      <div class="archive-note">
+        <div class="archive-note-pill">
+          <span>แสดงโครงการที่คัดสรรครบทั้ง 9 โครงการ</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <p class="archive-note-sub">ผลงานทั้งหมดสร้างขึ้นจากความต้องการจริง และส่งต่อการพัฒนาได้อย่างสมบูรณ์</p>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section id="services" class="services-section">
+      <div class="shell services-inner">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>ความเชี่ยวชาญเฉพาะทาง</span>
+        </div>
+
+        <h2 class="services-title" data-line-reveal data-delay="120">
+          <span class="line-clip"><span class="line-inner">ด้านที่เชี่ยวชาญเป็นพิเศษ</span></span>
+        </h2>
+
+        <ul class="services-list">
+          <li data-spring-reveal data-y="24" data-delay="0">
+            <a href="about.html" class="service-row" data-hover-row>
+              <span class="service-index">01</span>
+              <h3 class="service-name">ระบบ EMR และคลินิกทางการแพทย์</h3>
+              <p class="service-desc">ออกแบบระบบจัดการข้อมูลผู้ป่วยตามมาตรฐานสากล เพิ่มความถูกต้องแม่นยำ ปลอดภัยต่อข้อมูลสุขภาพ และลดภาระงานของบุคลากร</p>
+              <span class="service-arrow" data-row-arrow aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li data-spring-reveal data-y="24" data-delay="80">
+            <a href="about.html" class="service-row" data-hover-row>
+              <span class="service-index">02</span>
+              <h3 class="service-name">เวิร์กโฟลว์ในหอผู้ป่วย (IPD) และศูนย์กระจายคิว</h3>
+              <p class="service-desc">วิเคราะห์ Workflow แพทย์ พยาบาล เภสัชกร เพื่อลดความซ้ำซ้อนของการบันทึกข้อมูล และเพิ่มประสิทธิภาพการรักษาผู้ป่วยได้ทันเวลา</p>
+              <span class="service-arrow" data-row-arrow aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li data-spring-reveal data-y="24" data-delay="160">
+            <a href="about.html" class="service-row" data-hover-row>
+              <span class="service-index">03</span>
+              <h3 class="service-name">ระบบ AI ช่วยแพทย์และวิเคราะห์อุบัติการณ์</h3>
+              <p class="service-desc">การแปลงเสียงสนทนาเป็นบันทึก SOAP Notes อัตโนมัติ และการจัดลำดับความรุนแรงของวิกฤตฉุกเฉินแบบเรียลไทม์</p>
+              <span class="service-arrow" data-row-arrow aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li data-spring-reveal data-y="24" data-delay="240">
+            <a href="about.html" class="service-row" data-hover-row>
+              <span class="service-index">04</span>
+              <h3 class="service-name">ระบบดีไซน์และสถาปัตยกรรมโทเค็น (Figma &amp; Code)</h3>
+              <p class="service-desc">สร้าง Design Tokens ใน Figma ที่เชื่อมต่อไปยัง React/Tailwind เพื่อความสม่ำเสมอและส่งต่องานการพัฒนาที่รวดเร็ว</p>
+              <span class="service-arrow" data-row-arrow aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
   </main>
 
-  <!-- ================= PROJECT DETAIL MODAL ================= -->
-  <div id="project-modal" class="fixed inset-0 z-50 bg-[#111827]/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 hidden opacity-0 transition-opacity duration-300">
-    <div class="bg-white border border-[#e5e7eb] rounded-lg shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto transform scale-95 transition-transform duration-300">
-      
-      <!-- Modal Top Bar -->
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-[#e5e7eb] px-6 py-3.5 flex items-center justify-between z-10">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-[#45464c]" id="modal-subtag">Case Study Showcase</span>
-        </div>
-        <button onclick="closeProjectModal()" class="w-7 h-7 rounded-full bg-gray-100 hover:bg-black hover:text-white flex items-center justify-center text-xs transition-colors">
-          <i data-lucide="x" class="w-3.5 h-3.5"></i>
-        </button>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-cta-row">
+        <h2 class="footer-cta-title" data-line-reveal data-line-stagger="100">
+          <span class="line-clip"><span class="line-inner">มีโปรเจกต์ที่อยากพัฒนา</span></span>
+          <span class="line-clip"><span class="line-inner">ร่วมกันไหม?</span></span>
+        </h2>
+
+        <span class="pill-wrap" data-pill-root>
+          <button type="button" class="pill-btn pill-btn--light pill-btn--arrow" data-open-request>
+            <span>เริ่มต้นพูดคุยงาน</span>
+            <span class="pill-badge" data-arrow-dir="up-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </span>
+          </button>
+        </span>
       </div>
 
-      <!-- Modal Body -->
-      <div class="p-6 sm:p-8 space-y-6">
-        
-        <!-- Title & Category -->
+      <div class="footer-cols">
         <div>
-          <div class="flex flex-wrap gap-2 mb-2">
-            <span id="modal-tag1" class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#111827] text-white">Healthcare</span>
-            <span id="modal-tag2" class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#f3f3f4] text-[#45464c]">Inpatient System</span>
+          <div class="footer-brand">
+            <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+              <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
+            </svg>
+            <span>RailGun</span>
           </div>
-          <h2 id="modal-title" class="text-2xl sm:text-3xl font-serif-display font-normal text-[#111827] tracking-tight">
-            WardSync Platform
-          </h2>
+          <p class="footer-tagline">
+            Kantaphon Chapchainai — UX/UI Designer &amp; Frontend Enthusiast ผู้เชี่ยวชาญด้านระบบโรงพยาบาล EMR และ Enterprise Digital Architecture
+          </p>
         </div>
 
-        <!-- Image Banner -->
-        <div class="rounded-lg overflow-hidden border border-[#e5e7eb] bg-[#141b2b]">
-          <img id="modal-img" src="" alt="Project Showcase" class="w-full max-h-[460px] object-cover">
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html" class="anim-link" data-hover-link><span>home</span></a></li>
+            <li><a href="projects.html" class="anim-link" data-hover-link><span>Project</span></a></li>
+            <li><a href="about.html" class="anim-link" data-hover-link><span>About Me</span></a></li>
+            <li><a href="contact.html" class="anim-link" data-hover-link><span>contact</span></a></li>
+          </ul>
         </div>
 
-        <!-- Description & Meta Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
-          <div class="md:col-span-8 space-y-3">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#76777d]">เกี่ยวกับโปรเจกต์</h4>
-            <p id="modal-desc" class="text-sm text-[#45464c] leading-relaxed">
-              รายละเอียดของโปรเจกต์
-            </p>
-          </div>
-
-          <div class="md:col-span-4 bg-[#f9f9fa] p-4 rounded-lg border border-[#e5e7eb] space-y-3 text-xs">
-            <div>
-              <span class="text-[#76777d] block text-[10px] uppercase font-semibold">บทบาทหน้าที่</span>
-              <span id="modal-role" class="font-medium text-[#111827]">Lead UX/UI Designer</span>
-            </div>
-            <div>
-              <span class="text-[#76777d] block text-[10px] uppercase font-semibold">ปีที่พัฒนา</span>
-              <span id="modal-year" class="font-medium text-[#111827]">2025</span>
-            </div>
-            <div class="pt-2">
-              <a id="modal-link" href="#" class="w-full inline-flex items-center justify-center gap-1.5 bg-[#111827] text-white py-2 rounded text-xs font-medium hover:bg-black transition-colors">
-                <span>อ่าน Case Study ฉบับเต็ม</span>
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
+        <div>
+          <div class="footer-col-title">Expertise</div>
+          <ul class="footer-col-list">
+            <li><a href="#services" class="anim-link" data-hover-link><span>EMR &amp; Clinical UX</span></a></li>
+            <li><a href="#services" class="anim-link" data-hover-link><span>IPD &amp; Queue Workflow</span></a></li>
+            <li><a href="#services" class="anim-link" data-hover-link><span>Clinical AI Systems</span></a></li>
+            <li><a href="#services" class="anim-link" data-hover-link><span>Design Systems</span></a></li>
+          </ul>
         </div>
 
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-col-list">
+            <li><a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>LinkedIn</span></a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>GitHub</span></a></li>
+            <li><a href="mailto:kantaphonchapchainai@gmail.com" class="anim-link" data-hover-link><span>Email</span></a></li>
+            <li><a href="tel:0903283039" class="anim-link" data-hover-link><span>090-328-3039</span></a></li>
+          </ul>
+        </div>
       </div>
 
+      <div class="footer-legal">
+        <span>© 2026 Kantaphon (RailGun). All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="about.html" class="anim-link" data-hover-link data-link-small><span>About Me</span></a>
+          <a href="contact.html" class="anim-link" data-hover-link data-link-small><span>Contact</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">RAILGUN</div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div id="proj-modal-panel" class="modal-panel modal-panel--wide">
+      <button type="button" id="close-proj-modal" class="modal-close" aria-label="Close project detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg>
+      </button>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+        <span id="modal-tag1" class="status-pill" style="background: var(--ink); color: #fff;">Healthcare</span>
+        <span id="modal-tag2" class="status-pill" style="background: var(--surface); color: var(--foreground); border-color: var(--line);">Inpatient System</span>
+      </div>
+
+      <h2 id="modal-title" class="modal-title">WardSync Platform</h2>
+
+      <div class="proj-modal-img-wrap">
+        <img id="modal-img" src="" alt="Project Showcase" />
+      </div>
+
+      <div class="proj-modal-grid">
+        <div>
+          <div class="modal-field-label">เกี่ยวกับโปรเจกต์</div>
+          <p id="modal-desc" style="font-size: 0.9rem; color: rgba(17,17,17,0.75); line-height: 1.65;">รายละเอียดของโปรเจกต์</p>
+        </div>
+
+        <div class="proj-modal-meta">
+          <div>
+            <span class="modal-field-label" style="margin-bottom: 0.15rem;">บทบาทหน้าที่</span>
+            <strong id="modal-role">Lead UX/UI Designer</strong>
+          </div>
+          <div>
+            <span class="modal-field-label" style="margin-bottom: 0.15rem;">ปีที่พัฒนา</span>
+            <strong id="modal-year">2025</strong>
+          </div>
+          <span class="pill-wrap" data-pill-root style="margin-top: 0.25rem; width: 100%;">
+            <a id="modal-link" href="#" class="pill-btn pill-btn--dark pill-btn--arrow" style="width: 100%; justify-content: space-between;">
+              <span>อ่าน Case Study ฉบับเต็ม</span>
+              <span class="pill-badge" data-arrow-dir="up-right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
-  <script>
-    // Initialize Lucide Icons
-    function initIcons() {
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
+  <!-- ==================== NAV OVERLAY & REQUEST MODAL ==================== -->
+  <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div class="shell nav-overlay-top">
+      <div class="nav-overlay-brand">
+        <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        <span>RailGun</span>
+      </div>
+      <button type="button" id="close-menu-btn" class="nav-overlay-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20" /></svg>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <nav class="shell nav-overlay-body" aria-label="Fullscreen navigation">
+      <ul class="nav-overlay-list">
+        <li><a href="index.html" class="nav-overlay-item" style="transition-delay: 80ms;"><span class="nav-overlay-idx">01</span><span class="nav-overlay-label">home</span></a></li>
+        <li><a href="projects.html" class="nav-overlay-item" style="transition-delay: 125ms;"><span class="nav-overlay-idx">02</span><span class="nav-overlay-label">Project</span></a></li>
+        <li><a href="about.html" class="nav-overlay-item" style="transition-delay: 170ms;"><span class="nav-overlay-idx">03</span><span class="nav-overlay-label">About Me</span></a></li>
+        <li><a href="contact.html" class="nav-overlay-item" style="transition-delay: 215ms;"><span class="nav-overlay-idx">04</span><span class="nav-overlay-label">contact</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="shell nav-overlay-foot">
+      <span>Local time — <span data-live-time>9:41am</span></span>
+      <button type="button" id="menu-start-project" class="nav-overlay-cta" style="display: inline-flex; align-items: center; gap: 0.45rem;"><span>Start a project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20" /></svg>
+      </button>
+
+      <div id="modal-form-view">
+        <div class="modal-head">
+          <div class="modal-eyebrow"><span class="modal-eyebrow-dot"></span><span>Start a project</span></div>
+          <h2 id="modal-heading" class="modal-title">Tell us what you're building.</h2>
+        </div>
+
+        <form id="request-form" class="modal-form">
+          <div>
+            <label for="req-name" class="modal-field-label">Name</label>
+            <input id="req-name" type="text" required placeholder="Your name" class="modal-input" />
+          </div>
+          <div>
+            <label for="req-email" class="modal-field-label">Email</label>
+            <input id="req-email" type="email" required placeholder="you@company.com" class="modal-input" />
+          </div>
+          <div>
+            <label for="req-project" class="modal-field-label">Project</label>
+            <textarea id="req-project" rows="4" required placeholder="A few words about your project, timeline, and goals." class="modal-input modal-textarea"></textarea>
+          </div>
+          <div class="modal-foot">
+            <span class="modal-note">We reply within one business day.</span>
+            <span class="pill-wrap" data-pill-root>
+              <button type="submit" id="req-submit-btn" class="pill-btn pill-btn--dark pill-btn--arrow">
+                <span id="req-submit-label">Send request</span>
+                <span class="pill-badge" data-arrow-dir="up-right">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </span>
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="modal-success">
+        <div class="modal-success-badge">
+          <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        </div>
+        <h2 class="modal-success-title">Request received</h2>
+        <p class="modal-success-text">Thanks for reaching out — we'll get back to you within one business day.</p>
+        <span class="pill-wrap" data-pill-root>
+          <button type="button" id="modal-done-btn" class="pill-btn pill-btn--dark pill-btn--plain"><span>Close</span></button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs",
+        "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.143.0/examples/jsm/"
       }
     }
-
-    // Toggle Mobile Navigation Drawer
-    function toggleMobileMenu() {
-      const drawer = document.getElementById('mobile-menu-drawer');
-      if (drawer) {
-        drawer.classList.toggle('hidden');
-        initIcons();
-      }
-    }
-
-    // Luxury Scroll Animation & Reveal Engine
-    document.addEventListener('DOMContentLoaded', () => {
-      initIcons();
-
-      // Ensure all editorial cards have reveal classes and staggered delays
-      const cards = document.querySelectorAll('.editorial-card');
-      cards.forEach((card, index) => {
-        if (!card.classList.contains('reveal') && !card.classList.contains('reveal-scale')) {
-          card.classList.add('reveal');
-          // Add stagger class 1-4 based on column position
-          const staggerIndex = (index % 3) + 1;
-          card.classList.add(`stagger-${staggerIndex}`);
-        }
-      });
-
-      const observerOptions = {
-        root: null,
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px"
-      };
-
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
-
-      document.querySelectorAll('.reveal, .reveal-scale').forEach(el => {
-        revealObserver.observe(el);
-      });
-
-      // Parallax Watermark & Navbar Elevation on Scroll
-      const watermark = document.querySelector('.watermark-hero');
-      const header = document.querySelector('header');
-      const progressBar = document.getElementById('scroll-progress');
-
-      window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-
-        // Progress bar with luxury width
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (docHeight > 0 && progressBar) {
-          progressBar.style.width = (scrollY / docHeight * 100) + '%';
-        }
-
-        // Header elevation
-        if (header) {
-          header.classList.toggle('scrolled', scrollY > 20);
-        }
-
-        // Watermark subtle parallax
-        if (watermark) {
-          watermark.style.transform = `translate3d(0, ${Math.min(scrollY * 0.1, 80)}px, 0)`;
-        }
-      }, { passive: true });
-    });
-
-    // Filtering State
-    let currentCategory = 'all';
-    let currentSubTag = 'all';
-
-    function setCategory(category, btn) {
-      currentCategory = category;
-      document.querySelectorAll('.category-pill').forEach(b => {
-        b.classList.remove('bg-[#111827]', 'text-white', 'shadow-sm');
-        b.classList.add('bg-white', 'border', 'border-[#e5e7eb]', 'text-[#45464c]');
-      });
-      btn.classList.add('bg-[#111827]', 'text-white', 'shadow-sm');
-      btn.classList.remove('bg-white', 'border', 'border-[#e5e7eb]', 'text-[#45464c]');
-      applyFilters();
-    }
-
-    function setSubTag(subtag, btn) {
-      currentSubTag = subtag;
-      document.querySelectorAll('.subtag-chip').forEach(b => {
-        b.classList.remove('bg-[#111827]', 'text-white');
-        b.classList.add('bg-white', 'border', 'border-[#e5e7eb]', 'text-[#45464c]');
-      });
-      btn.classList.add('bg-[#111827]', 'text-white');
-      btn.classList.remove('bg-white', 'border', 'border-[#e5e7eb]', 'text-[#45464c]');
-      applyFilters();
-    }
-
-    function handleSearch() {
-      applyFilters();
-    }
-
-    function applyFilters() {
-      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const cards = document.querySelectorAll('.project-card');
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const cat = card.getAttribute('data-category') || '';
-        const subtag = card.getAttribute('data-subtag') || '';
-        const title = (card.getAttribute('data-title') || '').toLowerCase();
-        const desc = (card.getAttribute('data-desc') || '').toLowerCase();
-
-        const matchCat = (currentCategory === 'all') || cat.includes(currentCategory);
-        const matchSubTag = (currentSubTag === 'all') || subtag.includes(currentSubTag);
-        const matchQuery = !query || title.includes(query) || desc.includes(query);
-
-        if (matchCat && matchSubTag && matchQuery) {
-          card.style.display = 'flex';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      const noResults = document.getElementById('no-results');
-      if (visibleCount === 0) {
-        noResults.classList.remove('hidden');
-      } else {
-        noResults.classList.add('hidden');
-      }
-
-      initIcons();
-    }
-
-    function resetFilters() {
-      document.getElementById('search-input').value = '';
-      setCategory('all', document.querySelectorAll('.category-pill')[0]);
-      setSubTag('all', document.querySelectorAll('.subtag-chip')[0]);
-    }
-
-    // View Switcher (Grid vs List)
-    function setViewMode(mode) {
-      const grid = document.getElementById('projects-grid');
-      const gridBtn = document.getElementById('view-grid-btn');
-      const listBtn = document.getElementById('view-list-btn');
-
-      if (mode === 'list') {
-        grid.classList.remove('md:grid-cols-2', 'lg:grid-cols-3');
-        grid.classList.add('grid-cols-1');
-        listBtn.classList.add('text-black', 'bg-gray-100');
-        listBtn.classList.remove('text-gray-400');
-        gridBtn.classList.remove('text-black', 'bg-gray-100');
-        gridBtn.classList.add('text-gray-400');
-
-        document.querySelectorAll('.project-card').forEach(card => {
-          card.classList.add('sm:flex-row');
-          const media = card.querySelector('.aspect-\\[16\\/10\\]');
-          if (media) {
-            media.classList.add('sm:w-72', 'sm:aspect-auto', 'sm:h-auto', 'shrink-0');
-          }
-        });
-      } else {
-        grid.classList.remove('grid-cols-1');
-        grid.classList.add('md:grid-cols-2', 'lg:grid-cols-3');
-        gridBtn.classList.add('text-black', 'bg-gray-100');
-        gridBtn.classList.remove('text-gray-400');
-        listBtn.classList.remove('text-black', 'bg-gray-100');
-        listBtn.classList.add('text-gray-400');
-
-        document.querySelectorAll('.project-card').forEach(card => {
-          card.classList.remove('sm:flex-row');
-          const media = card.querySelector('.aspect-\\[16\\/10\\]');
-          if (media) {
-            media.classList.remove('sm:w-72', 'sm:aspect-auto', 'sm:h-auto', 'shrink-0');
-          }
-        });
-      }
-      initIcons();
-    }
-
-    // Modal Details System
-    const modal = document.getElementById('project-modal');
-    function openProjectModal(title, tag1, tag2, imgSrc, desc, link, role, year) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-tag1').textContent = tag1;
-      document.getElementById('modal-tag2').textContent = tag2;
-      document.getElementById('modal-img').src = imgSrc;
-      document.getElementById('modal-desc').textContent = desc;
-      document.getElementById('modal-link').href = link;
-      document.getElementById('modal-role').textContent = role || 'UX/UI Designer';
-      document.getElementById('modal-year').textContent = year || '2025';
-
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modal.querySelector('div').classList.remove('scale-95');
-      }, 10);
-      document.body.style.overflow = 'hidden';
-      initIcons();
-    }
-
-    function closeProjectModal() {
-      modal.classList.add('opacity-0');
-      modal.querySelector('div').classList.add('scale-95');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-      }, 300);
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeProjectModal();
-      }
-    });
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeProjectModal();
-      }
-    });
   </script>
 
+  <script type="module">
+    import Lenis from 'lenis';
+
+    function applyAdaptiveGrid() {
+      const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
+      const w = window.innerWidth;
+      const widthReduction = ((baseWidth - w) / baseWidth) * 100;
+      const size = FONT_BASE - (FONT_BASE * (widthReduction * coef)) / 100;
+      if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+      else document.documentElement.style.removeProperty('font-size');
+    }
+    applyAdaptiveGrid();
+    window.addEventListener('resize', applyAdaptiveGrid);
+
+    window.scrollTo(0, 0);
+    const lenis = new Lenis({ smoothWheel: true });
+    function rafLenis(t) { lenis.raf(t); requestAnimationFrame(rafLenis); }
+    requestAnimationFrame(rafLenis);
+
+    function stopScroll() {
+      lenis.stop();
+      const html = document.documentElement;
+      html.style.position = 'relative'; html.style.overflow = 'hidden'; html.style.height = '100%';
+    }
+    function startScroll() {
+      const html = document.documentElement;
+      html.style.removeProperty('position'); html.style.removeProperty('overflow'); html.style.removeProperty('height');
+      lenis.start();
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isHoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function animateSpring({ from, to, tension = 210, friction = 26, onUpdate, onComplete }) {
+      if (prefersReducedMotion) { onUpdate(to); if (onComplete) onComplete(); return () => {}; }
+      const keys = Object.keys(to);
+      const state = {};
+      keys.forEach(k => { state[k] = { x: from[k] !== undefined ? from[k] : to[k], v: 0, target: to[k] }; });
+      let rafId = null, lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.032) || 1 / 60;
+        lastTime = now;
+        let settled = true;
+        const vals = {};
+        for (const k of keys) {
+          const s = state[k];
+          const accel = tension * (s.target - s.x) - friction * s.v;
+          s.v += accel * dt; s.x += s.v * dt;
+          if (Math.abs(s.target - s.x) > 0.001 || Math.abs(s.v) > 0.001) settled = false;
+          else { s.x = s.target; s.v = 0; }
+          vals[k] = s.x;
+        }
+        onUpdate(vals);
+        if (!settled) rafId = requestAnimationFrame(tick);
+        else if (onComplete) onComplete();
+      }
+      rafId = requestAnimationFrame(tick);
+      return () => { if (rafId) cancelAnimationFrame(rafId); };
+    }
+
+    function bindHoverSpring(triggerEl, targetEl, cfg) {
+      if (!isHoverDevice || prefersReducedMotion || !triggerEl || !targetEl) return;
+      let cancel = null;
+      const current = { ...cfg.from };
+      triggerEl.addEventListener('mouseenter', () => {
+        if (cancel) cancel();
+        cancel = animateSpring({ from: { ...current }, to: cfg.to, tension: cfg.tension, friction: cfg.friction,
+          onUpdate: (vals) => { Object.assign(current, vals); cfg.apply(targetEl, vals); } });
+      });
+      triggerEl.addEventListener('mouseleave', () => {
+        if (cancel) cancel();
+        cancel = animateSpring({ from: { ...current }, to: cfg.from, tension: cfg.tension, friction: cfg.friction,
+          onUpdate: (vals) => { Object.assign(current, vals); cfg.apply(targetEl, vals); } });
+      });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const rawH = now.getHours();
+      const timeStr = `${rawH % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}${rawH >= 12 ? 'pm' : 'am'}`;
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const dateStr = `${now.getDate()} ${months[now.getMonth()]}, ${now.getFullYear()}`;
+      document.querySelectorAll('[data-live-time]').forEach(el => { el.textContent = timeStr; });
+      document.querySelectorAll('[data-live-date]').forEach(el => { el.textContent = dateStr; });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Reveals
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.hasAttribute('data-spring-reveal')) {
+          const yFrom = Number(el.dataset.y ?? 20), delay = Number(el.dataset.delay || 0);
+          setTimeout(() => {
+            animateSpring({
+              from: { op: 0, y: yFrom }, to: { op: 1, y: 0 }, tension: 200, friction: 24,
+              onUpdate: ({ op, y }) => { el.style.opacity = op; el.style.transform = `translate3d(0, ${y}px, 0)`; }
+            });
+          }, delay);
+        } else if (el.hasAttribute('data-line-reveal')) {
+          const delay = Number(el.dataset.delay || 0);
+          el.querySelectorAll('.line-inner').forEach((inner, i) => { inner.style.transitionDelay = `${delay + i * 100}ms`; });
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        }
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-spring-reveal], [data-line-reveal]').forEach(el => io.observe(el));
+
+    // Hover Springs
+    document.querySelectorAll('[data-hover-scale]').forEach(el => {
+      bindHoverSpring(el.parentElement || el, el, {
+        from: { scale: 1 }, to: { scale: Number(el.dataset.hoverScale || 1.04) }, tension: 320, friction: 18,
+        apply: (t, { scale }) => { t.style.transform = `scale(${scale})`; }
+      });
+    });
+    document.querySelectorAll('[data-hover-lift]').forEach(el => {
+      bindHoverSpring(el.parentElement || el, el, {
+        from: { y: 0, op: 0.75 }, to: { y: -2, op: 1 }, tension: 320, friction: 22,
+        apply: (t, { y, op }) => { t.style.transform = `translate3d(0, ${y}px, 0)`; t.style.opacity = op; }
+      });
+    });
+    document.querySelectorAll('[data-pill-root]').forEach(root => {
+      const badgeIcon = root.querySelector('.pill-badge svg');
+      const dir = root.querySelector('.pill-badge')?.dataset.arrowDir;
+      bindHoverSpring(root, root, {
+        from: { scale: 1 }, to: { scale: 1.04 }, tension: 320, friction: 18,
+        apply: (t, { scale }) => { t.style.transform = `scale(${scale})`; }
+      });
+      if (badgeIcon) {
+        bindHoverSpring(root, badgeIcon, {
+          from: { x: 0, y: 0 }, to: dir === 'up-right' ? { x: 2, y: -2 } : { x: 3, y: 0 }, tension: 320, friction: 18,
+          apply: (t, { x, y }) => { t.style.transform = `translate3d(${x}px, ${y}px, 0)`; }
+        });
+      }
+    });
+    document.querySelectorAll('[data-hover-card]').forEach(card => {
+      const badge = card.querySelector('[data-card-badge]');
+      bindHoverSpring(card, card, {
+        from: { y: 0, scale: 1 }, to: { y: -8, scale: 1.012 }, tension: 260, friction: 22,
+        apply: (t, { y, scale }) => { t.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`; }
+      });
+      if (badge) {
+        bindHoverSpring(card, badge, {
+          from: { rot: 0, scale: 1 }, to: { rot: 45, scale: 1.08 }, tension: 280, friction: 18,
+          apply: (t, { rot, scale }) => { t.style.transform = `rotate(${rot}deg) scale(${scale})`; }
+        });
+      }
+    });
+    document.querySelectorAll('[data-hover-row]').forEach(row => {
+      const arrow = row.querySelector('[data-row-arrow]');
+      bindHoverSpring(row, row, {
+        from: { bg: 0, pl: 1.5, pr: 1.5 }, to: { bg: 1, pl: 2, pr: 1.25 }, tension: 240, friction: 26,
+        apply: (t, { bg, pl, pr }) => {
+          t.style.backgroundColor = `rgba(255, 255, 255, ${0.04 * bg})`;
+          t.style.paddingLeft = `${pl}rem`; t.style.paddingRight = `${pr}rem`;
+        }
+      });
+      if (arrow) {
+        bindHoverSpring(row, arrow, {
+          from: { x: 0 }, to: { x: 5 }, tension: 300, friction: 18,
+          apply: (t, { x }) => { t.style.transform = `translate3d(${x}px, 0, 0)`; }
+        });
+      }
+    });
+    document.querySelectorAll('[data-hover-link]').forEach(link => {
+      const span = link.querySelector('span');
+      const isSmall = link.hasAttribute('data-link-small');
+      bindHoverSpring(link, span, {
+        from: { x: 0, op: isSmall ? 0.7 : 0.65 }, to: { x: isSmall ? 3 : 4, op: 1 }, tension: 320, friction: 22,
+        apply: (t, { x, op }) => { t.style.transform = `translate3d(${x}px, 0, 0)`; t.style.opacity = op; }
+      });
+    });
+
+    // Filtering, Search & Grid/List View
+    let currentCategory = 'all';
+    let currentSubTag = 'all';
+    const catBtns = document.querySelectorAll('.filter-pill');
+    const subBtns = document.querySelectorAll('.subtag-chip');
+    const searchInput = document.getElementById('search-input');
+    const gridEl = document.getElementById('projects-grid');
+    const cards = document.querySelectorAll('.project-card');
+    const noResults = document.getElementById('no-results');
+
+    function applyFilters() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const cat = card.dataset.category || '';
+        const sub = card.dataset.subtag || '';
+        const title = (card.dataset.title || '').toLowerCase();
+        const desc = (card.dataset.desc || '').toLowerCase();
+        const show = (currentCategory === 'all' || cat.includes(currentCategory)) &&
+                     (currentSubTag === 'all' || sub.includes(currentSubTag)) &&
+                     (!q || title.includes(q) || desc.includes(q));
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      noResults?.classList.toggle('is-visible', visible === 0);
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        catBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        applyFilters();
+      });
+    });
+    subBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSubTag = btn.dataset.sub;
+        subBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        applyFilters();
+      });
+    });
+    searchInput?.addEventListener('input', applyFilters);
+    document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      catBtns[0]?.click();
+      subBtns[0]?.click();
+    });
+
+    const viewGridBtn = document.getElementById('view-grid-btn');
+    const viewListBtn = document.getElementById('view-list-btn');
+    viewGridBtn?.addEventListener('click', () => {
+      gridEl?.classList.remove('is-list');
+      viewGridBtn.classList.add('is-active');
+      viewListBtn?.classList.remove('is-active');
+    });
+    viewListBtn?.addEventListener('click', () => {
+      gridEl?.classList.add('is-list');
+      viewListBtn.classList.add('is-active');
+      viewGridBtn?.classList.remove('is-active');
+    });
+
+    // Project Detail Modal
+    const projModal = document.getElementById('project-modal');
+    const projModalPanel = document.getElementById('proj-modal-panel');
+    function openProjectModal(card) {
+      if (!projModal || !projModalPanel) return;
+      document.getElementById('modal-title').innerHTML = card.dataset.modalTitle;
+      document.getElementById('modal-tag1').innerHTML = card.dataset.modalTag1;
+      document.getElementById('modal-tag2').innerHTML = card.dataset.modalTag2;
+      document.getElementById('modal-img').src = card.dataset.modalImg;
+      document.getElementById('modal-desc').textContent = card.dataset.modalDesc;
+      document.getElementById('modal-link').href = card.dataset.modalLink;
+      document.getElementById('modal-role').innerHTML = card.dataset.modalRole;
+      document.getElementById('modal-year').textContent = card.dataset.modalYear;
+
+      stopScroll();
+      projModal.classList.add('is-open');
+      projModal.setAttribute('aria-hidden', 'false');
+      animateSpring({
+        from: { bgOp: 0, y: 28, op: 0 }, to: { bgOp: 1, y: 0, op: 1 }, tension: 260, friction: 30,
+        onUpdate: ({ bgOp, y, op }) => {
+          projModal.style.opacity = bgOp;
+          projModalPanel.style.opacity = op;
+          projModalPanel.style.transform = `translate3d(0, ${y}px, 0)`;
+        }
+      });
+    }
+    function closeProjectModal() {
+      if (!projModal || !projModalPanel) return;
+      projModal.classList.remove('is-open');
+      projModal.setAttribute('aria-hidden', 'true');
+      animateSpring({
+        from: { bgOp: 1, y: 0, op: 1 }, to: { bgOp: 0, y: 18, op: 0 }, tension: 260, friction: 30,
+        onUpdate: ({ bgOp, y, op }) => {
+          projModal.style.opacity = bgOp;
+          projModalPanel.style.opacity = op;
+          projModalPanel.style.transform = `translate3d(0, ${y}px, 0)`;
+        },
+        onComplete: startScroll
+      });
+    }
+    cards.forEach(card => card.addEventListener('click', () => {
+      const link = card.dataset.modalLink;
+      if (link) window.location.href = link;
+    }));
+    document.getElementById('close-proj-modal')?.addEventListener('click', closeProjectModal);
+    projModal?.addEventListener('click', (e) => { if (e.target === projModal) closeProjectModal(); });
+
+    /* ==================== 3D MIRROR HALL GALLERY ENGINE ==================== */
+    (function initMirrorHall() {
+      const mhSection = document.getElementById('mirror-hall-section');
+      const starsCanvas = document.getElementById('mh-stars');
+      const viewport = document.getElementById('mh-viewport');
+      const ring = document.getElementById('mh-ring');
+      const dotsWrap = document.getElementById('mh-dots');
+      const idxCurEl = document.getElementById('mh-idx-cur');
+      const activeTitleEl = document.getElementById('mh-active-title');
+      const activeDescEl = document.getElementById('mh-active-desc');
+      const previewBtn = document.getElementById('mh-preview-btn');
+      const caseLinkEl = document.getElementById('mh-casestudy-link');
+      const prevBtn = document.getElementById('mh-prev-btn');
+      const nextBtn = document.getElementById('mh-next-btn');
+      const turbulenceEl = document.getElementById('mh-turbulence');
+
+      if (!viewport || !ring || !cards.length) return;
+
+      const items = Array.from(cards).map((cardEl) => {
+        const shortName = (cardEl.querySelector('.project-title')?.textContent || '').split('—')[0].trim();
+        const catName = (cardEl.querySelector('.project-meta span')?.textContent || '').trim();
+        return {
+          cardEl,
+          shortName,
+          catName,
+          imgSrc: cardEl.dataset.modalImg,
+          desc: cardEl.dataset.desc || cardEl.dataset.modalDesc,
+          link: cardEl.dataset.modalLink
+        };
+      });
+
+      const N = items.length;
+      const slideEls = [];
+      const dotEls = [];
+
+      // Build 3D Slides & Reflections
+      items.forEach((item, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'mh-slide';
+        slide.innerHTML = `
+          <div class="mh-slide-label">${item.shortName}</div>
+          <div class="mh-card-frame">
+            <img src="${item.imgSrc}" alt="${item.shortName}" loading="eager" />
+            <div class="mh-card-overlay">
+              <span class="mh-card-cat">${item.catName}</span>
+              <div class="mh-card-name">${item.shortName}</div>
+            </div>
+          </div>
+          <div class="mh-reflection" aria-hidden="true">
+            <img src="${item.imgSrc}" alt="" />
+          </div>
+        `;
+        slide.addEventListener('click', () => {
+          if (Math.abs(pointerTravel) > 8) return;
+          const activeIdx = ((Math.round(targetPos) % N) + N) % N;
+          if (activeIdx === i) {
+            if (item.link) window.location.href = item.link;
+          } else {
+            // Rotate along shortest path to clicked card
+            let diff = i - ((targetPos % N + N) % N);
+            if (diff > N / 2) diff -= N;
+            if (diff < -N / 2) diff += N;
+            targetPos += diff;
+          }
+        });
+        ring.appendChild(slide);
+        slideEls.push(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'mh-dot';
+        dot.setAttribute('aria-label', `Select ${item.shortName}`);
+        dot.addEventListener('click', () => {
+          let diff = i - ((targetPos % N + N) % N);
+          if (diff > N / 2) diff -= N;
+          if (diff < -N / 2) diff += N;
+          targetPos += diff;
+        });
+        dotsWrap?.appendChild(dot);
+        dotEls.push(dot);
+      });
+
+      let currentPos = 0;
+      let targetPos = 0;
+      let lastReportedIdx = -1;
+      let isDragging = false;
+      let startX = 0;
+      let startTarget = 0;
+      let pointerTravel = 0;
+      let lastDragX = 0;
+      let dragVelocity = 0;
+      let mhInView = true;
+
+      const ioStage = new IntersectionObserver((entries) => {
+        mhInView = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.05 });
+      if (mhSection) ioStage.observe(mhSection);
+
+      function updateHUD(activeIdx) {
+        if (activeIdx === lastReportedIdx) return;
+        lastReportedIdx = activeIdx;
+        const item = items[activeIdx];
+        if (!item) return;
+
+        if (idxCurEl) idxCurEl.textContent = String(activeIdx + 1).padStart(2, '0');
+        if (activeTitleEl) activeTitleEl.textContent = item.shortName.toUpperCase();
+        if (activeDescEl) activeDescEl.textContent = item.desc;
+        if (caseLinkEl) caseLinkEl.href = item.link;
+
+        slideEls.forEach((s, idx) => s.classList.toggle('is-active', idx === activeIdx));
+        dotEls.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIdx));
+      }
+
+      previewBtn?.addEventListener('click', () => {
+        const activeIdx = ((Math.round(targetPos) % N) + N) % N;
+        const link = items[activeIdx]?.link;
+        if (link) window.location.href = link;
+      });
+
+      prevBtn?.addEventListener('click', () => { targetPos -= 1; });
+      nextBtn?.addEventListener('click', () => { targetPos += 1; });
+
+      // Drag / Swipe Controls
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        pointerTravel = 0;
+        startX = e.clientX;
+        lastDragX = e.clientX;
+        dragVelocity = 0;
+        startTarget = targetPos;
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture(e.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        pointerTravel = Math.max(pointerTravel, Math.abs(dx));
+        const pxPerCard = Math.max(140, viewport.clientWidth * 0.16);
+        targetPos = startTarget - dx / pxPerCard;
+        dragVelocity = (lastDragX - e.clientX) / pxPerCard;
+        lastDragX = e.clientX;
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        if (e && viewport.hasPointerCapture(e.pointerId)) {
+          viewport.releasePointerCapture(e.pointerId);
+        }
+        // Momentum & snap to nearest card
+        targetPos = Math.round(targetPos + dragVelocity * 2.2);
+      }
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      // Horizontal Trackpad / Shift+Wheel Support
+      let wheelTimer = null;
+      viewport.addEventListener('wheel', (e) => {
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (!delta) return;
+        e.preventDefault();
+        targetPos += delta * 0.004;
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(() => { targetPos = Math.round(targetPos); }, 90);
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (projModal?.classList.contains('is-open') || reqModal?.classList.contains('is-open') || navMenu?.classList.contains('is-open')) return;
+        if (!mhInView) return;
+        if (e.key === 'ArrowLeft') targetPos -= 1;
+        else if (e.key === 'ArrowRight') targetPos += 1;
+      });
+
+      // Twinkling Starfield Canvas
+      const starCtx = starsCanvas?.getContext('2d');
+      const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.62,
+        r: Math.random() * 1.35 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.015 + 0.005
+      }));
+
+      function resizeStars() {
+        if (!starsCanvas || !mhSection) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        starsCanvas.width = mhSection.clientWidth * dpr;
+        starsCanvas.height = mhSection.clientHeight * dpr;
+      }
+      resizeStars();
+      window.addEventListener('resize', resizeStars);
+
+      let frameCounter = 0;
+      function renderMirrorHall(now) {
+        if (mhInView) {
+          // Smooth critically damped ease toward targetPos
+          const ease = isDragging ? 0.35 : 0.11;
+          currentPos += (targetPos - currentPos) * ease;
+          if (!isDragging && Math.abs(targetPos - currentPos) < 0.0005) {
+            currentPos = targetPos;
+          }
+
+          const vw = viewport.clientWidth || 1200;
+          const isMobile = vw < 640;
+          const R = isMobile ? vw * 1.2 : Math.min(vw * 0.72, 1020);
+          const stepDeg = isMobile ? 31 : 17.5;
+
+          const activeIdx = ((Math.round(currentPos) % N) + N) % N;
+          updateHUD(activeIdx);
+
+          const wrappedCenter = ((currentPos % N) + N) % N;
+          for (let i = 0; i < N; i++) {
+            let delta = i - wrappedCenter;
+            if (delta > N / 2) delta -= N;
+            if (delta < -N / 2) delta += N;
+
+            const theta = delta * stepDeg;
+            const rad = (theta * Math.PI) / 180;
+            const x = R * Math.sin(rad);
+            const z = R * (1 - Math.cos(rad)); // concave arc: side panels curve forward toward viewer
+            const rotY = -theta * 0.92;
+
+            const absD = Math.abs(delta);
+            const opacity = absD > 3.6 ? 0 : (absD > 2.8 ? 1 - (absD - 2.8) / 0.8 : 1);
+            const blur = absD > 2.4 ? (absD - 2.4) * 1.1 : 0;
+
+            const el = slideEls[i];
+            el.style.transform = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg)`;
+            el.style.opacity = opacity.toFixed(3);
+            el.style.zIndex = String(100 + Math.round(absD * 10));
+            el.style.pointerEvents = opacity < 0.15 ? 'none' : 'auto';
+            el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+          }
+
+          // Subtle Water Ripple & Starfield Twinkle (skip when reduced motion)
+          frameCounter++;
+          if (!prefersReducedMotion) {
+            if (turbulenceEl && frameCounter % 2 === 0) {
+              const bfX = 0.014 + Math.sin(now * 0.0011) * 0.003;
+              const bfY = 0.065 + Math.cos(now * 0.0015) * 0.012;
+              turbulenceEl.setAttribute('baseFrequency', `${bfX.toFixed(4)} ${bfY.toFixed(4)}`);
+            }
+            if (starCtx && starsCanvas && frameCounter % 2 === 0) {
+              const sw = starsCanvas.width;
+              const sh = starsCanvas.height;
+              starCtx.clearRect(0, 0, sw, sh);
+              for (let s of stars) {
+                s.phase += s.speed;
+                const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+                starCtx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(2)})`;
+                starCtx.beginPath();
+                starCtx.arc(s.x * sw, s.y * sh, s.r, 0, Math.PI * 2);
+                starCtx.fill();
+              }
+            }
+          }
+        }
+        requestAnimationFrame(renderMirrorHall);
+      }
+
+      updateHUD(0);
+      requestAnimationFrame(renderMirrorHall);
+    })();
+
+    // Nav Overlay & Request Modal
+    const navMenu = document.getElementById('nav-menu');
+    const openMenuBtn = document.getElementById('open-menu-btn');
+    function openNavMenu() {
+      stopScroll(); navMenu.classList.add('is-open'); navMenu.setAttribute('aria-hidden', 'false');
+      animateSpring({ from: { op: 0 }, to: { op: 1 }, tension: 280, friction: 32, onUpdate: ({ op }) => { navMenu.style.opacity = op; } });
+    }
+    function closeNavMenu(keepLocked = false) {
+      navMenu.classList.remove('is-open'); navMenu.setAttribute('aria-hidden', 'true');
+      animateSpring({ from: { op: 1 }, to: { op: 0 }, tension: 280, friction: 32,
+        onUpdate: ({ op }) => { navMenu.style.opacity = op; },
+        onComplete: () => { if (!keepLocked) startScroll(); } });
+    }
+    openMenuBtn?.addEventListener('click', openNavMenu);
+    document.getElementById('close-menu-btn')?.addEventListener('click', () => closeNavMenu(false));
+
+    const reqModal = document.getElementById('request-modal');
+    const reqPanel = document.getElementById('modal-panel');
+    const reqForm = document.getElementById('request-form');
+    const formView = document.getElementById('modal-form-view');
+    const successView = document.getElementById('modal-success-view');
+    const submitBtn = document.getElementById('req-submit-btn');
+    const submitLabel = document.getElementById('req-submit-label');
+
+    function openRequestModal() {
+      stopScroll(); reqModal.classList.add('is-open'); reqModal.setAttribute('aria-hidden', 'false');
+      animateSpring({ from: { bgOp: 0, y: 28, op: 0 }, to: { bgOp: 1, y: 0, op: 1 }, tension: 260, friction: 30,
+        onUpdate: ({ bgOp, y, op }) => { reqModal.style.opacity = bgOp; reqPanel.style.opacity = op; reqPanel.style.transform = `translate3d(0, ${y}px, 0)`; } });
+    }
+    function closeRequestModal() {
+      reqModal.classList.remove('is-open'); reqModal.setAttribute('aria-hidden', 'true');
+      animateSpring({ from: { bgOp: 1, y: 0, op: 1 }, to: { bgOp: 0, y: 18, op: 0 }, tension: 260, friction: 30,
+        onUpdate: ({ bgOp, y, op }) => { reqModal.style.opacity = bgOp; reqPanel.style.opacity = op; reqPanel.style.transform = `translate3d(0, ${y}px, 0)`; },
+        onComplete: () => {
+          startScroll();
+          setTimeout(() => {
+            reqForm?.reset(); if (formView) formView.style.display = 'block';
+            successView?.classList.remove('is-active');
+            if (submitLabel) submitLabel.textContent = 'Send request'; if (submitBtn) submitBtn.disabled = false;
+          }, 300);
+        } });
+    }
+    document.querySelectorAll('[data-open-request]').forEach(b => b.addEventListener('click', openRequestModal));
+    document.getElementById('menu-start-project')?.addEventListener('click', () => { closeNavMenu(true); setTimeout(openRequestModal, 120); });
+    document.getElementById('close-modal-btn')?.addEventListener('click', closeRequestModal);
+    document.getElementById('modal-done-btn')?.addEventListener('click', closeRequestModal);
+    reqModal?.addEventListener('click', (e) => { if (e.target === reqModal) closeRequestModal(); });
+    reqForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitLabel) submitLabel.textContent = 'Sending…'; if (submitBtn) submitBtn.disabled = true;
+      setTimeout(() => { if (formView) formView.style.display = 'none'; successView?.classList.add('is-active'); }, 450);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (projModal?.classList.contains('is-open')) closeProjectModal();
+        if (reqModal?.classList.contains('is-open')) closeRequestModal();
+        if (navMenu?.classList.contains('is-open')) closeNavMenu(false);
+      }
+    });
+
+    /* ==================== 14. THREE.JS FLOW WAVE (LIGHT THEME BACKGROUND) ==================== */
+    (async function initFlowWaveBackground() {
+      const canvas = document.getElementById('flow-wave-bg');
+      if (!canvas) return;
+      try {
+        const THREE = await import('three');
+        const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+        const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+        const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+        const { ShaderPass } = await import('three/addons/postprocessing/ShaderPass.js');
+        const { GammaCorrectionShader } = await import('three/addons/shaders/GammaCorrectionShader.js');
+        const { CopyShader } = await import('three/addons/shaders/CopyShader.js');
+
+        // Soft & gentle sky-blue wave + motes, clearly visible yet faint
+        const bgColor         = '#0b0d12';
+        const flameColor      = '#161b26';
+        const flameColor2     = '#1e2433';
+        const flameAmt        = 0.22;
+        const atmoColor       = '#cf8047';
+        const atmoCount       = 140;
+        const atmoSize        = 11;
+        const atmoSpeed       = 0.22;
+        const colorLow        = '#1e293b';
+        const colorHigh       = '#cf8047';
+        const waveOpacity     = 0.24;
+        const pointSize       = 4.0;
+        const brightness      = 1.0;
+        const waveHeight      = 3;
+        const flow            = 0.4;
+        const tilt            = 0;
+        const scale           = 0.275;
+        const scrollRise      = 1.0;
+        const camStartY       = 7,  camStartZ = 16;
+        const camEndY         = 0.8, camEndZ  = -2;
+        const lookStartZ      = 2,  lookEndZ  = -16;
+        const parallax        = 1.2;
+        const pointerRadius   = 7.0;
+        const pointerStrength = 0.9;
+
+        const Lerp = (a, b, t) => a + (b - a) * t;
+        const clampVal = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        function hexToVec3(hex) {
+          const n = parseInt(hex.slice(1), 16);
+          return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+        }
+
+        const renderer = new THREE.WebGL1Renderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.VSMShadowMap;
+
+        const scene = new THREE.Scene();
+        scene.background = null;
+        scene.fog = new THREE.Fog(0x0b0d12, 2, 18);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 400);
+        camera.position.set(0, camStartY, camStartZ);
+
+        const LAYERS = { NONE: 0, TORUS_SCENE: 1, BLOOM_SCENE: 2, ENTIRE_SCENE: 3 };
+        camera.layers.enable(LAYERS.TORUS_SCENE);
+        camera.layers.enable(LAYERS.BLOOM_SCENE);
+        camera.layers.enable(LAYERS.ENTIRE_SCENE);
+        scene.add(camera);
+
+        const renderPass = new RenderPass(scene, camera);
+
+        const torusComposer = new EffectComposer(renderer);
+        torusComposer.renderToScreen = false;
+        torusComposer.addPass(renderPass);
+        torusComposer.addPass(new ShaderPass(GammaCorrectionShader));
+        torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.18, 0.2, 0.2));
+        torusComposer.addPass(new ShaderPass(CopyShader));
+
+        const bloomComposer = new EffectComposer(renderer);
+        bloomComposer.renderToScreen = false;
+        bloomComposer.addPass(renderPass);
+        bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.25, 0.5, 0.2));
+        bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
+
+        const finalPass = new ShaderPass({
+          uniforms: {
+            iTime:        { value: 0 },
+            tDiffuse:     { value: null },
+            torusTexture: { value: null },
+            bloomTexture: { value: null },
+            haloTexture:  { value: null },
+            uBg:          { value: hexToVec3(bgColor) },
+            uFlameA:      { value: hexToVec3(flameColor) },
+            uFlameB:      { value: hexToVec3(flameColor2) },
+            uFlameAmt:    { value: flameAmt }
+          },
+          vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }`,
+          fragmentShader: `
+            uniform float iTime; uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;
+            uniform vec3 uBg; uniform vec3 uFlameA; uniform vec3 uFlameB; uniform float uFlameAmt;
+            varying vec2 vUv;
+            vec3 warp3d(vec3 pos, float t){ float curv=.8,a=1.9,b=0.7; pos*=2.;
+              pos.x+=curv*sin(t+a*pos.y)+t*b; pos.y+=curv*cos(t+a*pos.x);
+              pos.y+=curv*sin(t+a*pos.z)+t*b; pos.z+=curv*cos(t+a*pos.y);
+              pos.z+=curv*sin(t+a*pos.x)+t*b; pos.x+=curv*cos(t+a*pos.z);
+              return 0.5+0.5*cos(pos.xyz+vec3(1,2,4)); }
+            void main(){
+              vec2 uv = 2.*vUv - 1.;
+              vec3 w = pow(warp3d(vec3(uv.x, sin(uv.y), uv.y), iTime*1.2), vec3(1.5));
+              float edgeMask = smoothstep(0.25, 1.0, abs(uv.y));
+              float md = smoothstep(-0.7, 1.0, -uv.y*uv.x);
+              float hazeA = clamp(w.x * w.y * edgeMask * md * md * uFlameAmt * 1.4, 0.0, 0.35);
+              float hazeB = clamp(w.z * edgeMask * md * uFlameAmt * 0.9, 0.0, 0.25);
+              vec3 bg = uBg * (1.0 - 0.025 * length(uv));
+              bg = mix(bg, uFlameA, hazeA);
+              bg = mix(bg, uFlameB, hazeB);
+              vec4 sceneCol = texture2D(tDiffuse, vUv);
+              vec3 col = mix(bg, sceneCol.rgb, clamp(sceneCol.a, 0.0, 1.0));
+              vec3 bloom = texture2D(bloomTexture, vUv).xyz * 0.08;
+              gl_FragColor = vec4(clamp(col + bloom * 0.15, 0.0, 1.0), 1.0);
+            }
+          `
+        });
+        finalPass.uniforms.bloomTexture.value = bloomComposer.renderTarget1.texture;
+        finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture;
+
+        const finalComposer = new EffectComposer(renderer);
+        finalComposer.addPass(renderPass);
+        finalComposer.addPass(finalPass);
+
+        const SNOISE = `
+          vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+          vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+          float snoise(vec3 v){
+            const vec2 C = vec2(1.0/6.0, 1.0/3.0); const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+            vec3 i = floor(v + dot(v, C.yyy)); vec3 x0 = v - i + dot(i, C.xxx);
+            vec3 g = step(x0.yzx, x0.xyz); vec3 l = 1.0 - g;
+            vec3 i1 = min(g.xyz, l.zxy); vec3 i2 = max(g.xyz, l.zxy);
+            vec3 x1 = x0 - i1 + 1.0 * C.xxx; vec3 x2 = x0 - i2 + 2.0 * C.xxx; vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+            i = mod(i, 289.0);
+            vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+            float n_ = 1.0/7.0; vec3 ns = n_ * D.wyz - D.xzx;
+            vec4 j = p - 49.0 * floor(p * ns.z *ns.z);
+            vec4 x_ = floor(j * ns.z); vec4 y_ = floor(j - 7.0 * x_);
+            vec4 x = x_ *ns.x + ns.yyyy; vec4 y = y_ *ns.x + ns.yyyy; vec4 h = 1.0 - abs(x) - abs(y);
+            vec4 b0 = vec4(x.xy, y.xy); vec4 b1 = vec4(x.zw, y.zw);
+            vec4 s0 = floor(b0)*2.0 + 1.0; vec4 s1 = floor(b1)*2.0 + 1.0; vec4 sh = -step(h, vec4(0.0));
+            vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy; vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+            vec3 p0 = vec3(a0.xy,h.x); vec3 p1 = vec3(a0.zw,h.y); vec3 p2 = vec3(a1.xy,h.z); vec3 p3 = vec3(a1.zw,h.w);
+            vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+            p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+            vec4 m = max(0.5 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0); m = m * m;
+            return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+          }
+        `;
+
+        const waveGeo = new THREE.SphereGeometry(4.2, 200, 600);
+        const waveUniforms = {
+          uTime:          { value: 0 },
+          uStream:        { value: 0 },
+          uAppear:        { value: 0 },
+          uColLow:        { value: hexToVec3(colorLow) },
+          uColHigh:       { value: hexToVec3(colorHigh) },
+          uOpacity:       { value: waveOpacity },
+          uSize:          { value: pointSize },
+          uBrightness:    { value: brightness },
+          uWaveHeight:    { value: waveHeight },
+          uFlow:          { value: flow },
+          uScale:         { value: scale },
+          uCursor:        { value: new THREE.Vector3() },
+          uRepelRadius:   { value: pointerRadius },
+          uRepelStrength: { value: pointerStrength },
+          uActivity:      { value: 0 }
+        };
+        const waveMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.NormalBlending,
+          uniforms: waveUniforms,
+          vertexShader: `
+            uniform float uTime; uniform float uStream; uniform float uSize; uniform float uWaveHeight; uniform float uFlow; uniform float uScale;
+            uniform vec3 uColLow; uniform vec3 uColHigh;
+            uniform vec3 uCursor; uniform float uRepelRadius; uniform float uRepelStrength; uniform float uActivity;
+            varying float vFade; varying vec3 vColor;
+            ${SNOISE}
+            void main() {
+              vec3 wp = vec3(position.x * 13.0, 0.0, position.z * 25.0);
+              wp.x += position.y * 6.0;
+              float zc = wp.z + uStream;
+              float wn = snoise(vec3(wp.x * 0.08, zc * 0.08, uTime * 0.15 * uFlow)) * 2.0;
+              wn += snoise(vec3(wp.x * 0.16, zc * 0.16, uTime * 0.3 * uFlow)) * 0.8;
+              wp.y += wn * uWaveHeight;
+
+              vec3 finalPos = wp * uScale;
+              vec4 modelPosition = modelMatrix * vec4(finalPos, 1.0);
+              vec3 toP = modelPosition.xyz - uCursor;
+              float cd = length(toP);
+              float fall = smoothstep(uRepelRadius, 0.0, cd);
+              modelPosition.xyz += normalize(toP + vec3(0.0001)) * fall * uRepelStrength * uActivity;
+              vec4 mvPosition = viewMatrix * modelPosition;
+
+              float colMix = smoothstep(-3.0, 3.0, position.y + position.x * 0.5);
+              vColor = mix(uColLow, uColHigh, clamp(colMix, 0.0, 1.0));
+              vFade = 1.0;
+
+              gl_PointSize = uSize * (10.0 / -mvPosition.z);
+              gl_PointSize = max(gl_PointSize, 1.5);
+              gl_Position = projectionMatrix * mvPosition;
+            }
+          `,
+          fragmentShader: `
+            uniform float uOpacity; uniform float uBrightness; uniform float uAppear;
+            varying float vFade; varying vec3 vColor;
+            void main() {
+              vec2 xy = gl_PointCoord - 0.5;
+              float ll = length(xy);
+              if (ll > 0.5) discard;
+              float a = smoothstep(0.5, 0.1, ll);
+              gl_FragColor = vec4(vColor * uBrightness, vFade * a * uOpacity * uAppear);
+            }
+          `
+        });
+        const wavePts = new THREE.Points(waveGeo, waveMat);
+        wavePts.frustumCulled = false;
+        wavePts.layers.enable(LAYERS.ENTIRE_SCENE);
+        const waveGroup = new THREE.Group();
+        waveGroup.add(wavePts);
+        scene.add(waveGroup);
+
+        // Ambient Motes (Soft comfortable blue atoms, subtle presence)
+        const atmoMat = (() => {
+          const N = Math.round(atmoCount);
+          const positions = new Float32Array(N * 3);
+          const sizes = new Float32Array(N);
+          const seeds = new Float32Array(N);
+          for (let i = 0; i < N; i++) {
+            positions[i * 3]     = 2 * Math.random() - 1;
+            positions[i * 3 + 1] = 2 * Math.random() - 1;
+            positions[i * 3 + 2] = 2 * Math.random() - 1;
+            sizes[i] = atmoSize * (0.4 + Math.random());
+            seeds[i] = Math.random();
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('seed', new THREE.BufferAttribute(seeds, 1));
+
+          const mat = new THREE.ShaderMaterial({
+            transparent: true,
+            blending: THREE.NormalBlending,
+            depthWrite: false,
+            depthTest: false,
+            uniforms: {
+              uTime:  { value: 0 },
+              uColor: { value: hexToVec3(atmoColor) },
+              uRes:   { value: new THREE.Vector2(window.innerWidth * (window.devicePixelRatio || 1), window.innerHeight * (window.devicePixelRatio || 1)) }
+            },
+            vertexShader: `
+              attribute float size; attribute float seed; uniform float uTime; uniform vec2 uRes;
+              varying float vA;
+              vec3 warp(vec3 p, float t){ float c=0.9,a=1.9,b=0.02,s=0.05; p*=2.;
+                p.x+=c*sin(s*t+a*p.y)+t*b; p.y+=c*cos(s*t+a*p.x); p.y+=c*sin(s*t+a*p.z)+t*b;
+                p.z+=c*cos(s*t+a*p.y); p.z+=c*sin(s*t+a*p.x)+t*b; p.x+=c*cos(s*t+a*p.z);
+                return cos(p+vec3(1,2,4)); }
+              void main(){
+                vec3 v = position*4.0 + warp(position, uTime)*1.2;
+                vec4 mv = modelViewMatrix * vec4(v, 1.0);
+                float r = length(v); float farF = 1.0 - smoothstep(5.0, 6.5, r); float nearF = smoothstep(0.0, 0.5, -mv.z);
+                vA = farF * nearF;
+                gl_PointSize = size * uRes.y / 900.0 / -mv.z; gl_PointSize = max(gl_PointSize, 1.0);
+                gl_Position = projectionMatrix * mv;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uColor; varying float vA;
+              void main(){ vec2 p = gl_PointCoord - 0.5; float l = length(p); if (l > 0.5) discard;
+                float tex = smoothstep(0.5, 0.0, l); gl_FragColor = vec4(uColor, tex * vA * 0.28); }
+            `
+          });
+          const pts = new THREE.Points(geo, mat);
+          pts.frustumCulled = false;
+          pts.layers.enable(LAYERS.ENTIRE_SCENE);
+          pts.onBeforeRender = () => {
+            const t = performance.now() / 1000;
+            mat.uniforms.uTime.value = t * atmoSpeed * 8.0;
+            pts.position.copy(camera.position);
+            finalPass.uniforms.iTime.value = t;
+          };
+          scene.add(pts);
+          return mat;
+        })();
+
+        // Scroll & Pointer state
+        let scrollTarget = 0, scrollSmooth = 0, scrollCurrent = 0;
+        function updateScrollTarget() {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          scrollTarget = max > 0 ? clampVal(window.scrollY / max, 0, 1) : 0;
+        }
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+        updateScrollTarget();
+
+        const mouseTarget = { x: 0, y: 0 }, mouse = { x: 0, y: 0 };
+        const POINTER = { world: new THREE.Vector3(), activity: 0, active: false, lastMove: performance.now() };
+        window.addEventListener('mousemove', (e) => {
+          mouseTarget.x = (e.clientX / window.innerWidth) * 2 - 1;
+          mouseTarget.y = -((e.clientY / window.innerHeight) * 2 - 1);
+          POINTER.active = true;
+          POINTER.lastMove = performance.now();
+        }, { passive: true });
+        window.addEventListener('mouseout', () => { POINTER.active = false; }, { passive: true });
+
+        const _ndc = new THREE.Vector3(), _dir = new THREE.Vector3(), _tgt = new THREE.Vector3();
+        function updatePointerWorld() {
+          _tgt.set(0, 0, 0);
+          if (POINTER.active) {
+            _ndc.set(mouse.x, mouse.y, 0.5).unproject(camera);
+            _dir.copy(_ndc).sub(camera.position).normalize();
+            const dn = _dir.z;
+            if (Math.abs(dn) > 1e-4) {
+              const tt = -camera.position.z / dn;
+              if (tt > 0 && Number.isFinite(tt)) _tgt.copy(camera.position).addScaledVector(_dir, tt);
+            }
+          }
+          POINTER.world.lerp(_tgt, 0.12);
+          const idle = (performance.now() - POINTER.lastMove) / 1000;
+          POINTER.activity += (((POINTER.active && idle < 3) ? 1 : 0) - POINTER.activity) * 0.06;
+        }
+
+        function resizeFlowWave() {
+          const w = window.innerWidth, h = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          renderer.setPixelRatio(dpr);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          [torusComposer, bloomComposer, finalComposer].forEach(c => {
+            c.setPixelRatio(dpr);
+            c.setSize(w, h);
+          });
+          atmoMat.uniforms.uRes.value.set(w * dpr, h * dpr);
+          updateScrollTarget();
+        }
+        window.addEventListener('resize', resizeFlowWave);
+        resizeFlowWave();
+
+        let stream = 0;
+        const appearStart = performance.now();
+        let t0 = performance.now() / 1000;
+
+        function animateFlowWave() {
+          requestAnimationFrame(animateFlowWave);
+          scrollSmooth  = Lerp(scrollSmooth, scrollTarget, 0.10);
+          scrollCurrent = Lerp(scrollCurrent, scrollSmooth, 0.06);
+          mouse.x = Lerp(mouse.x, mouseTarget.x, 0.06);
+          mouse.y = Lerp(mouse.y, mouseTarget.y, 0.06);
+
+          const t = performance.now() / 1000;
+          const dt = Math.min(0.05, t - t0);
+          t0 = t;
+          waveUniforms.uTime.value = t;
+          stream += dt * (flow * 2.0) * 4.0;
+          waveUniforms.uStream.value = stream;
+          waveUniforms.uWaveHeight.value = waveHeight * (1 + scrollCurrent * scrollRise);
+
+          const ea = Math.min(scrollCurrent / 0.35, 1.0);
+          const e = ea * ea * (3 - 2 * ea);
+          const camY = Lerp(camStartY, camEndY, e);
+          const camZ = Lerp(camStartZ, camEndZ, e);
+          camera.position.set(mouse.x * parallax, camY + mouse.y * parallax * 0.3, camZ);
+          camera.lookAt(mouse.x * parallax * 0.5, Lerp(0.0, 0.6, e), Lerp(lookStartZ, lookEndZ, e));
+          waveGroup.rotation.x = -tilt;
+          waveGroup.rotation.y = 0;
+          updatePointerWorld();
+
+          waveUniforms.uCursor.value.copy(POINTER.world);
+          waveUniforms.uActivity.value = POINTER.activity;
+          const elapsed = (performance.now() - appearStart) / 1000;
+          waveUniforms.uAppear.value = Math.max(0, Math.min(1, (elapsed - 0.2) / 1.4));
+
+          camera.layers.set(LAYERS.TORUS_SCENE);  torusComposer.render();
+          camera.layers.set(LAYERS.BLOOM_SCENE);  bloomComposer.render();
+          camera.layers.set(LAYERS.ENTIRE_SCENE); finalComposer.render();
+        }
+        animateFlowWave();
+      } catch (err) {
+        console.warn('Flow Wave background fallback:', err);
+      }
+    })();
+  </script>
+  <script defer src="lang-switcher.js"></script>
 </body>
 </html>

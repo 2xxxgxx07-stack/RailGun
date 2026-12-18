@@ -1,409 +1,627 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WardSync Case Study | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-        <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        corePlugins: {
-          preflight: false,
-        }
-      }
-    </script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WardSync Case Study | Portfolio</title>
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <!-- Top Progress Bar -->
-    <div id="scroll-progress"></div>
 
-        <!-- ================= TOP HEADER / NAVBAR ================= -->
-    <header class="site-header sticky top-0 z-40 w-full bg-[#f9f9fa]/90 backdrop-blur-md border-b border-[#e5e7eb] transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            
-            <!-- Logo / Identity -->
-            <a href="../index.html" class="flex items-center gap-2 group">
-                <span class="w-2 h-2 rounded-full bg-[#10b981] status-dot"></span>
-                <span class="font-bold text-sm tracking-tight text-[#111827] group-hover:text-black">RailGun</span>
-                <span class="text-xs text-[#6b7280] font-normal hidden sm:inline-block">/ Kantaphon</span>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="scroll-progress"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header site-header--on-dark">
+    <div class="shell header-inner">
+      <a href="../index.html" class="brand-btn">
+        <span class="brand-inner" data-hover-scale="1.04">
+          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
+          </svg>
+          <span>RailGun</span>
+          <span class="brand-sub">/ Kantaphon</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>home</span></a></li>
+          <li>
+            <a href="../projects.html" class="nav-item-btn" aria-current="page">
+              <span class="nav-item-label" data-hover-lift>
+                <span class="nav-active-dot" aria-hidden="true"></span>
+                <span>Project</span>
+              </span>
             </a>
+          </li>
+          <li><a href="../about.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>About Me</span></a></li>
+          <li><a href="../contact.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>contact</span></a></li>
+        </ul>
+      </nav>
 
-            <!-- Center Minimal Capsule Navigation -->
-            <nav class="hidden md:flex items-center gap-1 bg-white border border-[#e5e7eb] px-3 py-1.5 rounded-full shadow-sm text-xs font-medium text-[#45464c]">
-                <a href="../index.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-                    home
-                </a>
-                <a href="../projects.html" class="px-3.5 py-1 rounded-full bg-[#111827] text-white transition-all flex items-center gap-1.5 font-semibold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-                    Project
-                </a>
-                <a href="../about.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-                    About Me
-                </a>
-                <a href="../contact.html" class="px-3.5 py-1 rounded-full hover:text-black hover:bg-gray-100 transition-all">
-                    contact
-                </a>
-            </nav>
+      <div class="header-right">
+        <div class="clock-chip" aria-label="Local time">
+          <span class="clock-label">Local time</span>
+          <span class="clock-time" data-live-time>9:41am</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span class="clock-date" data-live-date>12 March, 2025</span>
+        </div>
 
-            <!-- Right Action & Mobile Toggle -->
-            <div class="flex items-center gap-2.5">
-                <a href="../contact.html" class="inline-flex items-center gap-1.5 bg-[#111827] text-white text-xs font-medium px-4 py-2 rounded-md hover:bg-[#1f2937] transition-all shadow-sm">
-                    <span>contact</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        <button type="button" id="open-menu-btn" class="menu-btn" aria-haspopup="dialog" aria-controls="nav-menu" aria-expanded="false">
+          <span class="menu-btn-inner" data-hover-scale="1.05">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="menu-btn-text">Menu</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 01. VIDEO HERO SHOWCASE ================= -->
+    <section class="cs-hero cs-hero--video" id="hero">
+      <video autoplay loop muted playsinline class="cs-video-bg">
+        <source src="../assets/Video/Wardsys.mp4" type="video/mp4" />
+      </video>
+      <div class="cs-video-overlay" aria-hidden="true"></div>
+
+      <div class="shell cs-hero-inner">
+        <div class="cs-back-row">
+          <a href="../projects.html" class="cs-back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back to projects</span>
+          </a>
+          <span class="eyebrow eyebrow--light"><span class="eyebrow-dot"></span><span>Case Study • Hospital IPD Web</span></span>
+        </div>
+
+        <div class="cs-video-stage" data-spring-reveal data-y="16" data-delay="60">
+          <div class="cs-video-content">
+            <h1 class="cs-title" data-line-reveal data-delay="120" style="color: #ffffff;">
+              <span class="line-clip"><span class="line-inner">WardSync</span></span>
+            </h1>
+            <p class="cs-lead" style="color: rgba(255,255,255,0.85);">WardSync is an Inpatient Ward Management System designed to support collaboration between doctors, nurses, and pharmacists. It centralizes patient information, treatment plans, medical orders, and nursing records in one platform, helping healthcare teams manage patient care more efficiently and seamlessly.</p>
+            <div class="cs-actions">
+              <span class="pill-wrap" data-pill-root>
+                <a href="#overview" class="pill-btn pill-btn--glass pill-btn--arrow">
+                  <span>Vibe coding</span>
+                  <span class="pill-badge" data-arrow-dir="right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
                 </a>
-                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-[#111827] hover:bg-gray-100 rounded-md">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
-                </button>
+              </span>
+              <span class="pill-wrap" data-pill-root>
+                <a href="#vibe-coding" target="_blank" rel="noopener" class="pill-btn pill-btn--white pill-btn--arrow">
+                  <span>Prototype</span>
+                  <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </span>
+              <span class="pill-wrap" data-pill-root>
+                <a href="#vibe-coding" target="_blank" rel="noopener" class="pill-btn pill-btn--white pill-btn--plain">
+                  <span>View Information</span>
+                </a>
+              </span>
             </div>
 
+            <div class="cs-video-meta">
+              <div class="cs-video-meta-item">
+                <small>Role</small>
+                <strong>Lead UX/UI Designer</strong>
+              </div>
+              <div class="cs-video-meta-item">
+                <small>Platform</small>
+                <strong>Hospital IPD Web</strong>
+              </div>
+              <div class="cs-video-meta-item">
+                <small>Focus</small>
+                <strong>Clinical Workflow &amp; EMR</strong>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Mobile Drawer / Dropdown -->
-        <div id="mobile-menu-drawer" class="md:hidden hidden bg-white border-b border-[#e5e7eb] px-4 py-4 space-y-2 shadow-lg">
-            <a href="../index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">home</a>
-            <a href="../projects.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-[#111827] text-white">Project</a>
-            <a href="../about.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">About Me</a>
-            <a href="../contact.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#45464c] hover:bg-gray-50 hover:text-black">contact</a>
-        </div>
-    </header>
-
-    <div class="container back-link fade-in">
-        <a href="javascript:history.back()"><i data-lucide="arrow-left"></i> Back to projects</a>
+    <!-- ==================== STICKY SECTION NAVIGATOR ==================== -->
+    <div class="cs-section-nav">
+      <nav class="cs-section-nav-inner" aria-label="Case study sections">
+        <a href="#inspiration" class="cs-jump-pill is-active">01 Mood Gallery</a>
+        <a href="#overview" class="cs-jump-pill">02 Overview</a>
+        <a href="#strategy" class="cs-jump-pill">03 UX Strategy</a>
+        <a href="#design-thinking" class="cs-jump-pill">04 Design Thinking</a>
+        <a href="#design-system" class="cs-jump-pill">05 Design System</a>
+      </nav>
     </div>
 
-    <header class="hero slide-up" style="padding-top: 20px;">
-        <div class="container hero-content">
-            <h1 style="font-weight: 500;">Crafting Digital Experiences That<br><span class="highlight"
-                    style="font-size: 1.5em; display: inline-block; margin-top: 10px; font-weight: 600;">WardSync</span>
-            </h1>
-            <p style="max-width: 800px;">
-                WardSync is an Inpatient Ward Management System designed to support collaboration between doctors,
-                nurses, and pharmacists. It centralizes patient information, treatment plans, medical orders, and
-                nursing records in one platform, helping healthcare teams manage patient care more efficiently and
-                seamlessly.
-            </p>
-            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 32px;">
-                <a href="https://www.figma.com/proto/HxnjIRhxzaaMpLninhPC9B/My-Project?node-id=24-10959&p=f&viewport=1998%2C3830%2C0.12&t=7VLL30LctsijdmId-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=55%3A5716&show-proto-sidebar=1"
-                    target="_blank" class="btn primary-btn"><i data-lucide="play"></i> Protype</a>
-                <a href="https://canva.link/t3xps5eu6vwzb7r" target="_blank" class="btn"
-                    style="border: 1px solid var(--primary); color: var(--primary);"><i data-lucide="file-text"></i> View
-                    Information</a>
-            </div>
+    <!-- ==================== SECTION 02: ASYMMETRIC BENTO GALLERY ==================== -->
+    <section id="inspiration" class="shell cs-section">
+      <div class="cs-section-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>01 // Context &amp; Atmosphere</span>
         </div>
-    </header>
+        <h2 class="cs-section-title" data-line-reveal data-delay="60">
+          <span class="line-clip"><span class="line-inner">Visual Context &amp; Research Gallery</span></span>
+        </h2>
+      </div>
 
-    <main class="container">
-
-        <section class="section grid-2-col slide-up">
-            <div class="image-grid-6 full-width-grid">
-                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=500&q=80"
-                    alt="Hospital Corridor" class="rounded-img">
-                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=500&q=80"
-                    alt="Medical Equipment" class="rounded-img">
-                <img src="https://i.pinimg.com/736x/0c/a7/8e/0ca78ec1a42bfda2b1019b8753d5fe69.jpg" class="rounded-img">
-                <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=500&q=80" alt="Doctor"
-                    class="rounded-img">
-                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&q=80" alt="Surgery"
-                    class="rounded-img">
-                <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=500&q=80" alt="Lab"
-                    class="rounded-img">
-            </div>
-        </section>
-
-        <section class="section grid-2-col slide-up">
-            <div class="card dark-card persona-card">
-                <img src="../Persona Wardsysce/Research.png" alt="Persona" class="rounded-img persona-img"
-                    style="object-fit: cover;">
-            </div>
-            <div class="card dark-card flex-col justify-center">
-                <h3 class="section-title highlight">Overview</h3>
-                <p>
-                    WardSync is a hospital ward management system designed to connect healthcare professionals and
-                    simplify the clinical workflow. The system supports nurses, doctors, and pharmacists in accessing
-                    patient information, managing clinical tasks, reviewing medical orders, and coordinating patient
-                    care. The project focuses on reducing fragmented information and unnecessary workflow steps while
-                    improving information visibility and collaboration across different healthcare roles. Through a
-                    user-centered design approach, WardSync aims to create a more efficient, clear, and safer experience
-                    for healthcare professionals.
-                </p>
-            </div>
-        </section>
-
-        <section class="section grid-2-col slide-up">
-            <div class="card dark-card flex-col">
-                <h3 class="section-title highlight">UX Process</h3>
-                <p>
-                    The project followed a Design Thinking approach to understand users, define key problems, explore
-                    solutions, and validate the design. I conducted research to understand the workflows and challenges
-                    of nurses, doctors, and pharmacists. These insights were translated into personas, empathy maps,
-                    problem statements, and user journey maps. I then explored the information architecture, sitemap,
-                    and user flows before developing wireframes and high-fidelity prototypes. Usability testing and user
-                    feedback were used to identify usability issues and refine the final solution.
-                </p>
-            </div>
-            <div class="card dark-card flex-col">
-                <h3 class="section-title highlight">Solution & Concept</h3>
-                <p>
-                    The concept of WardSync is built around a Unified Clinical Workflow, bringing critical patient
-                    information and related tasks into a more connected experience. Instead of requiring users to
-                    navigate through multiple areas of the system, relevant information is organized around the
-                    patient's care journey. Doctors can review clinical information and create orders, pharmacists can
-                    verify medication and allergy information, while nurses can receive orders, complete care tasks, and
-                    document patient information. The solution focuses on Centralized Information, Simplified Workflow,
-                    Clear Status, and Cross-Team Collaboration.
-                </p>
-            </div>
-        </section>
-
-        <section class="section design-thinking-section" style="margin-top: 48px;">
-            <h3 class="slide-up" style="font-size: 1.5rem; font-weight: 600;">Design thinking</h3>
-            <hr class="slide-up" style="border-color: var(--border-color); margin-top: 16px; margin-bottom: 32px;">
-
-            <!-- Empathize -->
-            <div class="card dark-card mb-16 slide-up">
-                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-                    <i data-lucide="user" class="highlight" style="width: 2.5rem; height: 2.5rem;"></i>
-                    <h3 class="highlight" style="margin-bottom: 0; font-size: 1.5rem;">Empathize</h3>
-                </div>
-                <p style="max-width: 100%;">
-                    To better understand the challenges of healthcare professionals, I started by studying the daily
-                    workflows of nurses, doctors, and pharmacists. Through user research, I explored how each role
-                    accesses patient information, manages clinical tasks, and collaborates with other teams. The
-                    research revealed that each role has different priorities but relies on the same patient information
-                    throughout the care process. Nurses focus on patient care and documentation, doctors on clinical
-                    decisions, and pharmacists on medication safety. I used User Personas to represent their goals,
-                    behaviors, and challenges. Empathy Maps were then created to understand what users say, think, do,
-                    and feel during their workflow. These insights became the foundation for identifying key problems
-                    and opportunities for WardSync.
-                </p>
-                <div class="grid-2-col mt-16" style="margin-top: 32px; align-items: start; gap: 24px;">
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <img src="../Persona Wardsysce/1.jpg" alt="Persona 1" class="rounded-img"
-                            style="width: 100%; height: auto; object-fit: contain;">
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <img src="../Persona Wardsysce/Persona Wardsync.jpg" alt="Empathy map" class="rounded-img"
-                            style="width: 100%; height: auto; object-fit: contain;">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Define -->
-            <div class="card dark-card mb-16 slide-up">
-                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-                    <i data-lucide="compass" class="highlight" style="width: 2.5rem; height: 2.5rem;"></i>
-                    <h3 class="highlight" style="margin-bottom: 0; font-size: 1.5rem;">Define</h3>
-                </div>
-                <p style="max-width: 100%;">
-                    Based on the research findings, I identified several challenges across the clinical workflow,
-                    particularly around information access, task management, and collaboration. Nurses needed to manage
-                    large amounts of patient information while completing tasks and handovers. Doctors needed to quickly
-                    review clinical data from multiple sources before making treatment decisions. Pharmacists needed to
-                    verify medication orders and allergy information before dispensing medication. These challenges
-                    highlighted a common issue: critical information was distributed across different parts of the
-                    workflow. I used Problem Statements to clearly define the challenges faced by each user role. Design
-                    Goals and User Journey Maps were then created to identify opportunities for improving the overall
-                    clinical experience.
-                </p>
-                <div class="mt-16 define-image-grid" style="gap: 16px; margin-top: 32px;">
-                    <img src="../Persona Wardsysce/PS1.png" alt="Define" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 100px;">
-                    <img src="../Persona Wardsysce/PS2.png" alt="Define" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 100px;">
-                    <img src="../Persona Wardsysce/PS3.png" alt="Define" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 100px;">
-                </div>
-                <div class="mt-16" style="margin-top: 24px;">
-                    <img src="../Persona Wardsysce/Design Goal.jpg" alt="Define" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 100px;">
-                </div>
-                <div class="mt-16" style="margin-top: 24px;">
-                    <img src="../Persona Wardsysce/User journeymap.png" alt="Journey" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 300px;">
-                </div>
-            </div>
-
-            <!-- Ideate -->
-            <div class="card dark-card mb-16 slide-up">
-                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-                    <i data-lucide="lightbulb" class="highlight" style="width: 2.5rem; height: 2.5rem;"></i>
-                    <h3 class="highlight" style="margin-bottom: 0; font-size: 1.5rem;">Ideate</h3>
-                </div>
-                <p style="max-width: 100%;">
-                    After defining the key problems, I explored different ways to simplify the clinical workflow and
-                    improve collaboration between healthcare professionals. I focused on creating a more connected
-                    experience where users could access relevant patient information without unnecessary navigation.
-                    User Flows were created to map the key actions and interactions for each role, from accessing
-                    patient information to completing clinical tasks. I also developed a Sitemap to organize the
-                    system's information architecture and ensure that features were grouped logically. The structure was
-                    designed around real user tasks rather than simply organizing features by system functions. This
-                    helped establish a clear foundation for the interface and ensured that the proposed solution could
-                    support different clinical workflows.
-                </p>
-                <div class="mt-16 grid-2-col" style="margin-top: 32px;">
-                    <img src="../Persona Wardsysce/User Flow.png" alt="Flow" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 400px;">
-                    <img src="../Persona Wardsysce/Sitem map.png" alt="Sitemap" class="rounded-img"
-                        style="width: 100%; background: #2A2A2A; min-height: 400px;">
-                </div>
-            </div>
-
-            <!-- Prototype -->
-            <div class="card dark-card mb-16 slide-up">
-                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-                    <i data-lucide="monitor" class="highlight" style="width: 2.5rem; height: 2.5rem;"></i>
-                    <h3 class="highlight" style="margin-bottom: 0; font-size: 1.5rem;">Prototype</h3>
-                </div>
-                <p style="max-width: 100%;">
-                    I translated the proposed workflows and information architecture into interface concepts through an
-                    iterative prototyping process. I started with Low-Fidelity Wireframes to explore layout, content
-                    hierarchy, navigation, and task flows without focusing heavily on visual details. After reviewing
-                    the structure, I developed High-Fidelity Designs that incorporated the visual design system,
-                    components, information hierarchy, and interaction patterns. Key screens were designed around the
-                    most important tasks for nurses, doctors, and pharmacists. The prototype connected these screens
-                    into realistic workflows to simulate how users would interact with WardSync in their daily work.
-                    This allowed the design to be evaluated and refined before moving toward the final solution.
-                </p>
-                <div class="mt-16 flex-col gap-16" style="margin-top: 32px;">
-                    <img src="../Persona Wardsysce/Lo-fi.png" alt="Prototype Screen 1" class="rounded-img"
-                        style="width: 100%; max-height: 600px; object-fit: contain;">
-                    <img src="../Persona Wardsysce/Hi-fi.png" alt="Prototype Screen 2" class="rounded-img"
-                        style="width: 100%; max-height: 600px; object-fit: contain;">
-                </div>
-            </div>
-
-            <!-- Test -->
-            <div class="grid-2-col mb-16 slide-up">
-                <div class="card dark-card">
-                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-                        <i data-lucide="check-square" class="highlight" style="width: 2.5rem; height: 2.5rem;"></i>
-                        <h3 class="highlight" style="margin-bottom: 0; font-size: 1.5rem;">Test</h3>
-                    </div>
-                    <p>
-                        The prototype was evaluated through usability testing to understand how effectively users could
-                        complete their key tasks. Testing focused on common clinical scenarios such as reviewing patient
-                        information, checking clinical results, managing medication orders, and completing nursing
-                        tasks. Users were asked to perform tasks using the prototype while their interactions,
-                        difficulties, and feedback were observed. The testing helped identify areas where information
-                        was difficult to find, actions were unclear, or workflows required unnecessary steps. I used
-                        these findings to prioritize usability issues based on their impact on the user's workflow. The
-                        design was then iterated based on the feedback to improve clarity, efficiency, and overall
-                        usability.
-                    </p>
-                </div>
-                <div class="card dark-card">
-                    <h3 class="highlight" style="margin-bottom: 24px;">Testing Result & Feedback</h3>
-                    <ul
-                        style="list-style-type: none; padding-left: 0; display: flex; flex-direction: column; gap: 16px;">
-                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-muted);"><i data-lucide="check" class="highlight" style="width: 1.2rem; height: 1.2rem;"></i>Improved Information
-                            Discoverability — Users were able to locate key patient information more easily through a
-                            centralized patient overview.</li>
-                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-muted);"><i data-lucide="check" class="highlight" style="width: 1.2rem; height: 1.2rem;"></i>Clearer Clinical
-                            Workflow — The redesigned workflow helped users understand what actions needed to be
-                            completed at each stage.</li>
-                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-muted);"><i data-lucide="check" class="highlight" style="width: 1.2rem; height: 1.2rem;"></i>Better Information
-                            Hierarchy — Important information such as Vital Signs, Lab Results, Medication Orders, and
-                            Allergy History became easier to identify.</li>
-                        <li style="display: flex; align-items: center; gap: 12px; color: var(--text-muted);"><i data-lucide="check" class="highlight" style="width: 1.2rem; height: 1.2rem;"></i>More Visible Primary
-                            Actions — Key actions such as reviewing orders, confirming medication, and updating patient
-                            information were easier to discover.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="section slide-up" style="margin-top: 48px;">
-            <h3 style="font-size: 1.5rem; font-weight: 600;">Design System</h3>
-            <hr style="border-color: var(--border-color); margin-top: 16px; margin-bottom: 32px;">
-
-            <div class="grid-3-col">
-                <div class="card dark-card flex-col justify-center">
-                    <h3 class="section-title highlight" style="font-size: 1.3rem;">Design System</h3>
-                    <p style="margin-top: 8px;">The WardSync Design System was created to maintain consistency,
-                        scalability, and usability across the application. It includes foundational elements such as
-                        color, typography, spacing, icons, and grid systems, as well as reusable UI components for
-                        common clinical workflows. Components such as buttons, input fields, cards, tables, navigation,
-                        status indicators, alerts, and patient information modules were designed with different states
-                        and use cases in mind. The system helps maintain a consistent visual language across different
-                        user roles while allowing the interface to scale as new features and workflows are introduced.
-                    </p>
-                </div>
-                <div class="card dark-card center-text flex-col justify-center align-center">
-                    <h3 class="section-title highlight" style="font-size: 1.3rem;">Typography</h3>
-                    <p class="small-text" style="margin-top: 8px;">Font: Roboto</p>
-                    <div class="typo-sample" style="justify-content: center; margin-top: 16px;">
-                        <span>H1</span>
-                        <span>H2</span>
-                        <span>H3</span>
-                    </div>
-                </div>
-                <div class="card dark-card center-text flex-col justify-center align-center">
-                    <h3 class="section-title highlight" style="font-size: 1.3rem;">Icon</h3>
-                    <p class="small-text" style="margin-top: 8px;">style icon: Outline</p>
-                    <div class="icon-sample" style="justify-content: center; margin-top: 16px;">
-                        <i data-lucide="search"></i>
-                        <i data-lucide="bell"></i>
-                        <i data-lucide="settings"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section grid-3-col-uneven slide-up mt-16" style="margin-bottom: 80px;">
-            <div class="flex-col gap-16">
-                <div class="card dark-card flex-col">
-                    <h3 class="section-title highlight" style="font-size: 1.3rem;">Mood and tone</h3>
-                    <p class="small-text" style="margin-top: 8px;">
-                        The visual direction of WardSync focuses on creating an interface that feels professional,
-                        trustworthy, calm, and easy to understand. Since the system is used in a healthcare environment
-                        where users work under time pressure, the design avoids unnecessary visual complexity and
-                        emphasizes clarity and information hierarchy. A clean layout, balanced spacing, subtle visual
-                        elements, and clear status indicators help users quickly identify important information and
-                        actions.
-                    </p>
-                </div>
-                <div class="mood-images grid-2-col-inner">
-                    <img src="../Persona Wardsysce/MT1.png" alt="Mood 1" class="rounded-img">
-                    <img src="../assets/MAT (2).jpg" alt="Mood 2" class="rounded-img">
-                </div>
-            </div>
-            <div class="card dark-card mockup-card flex-col justify-center align-center">
-                <img src="../Persona Wardsysce/Mockup  v2.jfif" alt="Application Mockups" class="mockup-img">
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer slide-up">
-        <div class="container footer-content">
-            <div class="footer-left">
-                <h2>Contact <span class="highlight">me</span></h2>
-                <p class="small-text" style="margin-top: 8px;">Lets create an experience people will remember.</p>
-            </div>
-            <div class="footer-right small-text">
-                <p>Phone: 090-328-3039</p>
-                <p>Email: kantaphonchapchainai@gmail.com</p>
-                <p>Bangkok, Thailand</p>
-            </div>
+      <div class="cs-bento-6">
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="0">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=500&q=80" alt="Hospital Corridor" />
+          <span class="cs-bento-badge">01 • Hospital Corridor</span>
         </div>
-        <div class="copyright">
-            <p>Copyright 2026 UX/UI Designer. Crafted with precision.</p>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="60">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=500&q=80" alt="Medical Equipment" />
+          <span class="cs-bento-badge">02 • Medical Equipment</span>
         </div>
-    </footer>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="120">
+          <img src="https://i.pinimg.com/736x/0c/a7/8e/0ca78ec1a42bfda2b1019b8753d5fe69.jpg" alt="WardSync Context" />
+          <span class="cs-bento-badge">03 • WardSync Context</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="180">
+          <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=500&q=80" alt="Doctor" />
+          <span class="cs-bento-badge">04 • Doctor</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="240">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&q=80" alt="Surgery" />
+          <span class="cs-bento-badge">05 • Surgery</span>
+        </div>
+        <div class="cs-bento-tile" data-zoomable data-spring-reveal data-y="20" data-delay="300">
+          <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=500&q=80" alt="Lab" />
+          <span class="cs-bento-badge">06 • Lab</span>
+        </div>
 
-    <script src="script.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: OVERVIEW & RESEARCH ==================== -->
+    <section id="overview" class="shell cs-section">
+      <div class="cs-overview-grid">
+        <div class="cs-frame-dark" data-spring-reveal data-y="24" data-delay="40">
+          <div class="cs-frame-img-wrap" data-zoomable style="aspect-ratio: 4 / 3;">
+            <img src="../Persona Wardsysce/Research.png" alt="WardSync Research &amp; Preview" />
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0.5rem 0.25rem; font-size: 0.75rem; color: rgba(255,255,255,0.6);">
+            <span>Research &amp; Discovery Artifacts</span>
+            <span style="color: var(--accent-from);">Click image to zoom ↗</span>
+          </div>
+        </div>
+
+        <div class="cs-surface-card" data-spring-reveal data-y="24" data-delay="120">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow-dot"></span>
+            <span>02 // Project Overview</span>
+          </div>
+          <h2 class="cs-section-title">Overview</h2>
+          <p class="cs-prose">WardSync is a hospital ward management system designed to connect healthcare professionals and simplify the clinical workflow. The system supports nurses, doctors, and pharmacists in accessing patient information, managing clinical tasks, reviewing medical orders, and coordinating patient care. The project focuses on reducing fragmented information and unnecessary workflow steps while improving information visibility and collaboration across different healthcare roles. Through a user-centered design approach, WardSync aims to create a more efficient, clear, and safer experience for healthcare professionals.</p>
+          <div class="cs-meta-pills">
+            <div><small>Role</small><strong>Lead UX/UI Design</strong></div>
+            <div><small>Platform</small><strong>Hospital IPD Web</strong></div>
+            <div><small>Year</small><strong>2025</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: UX PROCESS & SOLUTION ==================== -->
+    <section id="strategy" class="shell cs-section">
+      <div class="cs-2col">
+        <article class="cs-surface-card" data-spring-reveal data-y="24" data-delay="0">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow-dot"></span>
+            <span>03A // Methodology</span>
+          </div>
+          <h3 class="cs-section-title" style="font-size: 1.75rem;">UX Process</h3>
+          <p class="cs-prose">The project followed a Design Thinking approach to understand users, define key problems, explore solutions, and validate the design. I conducted research to understand the workflows and challenges of nurses, doctors, and pharmacists. These insights were translated into personas, empathy maps, problem statements, and user journey maps. I then explored the information architecture, sitemap, and user flows before developing wireframes and high-fidelity prototypes. Usability testing and user feedback were used to identify usability issues and refine the final solution.</p>
+        </article>
+
+        <article class="cs-frame-dark" style="padding: 2.25rem;" data-spring-reveal data-y="24" data-delay="100">
+          <div class="eyebrow eyebrow--light" style="margin-bottom: 1rem;">
+            <span class="eyebrow-dot"></span>
+            <span>03B // Architecture</span>
+          </div>
+          <h3 class="cs-section-title" style="font-size: 1.75rem; color: #ffffff; margin-bottom: 1rem;">Solution &amp; Concept</h3>
+          <p class="cs-prose">The concept of WardSync is built around a Unified Clinical Workflow, bringing critical patient information and related tasks into a more connected experience. Instead of requiring users to navigate through multiple areas of the system, relevant information is organized around the patient's care journey. Doctors can review clinical information and create orders, pharmacists can verify medication and allergy information, while nurses can receive orders, complete care tasks, and document patient information. The solution focuses on Centralized Information, Simplified Workflow, Clear Status, and Cross-Team Collaboration.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: DESIGN THINKING PLAYBOOK ==================== -->
+    <section id="design-thinking" class="shell cs-section">
+      <div class="cs-section-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>04 // Design Thinking Process</span>
+        </div>
+        <h2 class="cs-section-title" data-line-reveal data-delay="60">
+          <span class="line-clip"><span class="line-inner">From Discovery to Validation</span></span>
+        </h2>
+      </div>
+
+      <div class="dt-stack">
+
+        <!-- 01 Empathize -->
+        <article class="dt-card dt-card--surface" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <h3 class="dt-title">Empathize</h3>
+            </div>
+            <span class="dt-step-tag">Phase 01</span>
+          </div>
+          <p class="cs-prose">To better understand the challenges of healthcare professionals, I started by studying the daily workflows of nurses, doctors, and pharmacists. Through user research, I explored how each role accesses patient information, manages clinical tasks, and collaborates with other teams. The research revealed that each role has different priorities but relies on the same patient information throughout the care process. Nurses focus on patient care and documentation, doctors on clinical decisions, and pharmacists on medication safety. I used User Personas to represent their goals, behaviors, and challenges. Empathy Maps were then created to understand what users say, think, do, and feel during their workflow. These insights became the foundation for identifying key problems and opportunities for WardSync.</p>
+          <div class="dt-polaroid-pair">
+            <div class="dt-polaroid" data-zoomable>
+              <img src="../Persona Wardsysce/1.jpg" alt="WardSync User Persona" />
+              <div class="dt-polaroid-cap"><span>01 / User Persona Profile</span><span>Zoom ↗</span></div>
+            </div>
+            <div class="dt-polaroid" data-zoomable>
+              <img src="../Persona Wardsysce/Persona Wardsync.jpg" alt="WardSync Empathy Map" />
+              <div class="dt-polaroid-cap"><span>02 / Empathy Mapping</span><span>Zoom ↗</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 Define -->
+        <article class="dt-card dt-card--dark" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </div>
+              <h3 class="dt-title">Define</h3>
+            </div>
+            <span class="dt-step-tag">Phase 02</span>
+          </div>
+          <p class="cs-prose" style="color: rgba(255,255,255,0.75);">Based on the research findings, I identified several challenges across the clinical workflow, particularly around information access, task management, and collaboration. Nurses needed to manage large amounts of patient information while completing tasks and handovers. Doctors needed to quickly review clinical data from multiple sources before making treatment decisions. Pharmacists needed to verify medication orders and allergy information before dispensing medication. These challenges highlighted a common issue: critical information was distributed across different parts of the workflow. I used Problem Statements to clearly define the challenges faced by each user role. Design Goals and User Journey Maps were then created to identify opportunities for improving the overall clinical experience.</p>
+          <div class="dt-define-grid">
+            <div class="dt-define-tile" data-zoomable><img src="../Persona Wardsysce/PS1.png" alt="Problem Statement 1" /></div>
+            <div class="dt-define-tile" data-zoomable><img src="../Persona Wardsysce/PS2.png" alt="Problem Statement 2" /></div>
+            <div class="dt-define-tile" data-zoomable><img src="../Persona Wardsysce/PS3.png" alt="Problem Statement 3" /></div>
+          </div>
+          <div class="dt-wide-frame" data-zoomable><img src="../Persona Wardsysce/Design Goal.jpg" alt="Design Goals" /></div>
+          <div class="dt-wide-frame" data-zoomable><img src="../Persona Wardsysce/User journeymap.png" alt="User Journey Map" /></div>
+        </article>
+
+        <!-- 03 Ideate -->
+        <article class="dt-card" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+              </div>
+              <h3 class="dt-title">Ideate</h3>
+            </div>
+            <span class="dt-step-tag">Phase 03</span>
+          </div>
+          <p class="cs-prose">After defining the key problems, I explored different ways to simplify the clinical workflow and improve collaboration between healthcare professionals. I focused on creating a more connected experience where users could access relevant patient information without unnecessary navigation. User Flows were created to map the key actions and interactions for each role, from accessing patient information to completing clinical tasks. I also developed a Sitemap to organize the system's information architecture and ensure that features were grouped logically. The structure was designed around real user tasks rather than simply organizing features by system functions. This helped establish a clear foundation for the interface and ensured that the proposed solution could support different clinical workflows.</p>
+          <div class="dt-dark-tray">
+            <div class="dt-tray-item" data-zoomable>
+              <img src="../Persona Wardsysce/User Flow.png" alt="User Flow Diagram" />
+              <div class="dt-tray-label">01 / User Flow Architecture</div>
+            </div>
+            <div class="dt-tray-item" data-zoomable>
+              <img src="../Persona Wardsysce/Sitem map.png" alt="Information Sitemap" />
+              <div class="dt-tray-label">02 / Information Sitemap</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 Prototype -->
+        <article class="dt-card dt-card--surface" data-spring-reveal data-y="24">
+          <div class="dt-head">
+            <div class="dt-head-left">
+              <div class="dt-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+              </div>
+              <h3 class="dt-title">Prototype</h3>
+            </div>
+            <span class="dt-step-tag">Phase 04</span>
+          </div>
+          <p class="cs-prose">I translated the proposed workflows and information architecture into interface concepts through an iterative prototyping process. I started with Low-Fidelity Wireframes to explore layout, content hierarchy, navigation, and task flows without focusing heavily on visual details. After reviewing the structure, I developed High-Fidelity Designs that incorporated the visual design system, components, information hierarchy, and interaction patterns. Key screens were designed around the most important tasks for nurses, doctors, and pharmacists. The prototype connected these screens into realistic workflows to simulate how users would interact with WardSync in their daily work. This allowed the design to be evaluated and refined before moving toward the final solution.</p>
+          <div data-proto-switcher>
+            <div class="proto-bar">
+              <div class="proto-tabs" role="tablist">
+                <button type="button" class="proto-tab is-active" data-mode="lofi">01 Low-Fidelity Wireframe</button>
+                <button type="button" class="proto-tab" data-mode="hifi">02 High-Fidelity UI</button>
+                <button type="button" class="proto-tab" data-mode="split">Compare Side-by-Side</button>
+              </div>
+              <span style="font-size: 0.75rem; color: var(--muted);">คลิกที่ภาพเพื่อขยายเต็มจอ</span>
+            </div>
+            <div class="proto-stage">
+              <div class="proto-stage-grid">
+                <div class="proto-frame" data-frame="lofi" data-zoomable>
+                  <img src="../Persona Wardsysce/Lo-fi.png" alt="WardSync Low-Fidelity Wireframe" />
+                </div>
+                <div class="proto-frame is-hidden" data-frame="hifi" data-zoomable>
+                  <img src="../Persona Wardsysce/Hi-fi.png" alt="WardSync High-Fidelity Prototype" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 Test -->
+        <div class="cs-2col" data-spring-reveal data-y="24">
+          <article class="dt-card dt-card--surface">
+            <div class="dt-head">
+              <div class="dt-head-left">
+                <div class="dt-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3 class="dt-title">Test</h3>
+              </div>
+              <span class="dt-step-tag">Phase 05</span>
+            </div>
+            <p class="cs-prose">The prototype was evaluated through usability testing to understand how effectively users could complete their key tasks. Testing focused on common clinical scenarios such as reviewing patient information, checking clinical results, managing medication orders, and completing nursing tasks. Users were asked to perform tasks using the prototype while their interactions, difficulties, and feedback were observed. The testing helped identify areas where information was difficult to find, actions were unclear, or workflows required unnecessary steps. I used these findings to prioritize usability issues based on their impact on the user's workflow. The design was then iterated based on the feedback to improve clarity, efficiency, and overall usability.</p>
+          </article>
+
+          <article class="dt-card dt-card--dark">
+            <div class="eyebrow eyebrow--light" style="margin-bottom: 0.75rem;">
+              <span class="eyebrow-dot"></span>
+              <span>Validation Outcomes</span>
+            </div>
+            <h3 class="dt-title">Testing Result &amp; Feedback</h3>
+            <ul class="test-list">
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Improved Information Discoverability — Users were able to locate key patient information more easily through a centralized patient overview.</span>
+              </li>
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Clearer Clinical Workflow — The redesigned workflow helped users understand what actions needed to be completed at each stage.</span>
+              </li>
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Better Information Hierarchy — Important information such as Vital Signs, Lab Results, Medication Orders, and Allergy History became easier to identify.</span>
+              </li>
+              <li class="test-item">
+                <span class="test-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>More Visible Primary Actions — Key actions such as reviewing orders, confirming medication, and updating patient information were easier to discover.</span>
+              </li>
+
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: DESIGN SYSTEM & VISUALS ==================== -->
+    <section id="design-system" class="shell cs-section">
+      <div class="cs-section-head">
+        <div class="eyebrow eyebrow--dark" data-spring-reveal data-y="10">
+          <span class="eyebrow-dot"></span>
+          <span>05 // System &amp; Visual Language</span>
+        </div>
+        <h2 class="cs-section-title" data-line-reveal data-delay="60">
+          <span class="line-clip"><span class="line-inner">Design System &amp; Visual Mockup</span></span>
+        </h2>
+      </div>
+
+      <div class="ds-3col">
+        <div class="cs-surface-card" data-spring-reveal data-y="20" data-delay="0">
+          <h3 class="cs-section-title" style="font-size: 1.4rem;">Design System</h3>
+          <p class="cs-prose">The WardSync Design System was created to maintain consistency, scalability, and usability across the application. It includes foundational elements such as color, typography, spacing, icons, and grid systems, as well as reusable UI components for common clinical workflows. Components such as buttons, input fields, cards, tables, navigation, status indicators, alerts, and patient information modules were designed with different states and use cases in mind. The system helps maintain a consistent visual language across different user roles while allowing the interface to scale as new features and workflows are introduced.</p>
+        </div>
+
+        <div class="cs-frame-dark" style="padding: 2rem; text-align: center; justify-content: center;" data-spring-reveal data-y="20" data-delay="80">
+          <h3 class="cs-section-title" style="font-size: 1.35rem; color: #ffffff;">Typography</h3>
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.4rem;">Font: Roboto</p>
+          <div class="typo-specimen">
+            <span>H1</span>
+            <span>H2</span>
+            <span>H3</span>
+          </div>
+        </div>
+
+        <div class="cs-surface-card" style="text-align: center;" data-spring-reveal data-y="20" data-delay="160">
+          <h3 class="cs-section-title" style="font-size: 1.35rem;">Iconography</h3>
+          <p style="font-size: 0.85rem; color: var(--muted);">Style: Outline (Lucide)</p>
+          <div class="icon-specimen">
+            <span class="icon-specimen-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <span class="icon-specimen-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <span class="icon-specimen-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mood-mockup-grid">
+        <div class="mood-left-col" data-spring-reveal data-y="24">
+          <div class="cs-surface-card" style="padding: 2rem;">
+            <h3 class="cs-section-title" style="font-size: 1.4rem;">Mood and tone</h3>
+            <p class="cs-prose">The visual direction of WardSync focuses on creating an interface that feels professional, trustworthy, calm, and easy to understand. Since the system is used in a healthcare environment where users work under time pressure, the design avoids unnecessary visual complexity and emphasizes clarity and information hierarchy. A clean layout, balanced spacing, subtle visual elements, and clear status indicators help users quickly identify important information and actions.</p>
+          </div>
+          <div class="mood-overlap-pair">
+            <div class="mood-card-img" data-zoomable><img src="../Persona Wardsysce/MT1.png" alt="WardSync Moodboard 1" /></div>
+            <div class="mood-card-img" data-zoomable><img src="../assets/MAT (2).jpg" alt="WardSync Moodboard 2" /></div>
+          </div>
+        </div>
+
+        <div class="mockup-spotlight" data-zoomable data-spring-reveal data-y="24" data-delay="120">
+          <span class="mockup-tag">Final Product Mockup • Click to expand ↗</span>
+          <img src="../Persona Wardsysce/Mockup  v2.jfif" alt="WardSync Application Mockups" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 07: NEXT CASE STUDY ==================== -->
+    <section class="shell next-cs-section">
+      <a href="SafePulse.html" class="next-cs-card" data-spring-reveal data-y="20">
+        <div>
+          <div class="eyebrow eyebrow--dark" style="margin-bottom: 0.4rem;">
+            <span class="eyebrow-dot"></span>
+            <span>Next Case Study</span>
+          </div>
+          <div class="next-cs-title">SafePulse — Emergency Incident Platform</div>
+        </div>
+        <span class="next-cs-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-cta-row">
+        <h2 class="footer-cta-title" data-line-reveal data-line-stagger="100">
+          <span class="line-clip"><span class="line-inner">มีโปรเจกต์ที่อยากพัฒนา</span></span>
+          <span class="line-clip"><span class="line-inner">ร่วมกันไหม?</span></span>
+        </h2>
+
+        <span class="pill-wrap" data-pill-root>
+          <button type="button" class="pill-btn pill-btn--light pill-btn--arrow" data-open-request>
+            <span>เริ่มต้นพูดคุยงาน</span>
+            <span class="pill-badge" data-arrow-dir="up-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </span>
+          </button>
+        </span>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">
+            <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+            <span>RailGun</span>
+          </div>
+          <p class="footer-tagline">Kantaphon Chapchainai — UX/UI Designer &amp; Frontend Enthusiast ผู้เชี่ยวชาญด้านระบบโรงพยาบาล EMR และ Enterprise Digital Architecture</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-list">
+            <li><a href="../index.html" class="anim-link" data-hover-link><span>home</span></a></li>
+            <li><a href="../projects.html" class="anim-link" data-hover-link><span>Project</span></a></li>
+            <li><a href="../about.html" class="anim-link" data-hover-link><span>About Me</span></a></li>
+            <li><a href="../contact.html" class="anim-link" data-hover-link><span>contact</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Sections</div>
+          <ul class="footer-col-list">
+            <li><a href="#overview" class="anim-link" data-hover-link><span>Overview</span></a></li>
+            <li><a href="#strategy" class="anim-link" data-hover-link><span>UX Strategy</span></a></li>
+            <li><a href="#design-thinking" class="anim-link" data-hover-link><span>Design Thinking</span></a></li>
+            <li><a href="#design-system" class="anim-link" data-hover-link><span>Design System</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-col-list">
+            <li><a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>LinkedIn</span></a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>GitHub</span></a></li>
+            <li><a href="mailto:kantaphonchapchainai@gmail.com" class="anim-link" data-hover-link><span>Email</span></a></li>
+            <li><a href="tel:0903283039" class="anim-link" data-hover-link><span>090-328-3039</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© 2026 Kantaphon (RailGun). All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="../projects.html" class="anim-link" data-hover-link data-link-small><span>All Projects</span></a>
+          <a href="../contact.html" class="anim-link" data-hover-link data-link-small><span>Contact</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">RAILGUN</div>
+  </footer>
+
+  <!-- ==================== IMAGE LIGHTBOX ==================== -->
+  <div id="cs-lightbox" class="cs-lightbox" role="dialog" aria-modal="true" aria-label="Image Zoom Viewer" aria-hidden="true">
+    <button type="button" id="cs-lb-close" class="cs-lb-close" aria-label="Close zoom viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <img id="cs-lb-img" alt="" class="cs-lb-img" />
+    <div class="cs-lb-bar">
+      <button type="button" id="cs-lb-prev" class="cs-lb-nav" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <span id="cs-lb-caption">Visual Artifact</span>
+      <button type="button" id="cs-lb-next" class="cs-lb-nav" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== NAV OVERLAY & REQUEST MODAL ==================== -->
+  <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div class="shell nav-overlay-top">
+      <div class="nav-overlay-brand">
+        <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        <span>RailGun</span>
+      </div>
+      <button type="button" id="close-menu-btn" class="nav-overlay-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Close</span>
+      </button>
+    </div>
+    <nav class="shell nav-overlay-body" aria-label="Fullscreen navigation">
+      <ul class="nav-overlay-list">
+        <li><a href="../index.html" class="nav-overlay-item" style="transition-delay: 80ms;"><span class="nav-overlay-idx">01</span><span class="nav-overlay-label">home</span></a></li>
+        <li><a href="../projects.html" class="nav-overlay-item" style="transition-delay: 125ms;"><span class="nav-overlay-idx">02</span><span class="nav-overlay-label">Project</span></a></li>
+        <li><a href="../about.html" class="nav-overlay-item" style="transition-delay: 170ms;"><span class="nav-overlay-idx">03</span><span class="nav-overlay-label">About Me</span></a></li>
+        <li><a href="../contact.html" class="nav-overlay-item" style="transition-delay: 215ms;"><span class="nav-overlay-idx">04</span><span class="nav-overlay-label">contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="shell nav-overlay-foot">
+      <span>Local time — <span data-live-time>9:41am</span></span>
+      <button type="button" id="menu-start-project" class="nav-overlay-cta"><span>Start a project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modal-form-view">
+        <div class="modal-head">
+          <div class="modal-eyebrow"><span class="modal-eyebrow-dot"></span><span>Start a project</span></div>
+          <h2 id="modal-heading" class="modal-title">Tell us what you're building.</h2>
+        </div>
+        <form id="request-form" class="modal-form">
+          <div><label for="req-name" class="modal-field-label">Name</label><input id="req-name" type="text" required placeholder="Your name" class="modal-input" /></div>
+          <div><label for="req-email" class="modal-field-label">Email</label><input id="req-email" type="email" required placeholder="you@company.com" class="modal-input" /></div>
+          <div><label for="req-project" class="modal-field-label">Project</label><textarea id="req-project" rows="4" required placeholder="A few words about your project, timeline, and goals." class="modal-input modal-textarea"></textarea></div>
+          <div class="modal-foot">
+            <span class="modal-note">We reply within one business day.</span>
+            <span class="pill-wrap" data-pill-root>
+              <button type="submit" id="req-submit-btn" class="pill-btn pill-btn--dark pill-btn--arrow">
+                <span id="req-submit-label">Send request</span>
+                <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
+      <div id="modal-success-view" class="modal-success">
+        <div class="modal-success-badge"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg></div>
+        <h2 class="modal-success-title">Request received</h2>
+        <p class="modal-success-text">Thanks for reaching out — we'll get back to you within one business day.</p>
+        <span class="pill-wrap" data-pill-root><button type="button" id="modal-done-btn" class="pill-btn pill-btn--dark pill-btn--plain"><span>Close</span></button></span>
+      </div>
+    </div>
+  </div>
+  <script defer src="script.js"></script>
+  <script defer src="../lang-switcher.js"></script>
 </body>
-
 </html>
