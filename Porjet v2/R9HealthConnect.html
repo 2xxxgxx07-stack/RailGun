@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>R9 Health Connect Case Study | Portfolio</title>
+  <link rel="icon" type="image/png" href="../assets/railgun-mark.png" />
   <meta name="theme-color" content="#003B73" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -17,9 +18,7 @@
     <div class="shell header-inner">
       <a href="../index.html" class="brand-btn">
         <span class="brand-inner" data-hover-scale="1.04">
-          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-            <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
-          </svg>
+          <img src="../assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
           <span>RailGun</span>
           <span class="brand-sub">/ Kantaphon</span>
         </span>
@@ -62,38 +61,45 @@
   </header>
 
   <main id="main">
-    <!-- ================= 01. EDITORIAL HERO SHOWCASE ================= -->
-    <section class="cs-hero" id="hero">
-      <div class="cs-hero-watermark" aria-hidden="true">R9 HEALTH</div>
+    <!-- ================= 01. VIDEO HERO SHOWCASE ================= -->
+    <section class="cs-hero cs-hero--video" id="hero">
+      <video autoplay loop muted playsinline class="cs-video-bg">
+        <source src="../assets/Video/R9HealthConnect.mp4" type="video/mp4" />
+      </video>
+      <div class="cs-video-overlay" aria-hidden="true"></div>
+
       <div class="shell cs-hero-inner">
         <div class="cs-back-row">
           <a href="../projects.html" class="cs-back-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             <span>Back to projects</span>
           </a>
-          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>Case Study • Regional Health Orchestration (89 Hospitals)</span></span>
         </div>
 
-        <h1 class="cs-title" data-line-reveal data-delay="100">
-          <span class="cs-title-sub">Regional Queue &amp; Cross-Hospital Health Data Portal</span>
-          <span class="line-clip"><span class="line-inner">R9 Health Connect</span></span>
-        </h1>
+        <div class="cs-video-stage" data-spring-reveal data-y="16" data-delay="60">
+          <div class="cs-video-content">
+            <h1 class="cs-title" data-line-reveal data-delay="100" style="color: #ffffff;">
+              <span class="cs-title-sub">Regional Queue &amp; Cross-Hospital Health Data Portal</span>
+              <span class="line-clip"><span class="line-inner">R9 Health Connect</span></span>
+            </h1>
 
-        <p class="cs-lead" data-spring-reveal data-delay="180" data-y="14">พอร์ทัลกลางระดับเขตสุขภาพที่ 9 (Regional Orchestration Portal) เชื่อมโยงข้อมูลสุขภาพและบริหารจัดการคิว/SLA ข้ามเครือข่ายโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด (นครราชสีมา 33 • บุรีรัมย์ 23 • สุรินทร์ 17 • ชัยภูมิ 16) ภายใต้มาตรฐาน PDPA, HL7 FHIR / LOINC และ HA / ISO 15189</p>
+            <p class="cs-lead" style="color: rgba(255,255,255,0.85);">พอร์ทัลกลางระดับเขตสุขภาพที่ 9 (Regional Orchestration Portal) เชื่อมโยงข้อมูลสุขภาพและบริหารจัดการคิว/SLA ข้ามเครือข่ายโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด (นครราชสีมา 33 • บุรีรัมย์ 23 • สุรินทร์ 17 • ชัยภูมิ 16) ภายใต้มาตรฐาน PDPA, HL7 FHIR / LOINC และ HA / ISO 15189</p>
 
-        <div class="cs-actions" data-spring-reveal data-delay="260" data-y="14">
-          <span class="pill-wrap" data-pill-root>
-            <a href="#design-system" class="pill-btn pill-btn--dark pill-btn--arrow">
-              <span>UX/UI &amp; Design System</span>
-              <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-            </a>
-          </span>
-          <span class="pill-wrap" data-pill-root>
-            <a href="#design-thinking" class="pill-btn pill-btn--outline pill-btn--arrow">
-              <span>Architecture &amp; Core Pages</span>
-              <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-            </a>
-          </span>
+            <div class="cs-actions">
+              <span class="pill-wrap" data-pill-root>
+                <a href="https://www.figma.com/design/hqSyyoWoseyBC1K3a6ieXR/R9?node-id=0-1&t=VfA5xpTRa4f8knvs-1" target="_blank" rel="noopener" class="pill-btn pill-btn--white pill-btn--arrow">
+                  <span>View Figma</span>
+                  <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </span>
+              <span class="pill-wrap" data-pill-root>
+                <a href="https://projectcoba4topprovider-blip.github.io/R9/#/dashboard" target="_blank" rel="noopener" class="pill-btn pill-btn--glass pill-btn--arrow">
+                  <span>Prototype</span>
+                  <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -106,6 +112,7 @@
         <a href="#strategy" class="cs-jump-pill">03 UX Strategy</a>
         <a href="#design-thinking" class="cs-jump-pill">04 Architecture &amp; Pages</a>
         <a href="#design-system" class="cs-jump-pill">05 Design System</a>
+        <a href="#impact-kpi" class="cs-jump-pill">06 Impact &amp; KPI</a>
       </nav>
     </div>
 
@@ -386,6 +393,85 @@
         </div>
       </div>
     </section>
+    <!-- ==================== SECTION 06: IMPACT & KPI COMPARISON ==================== -->
+    <section class="cs-section" id="impact-kpi">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>06 • Impact &amp; KPI</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">Before &amp; After Impact</span></span></h2>
+          <p class="kpi-section-sub" data-spring-reveal data-y="12" data-delay="60">เปรียบเทียบการติดตามคิว SLA และผล Lab ข้ามโรงพยาบาลรัฐ 89 แห่งในเขตสุขภาพที่ 9</p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card" data-spring-reveal data-y="20" data-delay="0">
+            <div class="kpi-card-top">
+              <div class="kpi-label">ความเร็วตรวจสถานะ SLA ข้าม 4 จังหวัด</div>
+              <span class="kpi-delta-pill">-59%</span>
+            </div>
+            <div class="kpi-big-num">14.3 นาที</div>
+            <div class="kpi-compare-bars">
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>Before</span><span>35 นาที</span></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--before" style="width: 100%;"></div></div>
+              </div>
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>After (R9HealthConnect)</span><strong>14.3 นาที</strong></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--after" style="width: 41%;"></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="kpi-card" data-spring-reveal data-y="20" data-delay="90">
+            <div class="kpi-card-top">
+              <div class="kpi-label">อัตราผ่านเกณฑ์ SLA บริการ (Compliance)</div>
+              <span class="kpi-delta-pill">+49%</span>
+            </div>
+            <div class="kpi-big-num">92.4%</div>
+            <div class="kpi-compare-bars">
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>Before</span><span>62%</span></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--before" style="width: 62%;"></div></div>
+              </div>
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>After (R9HealthConnect)</span><strong>92.4%</strong></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--after" style="width: 92%;"></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="kpi-card" data-spring-reveal data-y="20" data-delay="180">
+            <div class="kpi-card-top">
+              <div class="kpi-label">ความพร้อมใช้ผล Lab ข้ามโรงพยาบาล</div>
+              <span class="kpi-delta-pill">+32%</span>
+            </div>
+            <div class="kpi-big-num">98.0%</div>
+            <div class="kpi-compare-bars">
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>Before</span><span>66%</span></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--before" style="width: 66%;"></div></div>
+              </div>
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>After (R9HealthConnect)</span><strong>98.0%</strong></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--after" style="width: 98%;"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="kpi-chart-card" data-spring-reveal data-y="24" data-delay="180">
+          <div class="kpi-chart-head">
+            <div>
+              <h3 class="kpi-chart-title">Regional SLA Compliance &amp; Inter-Hospital Sync (6 Weeks)</h3>
+              <p class="kpi-chart-sub">แนวโน้มการปฏิบัติตามเกณฑ์ SLA และความพร้อมข้อมูลข้าม 4 จังหวัด</p>
+            </div>
+            <div class="kpi-legend">
+              <span class="kpi-legend-item"><span class="kpi-legend-dot kpi-legend-dot--before"></span><span>Before (Baseline)</span></span>
+              <span class="kpi-legend-item"><span class="kpi-legend-dot kpi-legend-dot--after"></span><span>After (R9HealthConnect)</span></span>
+            </div>
+          </div>
+          <div class="kpi-svg-wrap" data-kpi-chart data-before="56,57,55,58,57,59" data-after="71,80,87,91,95,98" data-labels="Week 1,Week 2,Week 3,Week 4,Week 5,Week 6" data-unit="%"></div>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ==================== SECTION 07: NEXT CASE STUDY ==================== -->
     <section class="shell next-cs-section">
@@ -427,7 +513,7 @@
       <div class="footer-cols">
         <div>
           <div class="footer-brand">
-            <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+            <img src="../assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
             <span>RailGun</span>
           </div>
           <p class="footer-tagline">Kantaphon Chapchainai — UX/UI Designer &amp; Frontend Enthusiast ผู้เชี่ยวชาญด้านระบบโรงพยาบาล EMR และ Enterprise Digital Architecture</p>
@@ -497,7 +583,7 @@
   <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
     <div class="shell nav-overlay-top">
       <div class="nav-overlay-brand">
-        <svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        <img src="../assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
         <span>RailGun</span>
       </div>
       <button type="button" id="close-menu-btn" class="nav-overlay-close">

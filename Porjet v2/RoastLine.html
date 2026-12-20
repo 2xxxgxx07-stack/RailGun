@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoastLine Case Study | Portfolio</title>
+  <link rel="icon" type="image/png" href="../assets/railgun-mark.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .rl-spec-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 768px) { .rl-spec-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .rl-spec-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+    .rl-card {
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.75rem;
+    }
+    .rl-card--ink {
+      background: var(--ink);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .rl-card-title { font-size: 1.125rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem; }
+    .rl-card-sub { font-size: 0.875rem; color: rgba(243,242,239,0.72); line-height: 1.65; }
+    .rl-list { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.75rem; font-size: 0.875rem; color: rgba(243,242,239,0.78); }
+    .rl-list li { display: flex; gap: 0.5rem; align-items: flex-start; line-height: 1.55; }
+    .rl-dot { width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: #C86D3B; margin-top: 0.45rem; flex-shrink: 0; }
+    .rl-table-wrap { overflow-x: auto; border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--surface); }
+    .rl-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+    .rl-table th, .rl-table td { padding: 0.95rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .rl-table th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: rgba(255,255,255,0.03); }
+    .rl-table tr:last-child td { border-bottom: none; }
+    .rl-badge-ok { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background: rgba(46,111,94,0.22); color: #34e89a; border: 1px solid rgba(52,232,154,0.3); }
+    .rl-badge-lock { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; background: rgba(196,62,62,0.16); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+    .rl-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.85rem; margin-top: 1.25rem; }
+    .rl-swatch { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 1rem; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
+    .rl-swatch-box { width: 2.25rem; height: 2.25rem; border-radius: 0.65rem; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
+    .rl-swatch-name { font-size: 0.8125rem; font-weight: 600; color: #ffffff; }
+    .rl-swatch-hex { font-size: 0.75rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    .rl-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #cf8047; background: rgba(207,128,71,0.12); padding: 0.15rem 0.45rem; border-radius: 0.4rem; }
+    .rl-flow-badge { display: inline-block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #C86D3B; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="scroll-progress"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header site-header--on-dark">
+    <div class="shell header-inner">
+      <a href="../index.html" class="brand-btn">
+        <span class="brand-inner" data-hover-scale="1.04">
+          <img src="../assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
+          <span>RailGun</span>
+          <span class="brand-sub">/ Kantaphon</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../index.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>home</span></a></li>
+          <li>
+            <a href="../projects.html" class="nav-item-btn" aria-current="page">
+              <span class="nav-item-label" data-hover-lift>
+                <span class="nav-active-dot" aria-hidden="true"></span>
+                <span>Project</span>
+              </span>
+            </a>
+          </li>
+          <li><a href="../about.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>About Me</span></a></li>
+          <li><a href="../contact.html" class="nav-item-btn"><span class="nav-item-label" data-hover-lift>contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <div class="clock-chip" aria-label="Local time">
+          <span class="clock-label">Local time</span>
+          <span class="clock-time" data-live-time>9:41am</span>
+          <span class="clock-sep" aria-hidden="true">•</span>
+          <span class="clock-date" data-live-date>12 March, 2025</span>
+        </div>
+
+        <button type="button" id="open-menu-btn" class="menu-btn" aria-haspopup="dialog" aria-controls="nav-menu" aria-expanded="false">
+          <span class="menu-btn-inner" data-hover-scale="1.05">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="menu-btn-text">Menu</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 01. HERO ================= -->
+    <section class="cs-hero cs-hero--video" id="hero">
+      <video autoplay loop muted playsinline class="cs-video-bg">
+        <source src="../assets/Video/RoastLine.mp4" type="video/mp4" />
+      </video>
+      <div class="cs-video-overlay" aria-hidden="true"></div>
+
+      <div class="shell cs-hero-inner">
+        <div class="cs-back-row">
+          <a href="../projects.html" class="cs-back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back to projects</span>
+          </a>
+        </div>
+
+        <div class="cs-video-stage" data-spring-reveal data-y="16" data-delay="60">
+          <div class="cs-video-content">
+            <h1 class="cs-title" data-line-reveal data-delay="120" style="color: #ffffff;">
+              <span class="line-clip"><span class="line-inner">RoastLine</span></span>
+            </h1>
+
+            <p class="cs-lead" style="color: rgba(255,255,255,0.85);">
+              เว็บแอปพลิเคชันบริหารร้านกาแฟพิเศษ (Specialty Coffee) แบบครบวงจรในหน้าเดียว ทำงานได้ทั้งแบบออนไลน์และออฟไลน์ (<span class="rl-code">localStorage: roastline-state-v1</span>) รองรับ Build เป็นไฟล์ <span class="rl-code">index.html</span> แบบ Standalone ครอบคลุมตั้งแต่ระบบล็อกอินแยกสิทธิ์ Staff/Owner, POS สั่งด่วน 1-Tap, Barista KDS แบบเรียลไทม์, จอเรียกคิวลูกค้า จนถึงการตัดสต็อกวัตถุดิบ BOM อัตโนมัติพร้อมระบบล็อกเมนูหมดสต็อก (Auto-86)
+            </p>
+
+            <div class="cs-actions">
+              <span class="pill-wrap" data-pill-root>
+                <a href="https://www.figma.com/design/0QaO3WXDXepflkCrayy5vY/My-Project?node-id=551-73106&t=dSEGuWO0j0Bju5Yt-1" target="_blank" rel="noopener" class="pill-btn pill-btn--white pill-btn--arrow">
+                  <span>View Figma</span>
+                  <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </span>
+              <span class="pill-wrap" data-pill-root>
+                <a href="https://2xxxgxx07-stack.github.io/RoastLine/" target="_blank" rel="noopener" class="pill-btn pill-btn--glass pill-btn--arrow">
+                  <span>Prototype</span>
+                  <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </span>
+              <span class="pill-wrap" data-pill-root>
+                <a href="https://2xxxgxx07-stack.github.io/RoastLine-Web-/" target="_blank" rel="noopener" class="pill-btn pill-btn--glass pill-btn--arrow">
+                  <span>Website RoastLine</span>
+                  <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STICKY SECTION NAV ================= -->
+    <div class="cs-section-nav">
+      <div class="cs-section-nav-inner">
+        <a href="#inspiration" class="cs-jump-pill is-active">01 Architecture &amp; UI</a>
+        <a href="#overview" class="cs-jump-pill">02 Overview &amp; RBAC</a>
+        <a href="#strategy" class="cs-jump-pill">03 User Flows</a>
+        <a href="#design-thinking" class="cs-jump-pill">04 Data Schema</a>
+        <a href="#design-system" class="cs-jump-pill">05 Design System</a>
+        <a href="#impact-kpi" class="cs-jump-pill">06 Impact &amp; KPI</a>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 01: ARCHITECTURE & UI PREVIEW ==================== -->
+    <section class="cs-section" id="inspiration">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>01 • Product Architecture &amp; UI Showcase</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">POS, Barista KDS &amp; Auto-86 Console</span></span></h2>
+        </div>
+
+        <div class="mockup-spotlight" data-zoomable data-spring-reveal data-y="24" data-delay="60" style="margin-bottom: 1.5rem;">
+          <img src="../assets/RoastLine.svg" alt="RoastLine POS, Barista KDS &amp; BOM Auto-86 System Preview" />
+        </div>
+
+        <div class="rl-spec-grid rl-spec-grid--3">
+          <article class="rl-card" data-spring-reveal data-y="20" data-delay="0">
+            <h3 class="rl-card-title">Tech Stack &amp; Offline-First</h3>
+            <p class="rl-card-sub">พัฒนาด้วย <strong style="color:#fff">React 19 + TypeScript + Vite + Tailwind CSS v4 + Lucide Icons + Web Audio API</strong> ทำงานได้ทั้งออนไลน์และออฟไลน์ผ่าน <span class="rl-code">roastline-state-v1</span> พร้อม Standalone build</p>
+          </article>
+          <article class="rl-card" data-spring-reveal data-y="20" data-delay="80">
+            <h3 class="rl-card-title">POS 1-Tap &amp; PromptPay QR</h3>
+            <p class="rl-card-sub">ค้นหาเมนู, การ์ด 16:10, กดสั่งด่วน 1-Tap (+1), ปรับแต่งแก้ว (Fresh/Oat Milk, ช็อต, ความหวาน 0–100%, โน้ต), ส่วนลด (BYO -฿5, 10%, กำหนดเอง), คำนวณเงินทอน/PromptPay QR และพิมพ์ใบเสร็จ</p>
+          </article>
+          <article class="rl-card" data-spring-reveal data-y="20" data-delay="160">
+            <h3 class="rl-card-title">Barista KDS &amp; BOM Auto-86</h3>
+            <p class="rl-card-sub">จอคิวชงจับเวลาสีตามความเร่งด่วน, บังคับ Checkbox ครบก่อนปิดคิว, Recall บิลล่าสุด, จอเรียกลูกค้าแยกฝั่ง กำลังเตรียม vs พร้อมรับ และตัดสต็อกวัตถุดิบ BOM อัตโนมัติพร้อม Auto-86 ทันทีที่วัตถุดิบไม่พอ 1 เสิร์ฟ</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: OVERVIEW & RBAC MATRIX ==================== -->
+    <section class="cs-section" id="overview">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>02 • Role-Based Access Control (RBAC)</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">สิทธิ์การใช้งานตามบทบาท</span></span></h2>
+        </div>
+
+        <div class="rl-table-wrap" data-spring-reveal data-y="24">
+          <table class="rl-table">
+            <thead>
+              <tr>
+                <th>หน้าจอ / ฟีเจอร์</th>
+                <th>ลูกจ้าง (Staff)</th>
+                <th>เจ้าของร้าน (Owner)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>POS</strong> (รับออเดอร์, ส่วนลด, QR/เงินสด, ใบเสร็จ)</td>
+                <td><span class="rl-badge-ok">ใช้งานได้</span></td>
+                <td><span class="rl-badge-ok">ใช้งานได้</span></td>
+              </tr>
+              <tr>
+                <td><strong>Barista KDS</strong> (คิวชง, ติ๊ก Checkbox, Recall)</td>
+                <td><span class="rl-badge-ok">ใช้งานได้</span></td>
+                <td><span class="rl-badge-ok">ใช้งานได้</span></td>
+              </tr>
+              <tr>
+                <td><strong>Queue Display</strong> (จอเรียกคิวลูกค้า + เสียงแจ้งเตือน)</td>
+                <td><span class="rl-badge-ok">ใช้งานได้</span></td>
+                <td><span class="rl-badge-ok">ใช้งานได้</span></td>
+              </tr>
+              <tr>
+                <td><strong>Inventory</strong> (ดูสต็อก, เติมสต็อกด่วน, ใบสรุปสั่งซื้อ)</td>
+                <td>ดูสต็อก &amp; เติมตาม Step</td>
+                <td><span class="rl-badge-ok">ดูและแก้ไข/เพิ่ม/ลบ/Set 0/Reset Demo ได้ทั้งหมด</span></td>
+              </tr>
+              <tr>
+                <td><strong>Menu/BOM</strong> (เพิ่ม/แก้ไข/ลบเมนู และสูตรวัตถุดิบ)</td>
+                <td><span class="rl-badge-lock">ถูกซ่อน / จำกัดสิทธิ์</span></td>
+                <td><span class="rl-badge-ok">จัดการได้ทั้งหมด</span></td>
+              </tr>
+              <tr>
+                <td><strong>Reports</strong> (ยอดขาย, ช่องทางชำระ, เมนูขายดี, CSV)</td>
+                <td><span class="rl-badge-lock">ถูกซ่อน / จำกัดสิทธิ์</span></td>
+                <td><span class="rl-badge-ok">ดูและ Export ได้ทั้งหมด</span></td>
+              </tr>
+              <tr>
+                <td><strong>Users</strong> (สร้างบัญชี, กำหนด Role, แก้รหัสผ่าน 6+ หลัก)</td>
+                <td><span class="rl-badge-lock">ถูกซ่อน / จำกัดสิทธิ์</span></td>
+                <td><span class="rl-badge-ok">จัดการได้ทั้งหมด</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: UX/UI USER FLOWS ==================== -->
+    <section class="cs-section" id="strategy">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>03 • UX/UI User Flows</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">ลำดับการใช้งาน 5 หน้าจอหลัก</span></span></h2>
+        </div>
+
+        <div class="rl-spec-grid">
+          <article class="rl-card" data-spring-reveal data-y="20" data-delay="0">
+            <span class="rl-flow-badge">Flow 1 • Authentication &amp; Role Switching</span>
+            <h3 class="rl-card-title">หน้า Login และสลับบัญชี</h3>
+            <p class="rl-card-sub">ป้องกันการเข้าถึงข้อมูลหลังบ้านโดยไม่ได้รับอนุญาต และสลับกะพนักงานได้สะดวก</p>
+            <ul class="rl-list">
+              <li><span class="rl-dot"></span><span>เลือกบทบาท <span class="rl-code">Staff</span> หรือ <span class="rl-code">Owner</span> และบัญชีผู้ใช้ที่ Active</span></li>
+              <li><span class="rl-dot"></span><span>กรอกรหัสผ่าน/PIN ขั้นต่ำ 6 หลัก (Demo: <span class="rl-code">staff=111111</span>, <span class="rl-code">owner=123456</span>)</span></li>
+              <li><span class="rl-dot"></span><span>สลับบัญชีหรือ Logout ได้ทันทีจาก Header มุมขวาบน</span></li>
+            </ul>
+          </article>
+
+          <article class="rl-card" data-spring-reveal data-y="20" data-delay="80">
+            <span class="rl-flow-badge">Flow 2 • POS Ordering &amp; Checkout</span>
+            <h3 class="rl-card-title">รับออเดอร์ Modifiers และชำระเงิน</h3>
+            <p class="rl-card-sub">สั่งเครื่องดื่มรวดเร็ว ลดความผิดพลาดเรื่องสต็อกด้วย Auto-86</p>
+            <ul class="rl-list">
+              <li><span class="rl-dot"></span><span>ค้นหาหรือเลือกหมวดหมู่ (All / Espresso / Milk / Signature / Non-Coffee)</span></li>
+              <li><span class="rl-dot"></span><span>กด "+1" สั่งทันที 1-Tap หรือเปิด <span class="rl-code">ModifierModal</span> ปรับนม/ช็อต/หวาน/โน้ต</span></li>
+              <li><span class="rl-dot"></span><span>ดู BOM Auto-Deduction Preview, ส่วนลด BYO -฿5, จ่าย QR/เงินสด แล้วพิมพ์ใบเสร็จ</span></li>
+            </ul>
+          </article>
+
+          <article class="rl-card rl-card--ink" data-spring-reveal data-y="20" data-delay="120">
+            <span class="rl-flow-badge">Flow 3 • Barista KDS &amp; Completion Guard</span>
+            <h3 class="rl-card-title">หน้าจอชงและระบบป้องกันปิดคิวพลาด</h3>
+            <p class="rl-card-sub">ให้บาริสต้าทำเครื่องดื่มตามลำดับเวลาและไม่ตกหล่นรายการในบิล</p>
+            <ul class="rl-list">
+              <li><span class="rl-dot"></span><span>เรียงตั๋วตามเวลาพร้อมตัวจับเวลา (เตือน &gt;2 นาที สีส้ม • เกินกำหนด &gt;4 นาที สีแดง)</span></li>
+              <li><span class="rl-dot"></span><span>ต้องติ๊ก Checkbox ครบ X/Y รายการก่อน จึงจะปลดล็อกปุ่ม "พร้อมเสิร์ฟ" และ "Bump · ปิดคิว"</span></li>
+              <li><span class="rl-dot"></span><span>รองรับปุ่ม <span class="rl-code">Recall Last Bumped</span> ดึงคิวล่าสุดกลับมาหากกดพลาด</span></li>
+            </ul>
+          </article>
+
+          <article class="rl-card" data-spring-reveal data-y="20" data-delay="160">
+            <span class="rl-flow-badge">Flow 4 &amp; 5 • Queue Display, Offline Sync &amp; Back-Office</span>
+            <h3 class="rl-card-title">จอเรียกลูกค้า ออฟไลน์ และจัดการหลังร้าน</h3>
+            <p class="rl-card-sub">เชื่อมต่อหน้าร้านกับงานบริหารสต็อกและการวิเคราะห์ยอดขาย</p>
+            <ul class="rl-list">
+              <li><span class="rl-dot"></span><span><span class="rl-code">QueueDisplayView</span>: แยกฝั่ง กำลังเตรียม (ซ้าย) vs พร้อมรับ + กระดิ่งแจ้งเตือน (ขวา)</span></li>
+              <li><span class="rl-dot"></span><span><span class="rl-code">Offline Mode</span>: บิลค้างติดป้าย Offline และซิงก์ทั้งหมดอัตโนมัติเมื่อกลับมาออนไลน์</span></li>
+              <li><span class="rl-dot"></span><span><span class="rl-code">Back-Office</span>: ใบสรุปสั่งซื้อสต็อก, สูตร BOM, รายงาน Cash vs QR + Export CSV และจัดการ PIN</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: CORE DATA SCHEMA ==================== -->
+    <section class="cs-section" id="design-thinking">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>04 • Core Data Schema</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">โครงสร้างข้อมูลหลัก (TypeScript Entities)</span></span></h2>
+        </div>
+
+        <div class="rl-table-wrap" data-spring-reveal data-y="24">
+          <table class="rl-table">
+            <thead>
+              <tr>
+                <th>Entity / Interface</th>
+                <th>Key Fields</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="rl-code">StoreUser</span></td>
+                <td><span class="rl-code">id, name, username, role ('staff'|'owner'), passcode, active</span></td>
+                <td>บัญชีผู้ใช้งานและสิทธิ์ RBAC</td>
+              </tr>
+              <tr>
+                <td><span class="rl-code">Ingredient</span></td>
+                <td><span class="rl-code">id, name, nameTh, category, stock, maxCapacity, lowThreshold, servingSize, unit</span></td>
+                <td>วัตถุดิบคลัง BOM และเกณฑ์ Auto-86</td>
+              </tr>
+              <tr>
+                <td><span class="rl-code">MenuItem</span></td>
+                <td><span class="rl-code">id, name, nameTh, category, basePrice, temp, baseRecipe[], image, modifiers...</span></td>
+                <td>เมนูขายหน้าร้านและสูตรตัดสต็อก</td>
+              </tr>
+              <tr>
+                <td><span class="rl-code">KDSTicket</span></td>
+                <td><span class="rl-code">id (#RL-xxx), items[] (with done?), subtotalAmount, discountAmount, totalAmount, status, paymentMethod, timestamps</span></td>
+                <td>ตั๋วออเดอร์ตั้งแต่ POS ถึง KDS และ Reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: DESIGN SYSTEM & TOKENS ==================== -->
+    <section class="cs-section" id="design-system">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>05 • Visual Design System</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">Warm Espresso &amp; Oat Milk Tokens</span></span></h2>
+          <p class="kpi-section-sub">ออกแบบเพื่อความสบายตา อ่านง่ายบนจอสัมผัส (<span class="rl-code">Touch target &ge; 40–48px</span>) และแสดงตัวเลขราคา/เวลาด้วย <span class="rl-code">tabular-nums</span></p>
+        </div>
+
+        <div class="rl-swatches" data-spring-reveal data-y="20">
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#FAF8F5"></div><div><div class="rl-swatch-name">Canvas</div><div class="rl-swatch-hex">#FAF8F5</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#FFFFFF"></div><div><div class="rl-swatch-name">Surface</div><div class="rl-swatch-hex">#FFFFFF</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#C86D3B"></div><div><div class="rl-swatch-name">Primary</div><div class="rl-swatch-hex">#C86D3B</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#1E1B18"></div><div><div class="rl-swatch-name">Ink Primary</div><div class="rl-swatch-hex">#1E1B18</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#5C534A"></div><div><div class="rl-swatch-name">Ink Secondary</div><div class="rl-swatch-hex">#5C534A</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#2E6F5E"></div><div><div class="rl-swatch-name">Success / Ready</div><div class="rl-swatch-hex">#2E6F5E</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#D9822B"></div><div><div class="rl-swatch-name">Warning</div><div class="rl-swatch-hex">#D9822B</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#C43E3E"></div><div><div class="rl-swatch-name">Error / Auto-86</div><div class="rl-swatch-hex">#C43E3E</div></div></div>
+          <div class="rl-swatch"><div class="rl-swatch-box" style="background:#E6DFD5"></div><div><div class="rl-swatch-name">Border Subtle</div><div class="rl-swatch-hex">#E6DFD5</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: IMPACT & KPI COMPARISON ==================== -->
+    <section class="cs-section" id="impact-kpi">
+      <div class="shell">
+        <div class="cs-section-head">
+          <span class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span><span>06 • Impact &amp; KPI</span></span>
+          <h2 class="cs-section-title" data-line-reveal><span class="line-clip"><span class="line-inner">Before &amp; After Impact</span></span></h2>
+          <p class="kpi-section-sub" data-spring-reveal data-y="12" data-delay="60">เปรียบเทียบความเร็วในการรับออเดอร์ การป้องกันเมนูหมดสต็อก และความแม่นยำหน้าบาร์บาริสต้า ก่อนและหลังใช้ RoastLine</p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card" data-spring-reveal data-y="20" data-delay="0">
+            <div class="kpi-card-top">
+              <div class="kpi-label">เวลาออกบิล 1-Tap และ PromptPay QR</div>
+              <span class="kpi-delta-pill">-55%</span>
+            </div>
+            <div class="kpi-big-num">18.9 วินาที</div>
+            <div class="kpi-compare-bars">
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>Before</span><span>42 วินาที</span></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--before" style="width: 100%;"></div></div>
+              </div>
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>After (RoastLine)</span><strong>18.9 วินาที</strong></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--after" style="width: 45%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="kpi-card" data-spring-reveal data-y="20" data-delay="90">
+            <div class="kpi-card-top">
+              <div class="kpi-label">ความผิดพลาดสต็อกหมดหน้าร้าน (Auto-86)</div>
+              <span class="kpi-delta-pill">-78%</span>
+            </div>
+            <div class="kpi-big-num">2.1%</div>
+            <div class="kpi-compare-bars">
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>Before</span><span>9.5%</span></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--before" style="width: 100%;"></div></div>
+              </div>
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>After (RoastLine)</span><strong>2.1%</strong></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--after" style="width: 22%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="kpi-card" data-spring-reveal data-y="20" data-delay="180">
+            <div class="kpi-card-top">
+              <div class="kpi-label">ความเร็วส่งต่อคิวชงครบถ้วน (KDS Guard)</div>
+              <span class="kpi-delta-pill">+64%</span>
+            </div>
+            <div class="kpi-big-num">97.2%</div>
+            <div class="kpi-compare-bars">
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>Before</span><span>59%</span></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--before" style="width: 59%;"></div></div>
+              </div>
+              <div class="kpi-bar-row">
+                <div class="kpi-bar-meta"><span>After (RoastLine)</span><strong>97.2%</strong></div>
+                <div class="kpi-bar-track"><div class="kpi-bar-fill kpi-bar-fill--after" style="width: 97%;"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="kpi-chart-card" data-spring-reveal data-y="24" data-delay="180">
+          <div class="kpi-chart-head">
+            <div>
+              <h3 class="kpi-chart-title">POS Speed, KDS Accuracy &amp; Auto-86 Prevention (6 Weeks)</h3>
+              <p class="kpi-chart-sub">แนวโน้มความถูกต้องของออเดอร์และความพร้อมใช้งานสต็อกวัตถุดิบหลังเปิดใช้ RoastLine</p>
+            </div>
+            <div class="kpi-legend">
+              <span class="kpi-legend-item"><span class="kpi-legend-dot kpi-legend-dot--before"></span><span>Before (Baseline)</span></span>
+              <span class="kpi-legend-item"><span class="kpi-legend-dot kpi-legend-dot--after"></span><span>After (RoastLine)</span></span>
+            </div>
+          </div>
+          <div class="kpi-svg-wrap" data-kpi-chart data-before="54,56,55,57,58,59" data-after="72,81,88,92,95,97" data-labels="Week 1,Week 2,Week 3,Week 4,Week 5,Week 6" data-unit="%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 07: NEXT CASE STUDY ==================== -->
+    <section class="cs-section cs-section--spaced">
+      <div class="shell">
+        <a href="R9HealthConnect.html" class="next-cs-card" data-spring-reveal data-y="24">
+          <div>
+            <div class="next-cs-label">
+              <span class="eyebrow eyebrow--light"><span class="eyebrow-dot"></span><span>Next Case Study</span></span>
+            </div>
+            <div class="next-cs-title">R9HealthConnect — Health Region 9 Portal</div>
+          </div>
+          <span class="next-cs-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-cta-row">
+        <h2 class="footer-cta-title" data-line-reveal data-line-stagger="100">
+          <span class="line-clip"><span class="line-inner">มีโปรเจกต์ที่อยากพัฒนา</span></span>
+          <span class="line-clip"><span class="line-inner">ร่วมกันไหม?</span></span>
+        </h2>
+
+        <span class="pill-wrap" data-pill-root>
+          <button type="button" class="pill-btn pill-btn--light pill-btn--arrow" data-open-request>
+            <span>เริ่มต้นพูดคุยงาน</span>
+            <span class="pill-badge" data-arrow-dir="up-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </span>
+          </button>
+        </span>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
+            <span>RailGun</span>
+          </div>
+          <p class="footer-tagline">Kantaphon Chapchainai — UX/UI Designer &amp; Frontend Enthusiast ผู้เชี่ยวชาญด้านระบบโรงพยาบาล EMR และ Enterprise Digital Architecture</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-list">
+            <li><a href="../index.html" class="anim-link" data-hover-link><span>home</span></a></li>
+            <li><a href="../projects.html" class="anim-link" data-hover-link><span>Project</span></a></li>
+            <li><a href="../about.html" class="anim-link" data-hover-link><span>About Me</span></a></li>
+            <li><a href="../contact.html" class="anim-link" data-hover-link><span>contact</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Sections</div>
+          <ul class="footer-col-list">
+            <li><a href="#inspiration" class="anim-link" data-hover-link><span>Architecture &amp; UI</span></a></li>
+            <li><a href="#overview" class="anim-link" data-hover-link><span>Overview &amp; RBAC</span></a></li>
+            <li><a href="#strategy" class="anim-link" data-hover-link><span>User Flows</span></a></li>
+            <li><a href="#impact-kpi" class="anim-link" data-hover-link><span>Impact &amp; KPI</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-col-list">
+            <li><a href="https://www.linkedin.com/in/kantaphon-chainainai-93236336a/" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>LinkedIn</span></a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener" class="anim-link" data-hover-link><span>GitHub</span></a></li>
+            <li><a href="mailto:kantaphonchapchainai@gmail.com" class="anim-link" data-hover-link><span>Email</span></a></li>
+            <li><a href="tel:0903283039" class="anim-link" data-hover-link><span>090-328-3039</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© 2026 Kantaphon (RailGun). All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="../projects.html" class="anim-link" data-hover-link data-link-small><span>All Projects</span></a>
+          <a href="../contact.html" class="anim-link" data-hover-link data-link-small><span>Contact</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">RAILGUN</div>
+  </footer>
+
+  <!-- ==================== IMAGE LIGHTBOX ==================== -->
+  <div id="cs-lightbox" class="cs-lightbox" role="dialog" aria-modal="true" aria-label="Image Zoom Viewer" aria-hidden="true">
+    <button type="button" id="cs-lb-close" class="cs-lb-close" aria-label="Close zoom viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <img id="cs-lb-img" alt="" class="cs-lb-img" />
+    <div class="cs-lb-bar">
+      <button type="button" id="cs-lb-prev" class="cs-lb-nav" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <span id="cs-lb-caption">Visual Artifact</span>
+      <button type="button" id="cs-lb-next" class="cs-lb-nav" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== NAV OVERLAY & REQUEST MODAL ==================== -->
+  <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <div class="shell nav-overlay-top">
+      <div class="nav-overlay-brand">
+        <img src="../assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
+        <span>RailGun</span>
+      </div>
+      <button type="button" id="close-menu-btn" class="nav-overlay-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Close</span>
+      </button>
+    </div>
+    <nav class="shell nav-overlay-body" aria-label="Fullscreen navigation">
+      <ul class="nav-overlay-list">
+        <li><a href="../index.html" class="nav-overlay-item" style="transition-delay: 80ms;"><span class="nav-overlay-idx">01</span><span class="nav-overlay-label">home</span></a></li>
+        <li><a href="../projects.html" class="nav-overlay-item" style="transition-delay: 125ms;"><span class="nav-overlay-idx">02</span><span class="nav-overlay-label">Project</span></a></li>
+        <li><a href="../about.html" class="nav-overlay-item" style="transition-delay: 170ms;"><span class="nav-overlay-idx">03</span><span class="nav-overlay-label">About Me</span></a></li>
+        <li><a href="../contact.html" class="nav-overlay-item" style="transition-delay: 215ms;"><span class="nav-overlay-idx">04</span><span class="nav-overlay-label">contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="shell nav-overlay-foot">
+      <span>Local time — <span data-live-time>9:41am</span></span>
+      <button type="button" id="menu-start-project" class="nav-overlay-cta"><span>Start a project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading" aria-hidden="true">
+    <div id="modal-panel" class="modal-panel">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modal-form-view">
+        <div class="modal-head">
+          <div class="modal-eyebrow"><span class="modal-eyebrow-dot"></span><span>Start a project</span></div>
+          <h2 id="modal-heading" class="modal-title">Tell us what you're building.</h2>
+        </div>
+        <form id="request-form" class="modal-form">
+          <div><label for="req-name" class="modal-field-label">Name</label><input id="req-name" type="text" required placeholder="Your name" class="modal-input" /></div>
+          <div><label for="req-email" class="modal-field-label">Email</label><input id="req-email" type="email" required placeholder="you@company.com" class="modal-input" /></div>
+          <div><label for="req-project" class="modal-field-label">Project</label><textarea id="req-project" rows="4" required placeholder="A few words about your project, timeline, and goals." class="modal-input modal-textarea"></textarea></div>
+          <div class="modal-foot">
+            <span class="modal-note">We reply within one business day.</span>
+            <span class="pill-wrap" data-pill-root>
+              <button type="submit" id="req-submit-btn" class="pill-btn pill-btn--dark pill-btn--arrow">
+                <span id="req-submit-label">Send request</span>
+                <span class="pill-badge" data-arrow-dir="up-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
+      <div id="modal-success-view" class="modal-success">
+        <div class="modal-success-badge"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg></div>
+        <h2 class="modal-success-title">Request received</h2>
+        <p class="modal-success-text">Thanks for reaching out — we'll get back to you within one business day.</p>
+        <span class="pill-wrap" data-pill-root><button type="button" id="modal-done-btn" class="pill-btn pill-btn--dark pill-btn--plain"><span>Close</span></button></span>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="script.js"></script>
+  <script defer src="../lang-switcher.js"></script>
+</body>
+</html>

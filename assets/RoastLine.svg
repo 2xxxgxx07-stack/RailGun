@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#F1ECE4"/>
+    </linearGradient>
+    <linearGradient id="espressoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B18"/>
+      <stop offset="100%" stop-color="#2D2621"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#1E1B18" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+
+  <!-- Top App Header -->
+  <rect x="48" y="40" width="1104" height="68" rx="20" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <circle cx="88" cy="74" r="16" fill="#C86D3B"/>
+  <text x="116" y="80" font-family="Onest, sans-serif" font-size="20" font-weight="700" fill="#1E1B18">RoastLine POS &amp; KDS</text>
+  <rect x="360" y="57" width="120" height="34" rx="17" fill="#FAF8F5" stroke="#E6DFD5"/>
+  <text x="420" y="79" text-anchor="middle" font-family="Onest, sans-serif" font-size="13" font-weight="600" fill="#5C534A">POS Ordering</text>
+  <rect x="492" y="57" width="116" height="34" rx="17" fill="#1E1B18"/>
+  <text x="550" y="79" text-anchor="middle" font-family="Onest, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Barista KDS</text>
+  <rect x="620" y="57" width="136" height="34" rx="17" fill="#FAF8F5" stroke="#E6DFD5"/>
+  <text x="688" y="79" text-anchor="middle" font-family="Onest, sans-serif" font-size="13" font-weight="600" fill="#5C534A">BOM Inventory</text>
+  <rect x="970" y="57" width="154" height="34" rx="17" fill="#E8F5EF" stroke="#2E6F5E" stroke-opacity="0.35"/>
+  <circle cx="990" cy="74" r="5" fill="#2E6F5E"/>
+  <text x="1055" y="79" text-anchor="middle" font-family="Onest, sans-serif" font-size="12" font-weight="600" fill="#2E6F5E">Synced • Offline Ready</text>
+
+  <!-- Left Panel: Menu Cards (POS) -->
+  <rect x="48" y="132" width="460" height="572" rx="24" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="76" y="174" font-family="Onest, sans-serif" font-size="18" font-weight="700" fill="#1E1B18">Specialty Menu • 1-Tap Order</text>
+  <text x="76" y="198" font-family="Onest, sans-serif" font-size="13" fill="#5C534A">BOM Auto-Deduction &amp; Auto-86 Guard</text>
+
+  <!-- Menu Card 1 -->
+  <rect x="76" y="220" width="194" height="196" rx="16" fill="#FAF8F5" stroke="#E6DFD5"/>
+  <rect x="88" y="232" width="170" height="96" rx="12" fill="url(#espressoGrad)"/>
+  <text x="173" y="286" text-anchor="middle" font-family="Onest, sans-serif" font-size="15" font-weight="600" fill="#FAF8F5">Dirty Oat Latte</text>
+  <text x="90" y="352" font-family="Onest, sans-serif" font-size="14" font-weight="700" fill="#1E1B18">฿135</text>
+  <rect x="90" y="366" width="96" height="24" rx="12" fill="#E8F5EF"/>
+  <text x="138" y="382" text-anchor="middle" font-family="Onest, sans-serif" font-size="11" font-weight="600" fill="#2E6F5E">Ready (18 cups)</text>
+  <rect x="218" y="362" width="40" height="32" rx="10" fill="#C86D3B"/>
+  <text x="238" y="383" text-anchor="middle" font-family="Onest, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">+1</text>
+
+  <!-- Menu Card 2 (Auto-86) -->
+  <rect x="286" y="220" width="194" height="196" rx="16" fill="#FAF8F5" stroke="#E6DFD5"/>
+  <rect x="298" y="232" width="170" height="96" rx="12" fill="#3D342E" opacity="0.55"/>
+  <text x="383" y="286" text-anchor="middle" font-family="Onest, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Yuzu Espresso</text>
+  <text x="300" y="352" font-family="Onest, sans-serif" font-size="14" font-weight="700" fill="#5C534A">฿145</text>
+  <rect x="300" y="366" width="112" height="24" rx="12" fill="#FDECEC"/>
+  <text x="356" y="382" text-anchor="middle" font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#C43E3E">Auto-86 Locked</text>
+
+  <!-- Modifier Summary Box -->
+  <rect x="76" y="436" width="404" height="240" rx="16" fill="#FAF8F5" stroke="#E6DFD5"/>
+  <text x="98" y="468" font-family="Onest, sans-serif" font-size="14" font-weight="700" fill="#1E1B18">Current Ticket • #RL-048</text>
+  <text x="98" y="494" font-family="Onest, sans-serif" font-size="13" fill="#5C534A">1× Dirty Oat Latte (Oat Milk, 50% Sweet, +1 Shot)</text>
+  <text x="98" y="518" font-family="Onest, sans-serif" font-size="13" fill="#5C534A">BYO Cup Discount: -฿5.00 • PromptPay QR</text>
+  <line x1="98" y1="540" x2="458" y2="540" stroke="#E6DFD5"/>
+  <text x="98" y="570" font-family="Onest, sans-serif" font-size="13" font-weight="600" fill="#2E6F5E">BOM Auto-Deduct: House Espresso -36g • Oat Milk -150ml</text>
+  <rect x="98" y="596" width="360" height="52" rx="14" fill="#C86D3B"/>
+  <text x="278" y="628" text-anchor="middle" font-family="Onest, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Checkout ฿150 &amp; Send to KDS</text>
+
+  <!-- Right Panel: Barista KDS & Queue -->
+  <rect x="532" y="132" width="620" height="360" rx="24" fill="url(#espressoGrad)" filter="url(#cardShadow)"/>
+  <text x="564" y="176" font-family="Onest, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Barista KDS • Completion Guard</text>
+  <rect x="980" y="152" width="144" height="32" rx="16" fill="#D9822B" fill-opacity="0.2" stroke="#D9822B"/>
+  <text x="1052" y="173" text-anchor="middle" font-family="Onest, sans-serif" font-size="12" font-weight="700" fill="#D9822B">02:18 • Preparing</text>
+
+  <!-- KDS Ticket Card -->
+  <rect x="564" y="204" width="268" height="254" rx="16" fill="#2A2521" stroke="#423A33"/>
+  <text x="584" y="236" font-family="Onest, sans-serif" font-size="15" font-weight="700" fill="#FAF8F5">#RL-048 • Dine-In</text>
+  <text x="584" y="258" font-family="Onest, sans-serif" font-size="12" fill="#C86D3B">Done: 1 / 2 items checked</text>
+  <rect x="584" y="276" width="22" height="22" rx="6" fill="#2E6F5E"/>
+  <path d="M589 287 l4 4 l7 -8" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <text x="616" y="292" font-family="Onest, sans-serif" font-size="13" fill="#FAF8F5">Iced Americano (0% Sweet)</text>
+  <rect x="584" y="314" width="22" height="22" rx="6" fill="none" stroke="#8E847A" stroke-width="2"/>
+  <text x="616" y="330" font-family="Onest, sans-serif" font-size="13" fill="#FAF8F5">Dirty Oat Latte (+1 Shot)</text>
+  <rect x="584" y="394" width="228" height="44" rx="12" fill="#423A33"/>
+  <text x="698" y="421" text-anchor="middle" font-family="Onest, sans-serif" font-size="13" font-weight="600" fill="#A89F96">Check all items to Bump</text>
+
+  <!-- Queue Display Card -->
+  <rect x="852" y="204" width="272" height="254" rx="16" fill="#2A2521" stroke="#423A33"/>
+  <text x="874" y="236" font-family="Onest, sans-serif" font-size="15" font-weight="700" fill="#FAF8F5">Customer Queue Display</text>
+  <text x="874" y="266" font-family="Onest, sans-serif" font-size="12" font-weight="600" fill="#D9822B">PREPARING</text>
+  <rect x="874" y="278" width="106" height="42" rx="10" fill="#1E1B18"/>
+  <text x="927" y="305" text-anchor="middle" font-family="Onest, sans-serif" font-size="16" font-weight="700" fill="#FAF8F5">#RL-048</text>
+  <text x="1002" y="266" font-family="Onest, sans-serif" font-size="12" font-weight="600" fill="#2E6F5E">READY</text>
+  <rect x="1002" y="278" width="102" height="42" rx="10" fill="#2E6F5E"/>
+  <text x="1053" y="305" text-anchor="middle" font-family="Onest, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">#RL-046</text>
+  <text x="874" y="360" font-family="Onest, sans-serif" font-size="12" fill="#A89F96">Web Audio Chime + Recall Last Bumped</text>
+  <rect x="874" y="394" width="228" height="44" rx="12" fill="#2E6F5E"/>
+  <text x="988" y="421" text-anchor="middle" font-family="Onest, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Ready &amp; Ring Bell</text>
+
+  <!-- Bottom Right: Design Tokens Strip -->
+  <rect x="532" y="514" width="620" height="190" rx="24" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="564" y="554" font-family="Onest, sans-serif" font-size="16" font-weight="700" fill="#1E1B18">Warm Espresso &amp; Oat Milk Tokens</text>
+  <text x="564" y="576" font-family="Onest, sans-serif" font-size="13" fill="#5C534A">React 19 • TypeScript • Tailwind CSS v4 • Touch Target >= 44px • RBAC (Staff / Owner)</text>
+  <circle cx="586" cy="634" r="22" fill="#FAF8F5" stroke="#E6DFD5" stroke-width="2"/>
+  <circle cx="650" cy="634" r="22" fill="#C86D3B"/>
+  <circle cx="714" cy="634" r="22" fill="#1E1B18"/>
+  <circle cx="778" cy="634" r="22" fill="#5C534A"/>
+  <circle cx="842" cy="634" r="22" fill="#2E6F5E"/>
+  <circle cx="906" cy="634" r="22" fill="#D9822B"/>
+  <circle cx="970" cy="634" r="22" fill="#C43E3E"/>
+</svg>

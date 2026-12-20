@@ -357,4 +357,89 @@
       if (e.key === 'ArrowRight') showLightbox(currentZoomIdx + 1);
     }
   });
+
+  // 9. Interactive Before vs After KPI Trend Chart
+  document.querySelectorAll('[data-kpi-chart]').forEach((wrap) => {
+    const beforeVals = (wrap.dataset.before || '50,52,51,53,52,54').split(',').map(Number);
+    const afterVals  = (wrap.dataset.after  || '65,75,83,89,93,96').split(',').map(Number);
+    const labels     = (wrap.dataset.labels || 'Week 1,Week 2,Week 3,Week 4,Week 5,Week 6').split(',');
+    const unit       = wrap.dataset.unit || '%';
+
+    const W = 680, H = 220, padL = 42, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const minY = 30, maxY = 100;
+    const toX = (i) => padL + (i / Math.max(labels.length - 1, 1)) * plotW;
+    const toY = (v) => padT + (1 - Math.max(0, Math.min(1, (v - minY) / (maxY - minY)))) * plotH;
+
+    const smoothPath = (pts) => {
+      if (!pts.length) return '';
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const cx = ((p0.x + p1.x) / 2).toFixed(1);
+        d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      return d;
+    };
+
+    const ptsBefore = beforeVals.map((v, i) => ({ x: toX(i), y: toY(v), v }));
+    const ptsAfter  = afterVals.map((v, i) => ({ x: toX(i), y: toY(v), v }));
+    const afterLine = smoothPath(ptsAfter);
+    const afterArea = `${afterLine} L ${ptsAfter[ptsAfter.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ptsAfter[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+    const beforeLine = smoothPath(ptsBefore);
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const gridTicks = [40, 60, 80, 100];
+    const gridSvg = gridTicks.map(t => {
+      const y = toY(t).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+              <text x="${padL - 10}" y="${Number(y) + 4}" text-anchor="end" fill="rgba(243,242,239,0.45)" font-size="11">${t}${unit}</text>`;
+    }).join('');
+
+    const xLabelsSvg = labels.map((lb, i) => {
+      return `<text x="${toX(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="rgba(243,242,239,0.55)" font-size="11">${lb}</text>`;
+    }).join('');
+
+    const pointsSvg = ptsAfter.map((pa, i) => {
+      const pb = ptsBefore[i];
+      return `<circle cx="${pb.x.toFixed(1)}" cy="${pb.y.toFixed(1)}" r="3.5" fill="#6b7280" />
+              <circle cx="${pa.x.toFixed(1)}" cy="${pa.y.toFixed(1)}" r="4.5" fill="#34e89a" stroke="#07080c" stroke-width="2" />
+              <rect class="kpi-hit" data-idx="${i}" x="${(pa.x - plotW / (labels.length * 2)).toFixed(1)}" y="${padT}" width="${(plotW / labels.length).toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer;" />`;
+    }).join('');
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="kpiAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34e89a" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#34e89a" stop-opacity="0.0" />
+        </linearGradient>
+      </defs>
+      ${gridSvg}
+      ${xLabelsSvg}
+      <path d="${afterArea}" fill="url(#kpiAreaGrad)" />
+      <path d="${beforeLine}" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5" />
+      <path d="${afterLine}" fill="none" stroke="#34e89a" stroke-width="3" stroke-linecap="round" />
+      ${pointsSvg}
+    `;
+
+    const tooltip = document.createElement('div');
+    tooltip.className = 'kpi-tooltip';
+    wrap.appendChild(svg);
+    wrap.appendChild(tooltip);
+
+    svg.querySelectorAll('.kpi-hit').forEach(hit => {
+      hit.addEventListener('mouseenter', () => {
+        const i = Number(hit.dataset.idx);
+        const bv = beforeVals[i], av = afterVals[i], diff = av - bv;
+        tooltip.innerHTML = `<strong>${labels[i]}</strong><br/>Before: ${bv}${unit} → After: <span style="color:#34e89a;font-weight:600">${av}${unit}</span> (+${diff}${unit})`;
+        tooltip.style.left = `${(toX(i) / W) * 100}%`;
+        tooltip.style.top = `${(toY(av) / H) * 100}%`;
+        tooltip.classList.add('is-visible');
+      });
+      hit.addEventListener('mouseleave', () => tooltip.classList.remove('is-visible'));
+    });
+  });
 })();

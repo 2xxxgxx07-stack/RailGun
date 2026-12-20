@@ -343,6 +343,7 @@
         border-radius: 9999px;
         border: 1px solid rgba(255, 255, 255, 0.16);
         background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         font-size: 0.72rem;
@@ -360,14 +361,16 @@
         border-radius: 9999px;
         border: none;
         background: transparent;
-        color: inherit;
-        opacity: 0.65;
+        color: rgba(255, 255, 255, 0.62);
         cursor: pointer;
-        transition: opacity 180ms ease, background-color 180ms ease, color 180ms ease;
+        transition: background-color 180ms ease, color 180ms ease;
       }
-      .lang-switch-btn:hover { opacity: 0.95; }
+      .lang-switch--light .lang-switch-btn {
+        color: rgba(10, 10, 10, 0.62);
+      }
+      .lang-switch-btn:hover { color: #ffffff; }
+      .lang-switch--light .lang-switch-btn:hover { color: #0a0a0a; }
       .lang-switch-btn.is-active {
-        opacity: 1;
         background: #ffffff;
         color: #0a0a0a;
       }
@@ -389,8 +392,8 @@
     const headerRight = document.querySelector('.header-right');
     if (!headerRight || headerRight.querySelector('.lang-switch')) return;
 
-    const isLightHeader = Boolean(document.querySelector('link[href$="style.css"]')) &&
-      window.location.pathname.toLowerCase().includes('porjet');
+    const headerEl = document.querySelector('.site-header');
+    const isLightHeader = headerEl ? getComputedStyle(headerEl).color === 'rgb(17, 17, 17)' : false;
 
     const wrap = document.createElement('div');
     wrap.className = 'lang-switch' + (isLightHeader ? ' lang-switch--light' : '');

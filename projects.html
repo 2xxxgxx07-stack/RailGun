@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ผลงานที่คัดสรร [9] • RailGun (Kantaphon)</title>
+  <link rel="icon" type="image/png" href="assets/railgun-mark.png" />
   <meta name="description" content="รวบรวมผลงานออกแบบระบบ EMR ทางการแพทย์ ระบบ AI ช่วยเหลือแพทย์ ระบบคิว และแพลตฟอร์มระดับองค์กร โดย Kantaphon (RailGun)" />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -488,8 +489,9 @@
     }
     .filter-pill:hover { border-color: rgba(207, 128, 71, 0.55); color: #ffffff; }
     .filter-pill.is-active {
-      background: var(--accent-from); border-color: var(--accent-from); color: #0b0d12; font-weight: 600;
+      background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600;
     }
+    .filter-pill.is-active .filter-count { opacity: 0.9; }
     .filter-count { font-size: 0.75rem; opacity: 0.72; }
 
     .controls-bar {
@@ -810,9 +812,7 @@
     <div class="shell header-inner">
       <a href="index.html" class="brand-btn">
         <span class="brand-inner" data-hover-scale="1.04">
-          <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-            <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
-          </svg>
+          <img src="assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
           <span>RailGun</span>
           <span class="brand-sub">/ Kantaphon</span>
         </span>
@@ -887,7 +887,7 @@
 
       <div class="mh-hud">
         <div class="mh-counter">
-          <span id="mh-idx-cur" class="mh-counter-cur">01</span> / 09
+          <span id="mh-idx-cur" class="mh-counter-cur">01</span> / 11
         </div>
         <div id="mh-active-title" class="mh-active-title">WARDSYNC PLATFORM</div>
         <p id="mh-active-desc" class="mh-active-desc">
@@ -923,10 +923,11 @@
     <section class="shell controls-section">
       <div class="controls-stack">
         <div class="category-row">
-          <button type="button" class="filter-pill is-active" data-cat="all">ทุกหมวดหมู่ <span class="filter-count">[10]</span></button>
+          <button type="button" class="filter-pill is-active" data-cat="all">ทุกหมวดหมู่ <span class="filter-count">[11]</span></button>
           <button type="button" class="filter-pill" data-cat="hospital">ระบบโรงพยาบาล &amp; EMR <span class="filter-count">[5]</span></button>
           <button type="button" class="filter-pill" data-cat="ai">AI &amp; จัดการเหตุฉุกเฉิน <span class="filter-count">[2]</span></button>
           <button type="button" class="filter-pill" data-cat="clinic">คลินิก &amp; สิทธิการรักษา <span class="filter-count">[3]</span></button>
+          <button type="button" class="filter-pill" data-cat="pos">POS &amp; Retail <span class="filter-count">[1]</span></button>
         </div>
 
         <div class="controls-bar">
@@ -963,6 +964,28 @@
     <!-- ==================== 10 PROJECTS GRID ==================== -->
     <section class="shell projects-section">
       <div id="projects-grid" class="projects-grid">
+
+        <!-- 00: RoastLine -->
+        <article class="project-card" data-hover-card data-category="pos" data-subtag="queue" data-title="RoastLine Specialty Coffee POS KDS and BOM Inventory" data-desc="ระบบบริหารร้านกาแฟพิเศษ (Specialty Coffee) ครบวงจรในหน้าเดียว ครอบคลุม POS สั่งด่วน 1-Tap, Barista KDS จอชงแบบเรียลไทม์, จอเรียกคิวลูกค้า และตัดสต็อก BOM พร้อมระบบ Auto-86 อัตโนมัติ" data-modal-title="RoastLine — Specialty Coffee POS, KDS &amp; BOM Inventory" data-modal-tag1="POS &amp; Barista KDS" data-modal-tag2="BOM &amp; Auto-86" data-modal-img="assets/RoastLine.svg" data-modal-desc="All-in-one Specialty Coffee management web application built with React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons, and Web Audio API. Features Staff/Owner RBAC, 1-Tap POS with PromptPay QR, Barista KDS with Completion Guard, Customer Queue Display, and BOM Raw Inventory with Auto-86 lock." data-modal-link="Porjet%20v2/RoastLine.html" data-modal-role="Product &amp; UX/UI Spec" data-modal-year="2026">
+          <div class="project-media">
+            <img src="assets/RoastLine.svg" alt="RoastLine Specialty Coffee POS, KDS &amp; BOM Inventory" />
+            <div class="project-badges">
+              <span class="status-pill">Product Spec</span>
+              <span class="status-pill status-pill--accent">POS • KDS • BOM</span>
+            </div>
+            <a href="Porjet%20v2/RoastLine.html" class="project-ext-btn" data-card-badge onclick="event.stopPropagation();" aria-label="Open RoastLine case study">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta"><span>Specialty Coffee</span><span>React 19 • Offline-First</span></div>
+              <h3 class="project-title">RoastLine — Specialty Coffee POS, KDS &amp; BOM</h3>
+              <p class="project-desc">ระบบบริหารร้านกาแฟพิเศษครบวงจรในหน้าเดียว ครอบคลุม POS สั่งด่วน 1-Tap, Barista KDS จับเวลาชงแบบเรียลไทม์, จอเรียกคิวลูกค้า และตัดสต็อก BOM พร้อมล็อกเมนูหมดสต็อก (Auto-86)</p>
+            </div>
+            <div class="project-foot"><span>บทบาท: Product &amp; UX/UI Spec</span><span>2026</span></div>
+          </div>
+        </article>
 
         <!-- 0: R9 Health Connect -->
         <article class="project-card" data-hover-card data-category="hospital" data-subtag="queue emr" data-title="R9 Health Connect Regional Queue and Cross-Hospital Health Portal" data-desc="พอร์ทัลกลางระดับเขตสุขภาพที่ 9 เชื่อมโยงข้อมูลสุขภาพ คิว/SLA และผล Lab ข้ามโรงพยาบาลรัฐ 89 แห่งใน 4 จังหวัด ตามมาตรฐาน PDPA และ HL7 FHIR / LOINC" data-modal-title="R9 Health Connect — Regional Health Orchestration Portal" data-modal-tag1="Regional Portal (89 Hospitals)" data-modal-tag2="Queue, SLA &amp; Cross-Lab" data-modal-img="assets/MediQueue.png" data-modal-desc="Regional Orchestration Portal for Health Region 9 connecting 89 public hospitals across 4 provinces (Nakhon Ratchasima, Buriram, Surin, Chaiyaphum) with Queue/SLA analytics, Cross-Hospital Lab Viewer (LOINC / SOP-LAB-PHARM-001), 5-role RBAC, PDPA masking, and Patient ThaID e-HN onboarding." data-modal-link="Porjet%20v2/R9HealthConnect.html" data-modal-role="UX/UI Design • System Spec" data-modal-year="2026">
@@ -1286,9 +1309,7 @@
       <div class="footer-cols">
         <div>
           <div class="footer-brand">
-            <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-              <path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" />
-            </svg>
+            <img src="assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
             <span>RailGun</span>
           </div>
           <p class="footer-tagline">
@@ -1389,7 +1410,7 @@
   <div id="nav-menu" class="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
     <div class="shell nav-overlay-top">
       <div class="nav-overlay-brand">
-        <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z" /></svg>
+        <img src="assets/railgun-mark.png" alt="RailGun" class="brand-logo-mark" style="height:1.5rem;width:1.5rem;object-fit:contain;display:block;flex-shrink:0;" />
         <span>RailGun</span>
       </div>
       <button type="button" id="close-menu-btn" class="nav-overlay-close">
